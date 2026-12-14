@@ -1,6 +1,6 @@
 # Guide SSH — Activation CarPlay Plein Écran (`1920×720`) sur NAC Wave4
 
-Toutes les commandes ci-dessous sont **100 % autonomes** : elles s'exécutent par simple copier-coller dans votre terminal SSH web, **sans aucun transfert de fichier (`scp`/`sftp`) requis**, et n'utilisent que des utilitaires présents dans le firmware (`dd`, `hexdump`, `sha256sum`, `sed`, `awk`, `printf`, `mount`, `systemctl`).
+Toutes les commandes ci-dessous sont **100 % autonomes** : elles s'exécutent par simple copier-coller dans votre terminal SSH web, **sans aucun transfert de fichier (`scp`/`sftp`) requis**, et n'utilisent que des utilitaires présents dans BusyBox / le firmware (`dd`, `hexdump`, `sha256sum`, `head`, `tail`, `printf`, `mount`, `systemctl`).
 
 > **Cible validée** : Peugeot NAC Wave4, écran 10" Wide-HD (`1920×720`), firmware `44.07.33.32_NAC-r0`.
 
@@ -22,51 +22,67 @@ sha256sum \
   /usr/share/ovip/ScreenManager/ScreenAreas.ini \
   /usr/share/ovip/CarPlayHMILib/libCarPlayHMILib.so.1.0.0 \
   /usr/lib/ovip/Conn/libCarPlayAL.so.1.0.0 \
-  /mnt/mmc_ovip/media/datastore/ui/HMIApplications/UIFramework/UIFwkApplications/HMIInternalApplication/qml/StatusBar/LWHDScreenUILogicZ5.qml \
-  /mnt/mmc_ovip/media/datastore/ui/HMIApplications/UIFramework/UIFwkApplications/HMIInternalApplication/qml/StatusBar/RWHDScreenUILogicZ5.qml
+  /usr/lib/ovip/HMIInternal/HMIInternalApplication/libHMIInternalApplication.so.1.0.0
 
 echo "=== 4. Vérification des octets ARM avant patch ==="
+printf "HMILib 0x032170 (attendu 0170a093): "
+dd if=/usr/share/ovip/CarPlayHMILib/libCarPlayHMILib.so.1.0.0 bs=1 skip=$((0x032170)) count=4 2>/dev/null | hexdump -ve '1/1 "%02x"'; echo
 printf "HMILib 0x03f52c (attendu 0120a01308109ce50220a0030500a0e1cce18de58158ffeb): "
 dd if=/usr/share/ovip/CarPlayHMILib/libCarPlayHMILib.so.1.0.0 bs=1 skip=$((0x03f52c)) count=24 2>/dev/null | hexdump -ve '1/1 "%02x"'; echo
 printf "HMILib 0x043868 (attendu f04f2de981df4de2ec6b9fe5137e8de2e83b9fe560808de2): "
 dd if=/usr/share/ovip/CarPlayHMILib/libCarPlayHMILib.so.1.0.0 bs=1 skip=$((0x043868)) count=24 2>/dev/null | hexdump -ve '1/1 "%02x"'; echo
 printf "CarPlayAL 0x0958b0 (attendu b780a0e3): "
 dd if=/usr/lib/ovip/Conn/libCarPlayAL.so.1.0.0 bs=1 skip=$((0x0958b0)) count=4 2>/dev/null | hexdump -ve '1/1 "%02x"'; echo
+printf "CarPlayAL 0x096548 (attendu 9980a0e3): "
+dd if=/usr/lib/ovip/Conn/libCarPlayAL.so.1.0.0 bs=1 skip=$((0x096548)) count=4 2>/dev/null | hexdump -ve '1/1 "%02x"'; echo
+printf "HMIInternal 0x01de70 (attendu 000052e3000098e524008de50600001a244095e5060054e37100000a070054e3040054137040d5050000000a0140a0e3): "
+dd if=/usr/lib/ovip/HMIInternal/HMIInternalApplication/libHMIInternalApplication.so.1.0.0 bs=1 skip=$((0x01de70)) count=48 2>/dev/null | hexdump -ve '1/1 "%02x"'; echo
 ```
 
 **Valeurs attendues :**
 - `ScreenAreas.ini` : `921bcf5eb653b0c239ccefa9ca2998487bea262ecb106c15538fbfd9ba9247d1` (non modifié)
 - `libCarPlayHMILib.so.1.0.0` : `6841e16cdba3536285cbc9f2ebaaed29dffe1567aa2b7b9b72217464b6288245`
 - `libCarPlayAL.so.1.0.0` : `d413022b0a324ac14c890c90892cc3ba246786a1d2e7e36a366f03d4d7c18377`
-- `LWHDScreenUILogicZ5.qml` : `669a764529f436b50df3781cd0d5c16f4039f51d4c22abddea5b4ad735815983`
-- `RWHDScreenUILogicZ5.qml` : `f9a928324eb9e3fc6789368c9d5a00f0ff67a7f855d06fe6a82ba6431ddb52e5`
-- Octets ARM : `0120a013...`, `f04f2de9...`, `b780a0e3`.
+- `libHMIInternalApplication.so.1.0.0` : `aa2364a06f826f4562da9aa063e6909fadd9ac30287f1a8337671b18101483b6`
+- Octets ARM : `0170a093`, `0120a013...`, `f04f2de9...`, `b780a0e3`, `9980a0e3`, `000052e3...`.
 
 ---
 
-## Phase 1 — Remontage en écriture & Sauvegarde persistante
+## Phase 1 — Sauvegarde persistante & Remontage en écriture
 
 ```sh
-mount -o remount,rw /
-mount -o remount,rw /mnt/mmc_ovip
-
 BACKUP_DIR=/Data/mnt-wt/extended_carplay_backup
 mkdir -p "$BACKUP_DIR"
 
 # Ne pas écraser une sauvegarde déjà existante
 for f in \
-  /usr/share/ovip/ScreenManager/ScreenAreas.ini \
   /usr/share/ovip/CarPlayHMILib/libCarPlayHMILib.so.1.0.0 \
   /usr/lib/ovip/Conn/libCarPlayAL.so.1.0.0 \
-  /mnt/mmc_ovip/media/datastore/ui/HMIApplications/UIFramework/UIFwkApplications/HMIInternalApplication/qml/StatusBar/LWHDScreenUILogicZ5.qml \
-  /mnt/mmc_ovip/media/datastore/ui/HMIApplications/UIFramework/UIFwkApplications/HMIInternalApplication/qml/StatusBar/RWHDScreenUILogicZ5.qml
+  /usr/lib/ovip/HMIInternal/HMIInternalApplication/libHMIInternalApplication.so.1.0.0
 do
   base=$(basename "$f")
   [ -f "$BACKUP_DIR/$base" ] || cp -a "$f" "$BACKUP_DIR/$base"
 done
 
 sync
-ls -la "$BACKUP_DIR"
+sha256sum "$BACKUP_DIR"/*
+
+# Remontage de / en écriture + définition du helper atomique compatible BusyBox v1.21.1
+# (où dd ne supporte pas conv=notrunc)
+mount -o remount,rw /
+
+patch_bytes() {
+  file="$1"
+  offset="$2"
+  nbytes="$3"
+  hex_payload="$4"
+  tmp="${file}.tmp.$$"
+  head -c "$offset" "$file" > "$tmp"
+  printf "$hex_payload" >> "$tmp"
+  tail -c +"$((offset + nbytes + 1))" "$file" >> "$tmp"
+  cat "$tmp" > "$file"
+  rm -f "$tmp"
+}
 ```
 
 ---
@@ -74,83 +90,56 @@ ls -la "$BACKUP_DIR"
 ## Phase 2 — Patcher `libCarPlayHMILib.so.1.0.0` (`1920×720` sans toucher à `ScreenAreas.ini`)
 
 > `ScreenAreas.ini` reste intact afin d'éviter tout effet de bord sur la Navigation HD, les caméras/Visiopark, Android Auto et le navigateur web.
+> - `0x032170` : `isOffsetNeeded()` → `false` (supprime les marges latérales de `40 px` sur WHD)
+> - `0x03f52c` et `0x043868` : `getVisibleArea(bool)` et `getScreenSize(ScreenStatus)` → `QRect(0, 0, 1919, 719)` (`1920×720`)
 
 ```sh
 LIB_HMI=/usr/share/ovip/CarPlayHMILib/libCarPlayHMILib.so.1.0.0
+chmod u+w "$LIB_HMI" 2>/dev/null || true
 
-printf '\xcc\xe1\x8d\xe5\x00\x00\xa0\xe3\x00\x10\xa0\xe3\x7f\x27\x00\xe3\xcf\x32\x00\xe3\x0f\x00\x85\xe8' | \
-  dd of="$LIB_HMI" bs=1 seek=$((0x03f52c)) conv=notrunc
+patch_bytes "$LIB_HMI" $((0x032170)) 4  '\x00\x70\xa0\x93'
+patch_bytes "$LIB_HMI" $((0x03f52c)) 24 '\xcc\xe1\x8d\xe5\x00\x00\xa0\xe3\x00\x10\xa0\xe3\x7f\x27\x00\xe3\xcf\x32\x00\xe3\x0f\x00\x85\xe8'
+patch_bytes "$LIB_HMI" $((0x043868)) 24 '\x00\x10\xa0\xe3\x00\x20\xa0\xe3\x7f\x37\x00\xe3\xcf\xc2\x00\xe3\x0e\x10\x80\xe8\x1e\xff\x2f\xe1'
 
-printf '\x00\x10\xa0\xe3\x00\x20\xa0\xe3\x7f\x37\x00\xe3\xcf\xc2\x00\xe3\x0e\x10\x80\xe8\x1e\xff\x2f\xe1' | \
-  dd of="$LIB_HMI" bs=1 seek=$((0x043868)) conv=notrunc
-
-# Vérification SHA-256 post-patch (attendu: f6600d9f79879908c832379dc675058501f1dca0ba4dfd8893bbeae39acab66f)
+# Vérification SHA-256 post-patch (attendu: e1457407cbdb8200f987b898ac314498b74711547e57c95024409b6186393024)
 sha256sum "$LIB_HMI"
 ```
 
 ---
 
-## Phase 3 — Patcher `libCarPlayAL.so.1.0.0` (largeur physique `288 mm` pour WHD)
+## Phase 3 — Patcher `libCarPlayAL.so.1.0.0` (largeur physique pour WHD)
+
+> - `0x0958b0` (12,3" HD) : `widthPhysical` `183 mm` → `288 mm` (`0x120`) pour hauteur `109 mm`
+> - `0x096548` (10,25" HD) : `widthPhysical` `153 mm` → `243 mm` (`0xf3`) pour hauteur `91 mm` (pixels carrés en `1920×720`)
 
 ```sh
 LIB_AL=/usr/lib/ovip/Conn/libCarPlayAL.so.1.0.0
+chmod u+w "$LIB_AL" 2>/dev/null || true
 
-printf '\x12\x8e\xa0\xe3' | dd of="$LIB_AL" bs=1 seek=$((0x0958b0)) conv=notrunc
+patch_bytes "$LIB_AL" $((0x0958b0)) 4 '\x12\x8e\xa0\xe3'
+patch_bytes "$LIB_AL" $((0x096548)) 4 '\xf3\x80\xa0\xe3'
 
-# Vérification des octets (attendu: 128ea0e3) et SHA-256 (attendu: fda5531c483f7af4883337d0cd482370531a734d3d7c94b8450a6cfc4aabd1c1)
-dd if="$LIB_AL" bs=1 skip=$((0x0958b0)) count=4 2>/dev/null | hexdump -ve '1/1 "%02x"'; echo
+chmod 555 "$LIB_AL" 2>/dev/null || true
+
+# Vérification SHA-256 post-patch (attendu: d043f2bdc1bfefccae3e43dc945e4a5ea5e451e003ec62e03b14bb66f22b5e21)
 sha256sum "$LIB_AL"
 ```
 
 ---
 
-## Phase 4 — Masquer les bandeaux latéraux `Z5` quand CarPlay est actif
+## Phase 4 — Patcher `libHMIInternalApplication.so.1.0.0` (masquer les bandeaux latéraux pendant CarPlay)
 
-Ajoute un bloc `Connections` sur `screenManager` dans `LWHDScreenUILogicZ5.qml` et `RWHDScreenUILogicZ5.qml`, filtré sur CarPlay (`carouselHandler.isCarPlayConnected && carouselHandler.getCurrentApp() === EnumQML.CA_INTERNET`) :
+> Patch de `CStatusLineManager::isStatusLineAllowed()` (`0x01de70`, 48 octets) pour retourner `false` sur WHD lorsque `state == OFFBOARD (6)` et `offboardType == CARPLAY (1)`. `showWHDStatusBar()` appelle alors nativement `ScreenManager::requestHide` sur `LWHDStatusBar` et `RWHDStatusBar` (aucune modification QML requise).
 
 ```sh
-Z5_DIR=/mnt/mmc_ovip/media/datastore/ui/HMIApplications/UIFramework/UIFwkApplications/HMIInternalApplication/qml/StatusBar
+LIB_IA=/usr/lib/ovip/HMIInternal/HMIInternalApplication/libHMIInternalApplication.so.1.0.0
+chmod u+w "$LIB_IA" 2>/dev/null || true
 
-if ! grep -q "onSgnFocusLost" "$Z5_DIR/LWHDScreenUILogicZ5.qml"; then
-  awk '/id: idLWHDScreenUILogicZ5/ {
-    print;
-    print "    Connections {";
-    print "        target: screenManager";
-    print "        onSgnFocusGained: idLWHDScreenUILogicZ5.visible = true";
-    print "        onSgnFocusLost: {";
-    print "            if (carouselHandler.isCarPlayConnected && carouselHandler.getCurrentApp() === EnumQML.CA_INTERNET) {";
-    print "                idLWHDScreenUILogicZ5.visible = false";
-    print "            }";
-    print "        }";
-    print "    }";
-    next
-  } { print }' "$Z5_DIR/LWHDScreenUILogicZ5.qml" > /tmp/LWHD.qml && \
-  cp /tmp/LWHD.qml "$Z5_DIR/LWHDScreenUILogicZ5.qml" && rm -f /tmp/LWHD.qml
-fi
+patch_bytes "$LIB_IA" $((0x01de70)) 48 '\x24\x40\x95\xe5\x00\x00\x98\xe5\x24\x00\x8d\xe5\x07\x00\x54\xe3\x04\x00\x54\x13\x70\x40\xd5\x05\x04\x00\x00\x0a\x06\x00\x54\xe3\x74\x40\x95\x05\x01\x00\x54\x03\x00\x40\xa0\x03\x01\x40\xa0\x13'
 
-if ! grep -q "onSgnFocusLost" "$Z5_DIR/RWHDScreenUILogicZ5.qml"; then
-  awk '/id: idRWHDScreenUILogicZ5/ {
-    print;
-    print "    Connections {";
-    print "        target: screenManager";
-    print "        onSgnFocusGained: idRWHDScreenUILogicZ5.visible = true";
-    print "        onSgnFocusLost: {";
-    print "            if (carouselHandler.isCarPlayConnected && carouselHandler.getCurrentApp() === EnumQML.CA_INTERNET) {";
-    print "                idRWHDScreenUILogicZ5.visible = false";
-    print "            }";
-    print "        }";
-    print "    }";
-    next
-  } { print }' "$Z5_DIR/RWHDScreenUILogicZ5.qml" > /tmp/RWHD.qml && \
-  cp /tmp/RWHD.qml "$Z5_DIR/RWHDScreenUILogicZ5.qml" && rm -f /tmp/RWHD.qml
-fi
-
-# Vérification rapide des 25 premières lignes
-head -n 25 "$Z5_DIR/LWHDScreenUILogicZ5.qml"
-head -n 25 "$Z5_DIR/RWHDScreenUILogicZ5.qml"
+# Vérification SHA-256 post-patch (attendu: f3a63b44bc4aad5bdaa24e8a8f14030d4771e603c9b251e7a3ff69606fbb0a87)
+sha256sum "$LIB_IA"
 ```
-
-> **Note** : Si après test les bandeaux latéraux restent visibles en mode CarPlay (cas où `HMIInternalApplication` ne perd pas le focus `screenManager` sur les surfaces WHD), vérifiez les logs (`journalctl`) et utilisez l'alternative dans la section Dépannage ci-dessous.
 
 ---
 
@@ -158,11 +147,9 @@ head -n 25 "$Z5_DIR/RWHDScreenUILogicZ5.qml"
 
 ```sh
 sync
-mount -o remount,ro /mnt/mmc_ovip
-mount -o remount,ro /
+mount -o remount,ro / 2>/dev/null || true
 
-# Redémarrage complet recommandé pour recharger ScreenAreas.ini,
-# libCarPlayHMILib.so, libCarPlayAL.so et les QML Z5 en mémoire
+# Redémarrage complet recommandé pour recharger les 3 bibliothèques en mémoire
 reboot
 ```
 
@@ -194,19 +181,20 @@ Checklist visuelle & tactile :
 À exécuter en SSH en cas de problème ou pour restaurer le comportement usine :
 
 ```sh
-mount -o remount,rw /
-mount -o remount,rw /mnt/mmc_ovip
-
 BACKUP_DIR=/Data/mnt-wt/extended_carplay_backup
-cp -a "$BACKUP_DIR/ScreenAreas.ini" /usr/share/ovip/ScreenManager/ScreenAreas.ini
-cp -a "$BACKUP_DIR/libCarPlayHMILib.so.1.0.0" /usr/share/ovip/CarPlayHMILib/libCarPlayHMILib.so.1.0.0
-cp -a "$BACKUP_DIR/libCarPlayAL.so.1.0.0" /usr/lib/ovip/Conn/libCarPlayAL.so.1.0.0
-cp -a "$BACKUP_DIR/LWHDScreenUILogicZ5.qml" /mnt/mmc_ovip/media/datastore/ui/HMIApplications/UIFramework/UIFwkApplications/HMIInternalApplication/qml/StatusBar/LWHDScreenUILogicZ5.qml
-cp -a "$BACKUP_DIR/RWHDScreenUILogicZ5.qml" /mnt/mmc_ovip/media/datastore/ui/HMIApplications/UIFramework/UIFwkApplications/HMIInternalApplication/qml/StatusBar/RWHDScreenUILogicZ5.qml
+LIB_HMI=/usr/share/ovip/CarPlayHMILib/libCarPlayHMILib.so.1.0.0
+LIB_AL=/usr/lib/ovip/Conn/libCarPlayAL.so.1.0.0
+LIB_IA=/usr/lib/ovip/HMIInternal/HMIInternalApplication/libHMIInternalApplication.so.1.0.0
+
+mount -o remount,rw /
+
+[ -f "$BACKUP_DIR/libCarPlayHMILib.so.1.0.0" ] && cp -a "$BACKUP_DIR/libCarPlayHMILib.so.1.0.0" "$LIB_HMI"
+[ -f "$BACKUP_DIR/libCarPlayAL.so.1.0.0" ] && { chmod u+w "$LIB_AL" 2>/dev/null || true; cp -a "$BACKUP_DIR/libCarPlayAL.so.1.0.0" "$LIB_AL"; }
+[ -f "$BACKUP_DIR/libHMIInternalApplication.so.1.0.0" ] && cp -a "$BACKUP_DIR/libHMIInternalApplication.so.1.0.0" "$LIB_IA"
 
 sync
-mount -o remount,ro /mnt/mmc_ovip
-mount -o remount,ro /
+mount -o remount,ro / 2>/dev/null || true
+sha256sum "$LIB_HMI" "$LIB_AL" "$LIB_IA"
 reboot
 ```
 
@@ -215,4 +203,4 @@ reboot
 ## Dépannage
 
 - **`mount -o remount,rw /` échoue (read-only / squashfs)** : si votre unité monte `/` en `squashfs`, les modifications de `/usr/...` ne peuvent pas être écrites en place — utilisez un `mount --bind` temporaire depuis `/Data/mnt-wt/extended_carplay_overlay/` pour tester en session avant toute persistance.
-- **CarPlay est bien en `1920×720` mais les bandeaux latéraux restent visibles par-dessus** : cela signifie que `LWHDScreenUILogicZ5` / `RWHDScreenUILogicZ5` ne reçoivent pas `onSgnFocusLost` sur WHD. Dans ce cas, vérifiez sur quel signal `HMIInternalApplication` masque les bandeaux (ex. lors de la caméra de recul `ZoneBlack` ou `CStatusLineManager::isStatusLineAllowed()`) via les traces DLT, ou masquez temporairement les 2 items pour confirmer le rendu plein écran.
+- **`patch_bytes` ou octets inattendus en Phase 0** : un ancien patch est peut-être déjà appliqué — exécutez le **Rollback immédiat** (ou `scripts/99_rollback.sh`) avant de réappliquer.

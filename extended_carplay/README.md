@@ -9,8 +9,8 @@ Ce dossier documente l'architecture du rendu Apple CarPlay sur **Continental NAC
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Analyse technique complète du firmware (`ScreenAreas.ini`, `libCarPlayHMILib.so`, `libCarPlayAL.so`, `HMIInternalApplication`, Wayland/IVI, offsets ARM et SHA-256). |
 | [SSH_COMMANDS.md](SSH_COMMANDS.md) | **Guide pas-à-pas copier-coller** pour terminal SSH web (aucun `scp`/`sftp` nécessaire) : vérification, sauvegarde, patch, test et rollback. |
 | [scripts/00_preflight_check.sh](scripts/00_preflight_check.sh) | Script lecture seule vérifiant les montages, SHA-256 et octets exacts avant toute modification. |
-| [scripts/01_backup.sh](scripts/01_backup.sh) | Sauvegarde des 5 fichiers originaux dans `/Data/mnt-wt/extended_carplay_backup/`. |
-| [scripts/02_apply_extended_carplay.sh](scripts/02_apply_extended_carplay.sh) | Applique les 4 modifications (config, patchs binaires, QML) avec vérifications avant/après. |
+| [scripts/01_backup.sh](scripts/01_backup.sh) | Sauvegarde des 3 bibliothèques originales dans `/Data/mnt-wt/extended_carplay_backup/`. |
+| [scripts/02_apply_extended_carplay.sh](scripts/02_apply_extended_carplay.sh) | Applique les patchs binaires sur les 3 bibliothèques avec vérifications avant/après. |
 | [scripts/99_rollback.sh](scripts/99_rollback.sh) | Restauration complète à l'état d'origine depuis la sauvegarde. |
 
 ## Résumé des modifications appliquées sur le NAC
