@@ -1,0 +1,3848 @@
+{
+  "F20B": {
+    "name": "Sud Radio +",
+    "muxes": 1,
+    "raw_key": "FR_F650_SUDRADIO",
+    "source": "reuse_prefix"
+  },
+  "F20C": {
+    "name": "RCF OCCITANIE",
+    "muxes": 3,
+    "raw_key": "FR_F851_RCF",
+    "source": "reuse_existing"
+  },
+  "F20D": {
+    "name": "RFM DAB+",
+    "muxes": 1,
+    "raw_key": "FR_F212_RFM",
+    "source": "reuse_existing"
+  },
+  "F20E": {
+    "name": "EUROPE 2 DAB+",
+    "muxes": 1,
+    "raw_key": "FR_F219_VIRGIN",
+    "source": "reuse_existing"
+  },
+  "F20F": {
+    "name": "KTO Radio",
+    "muxes": 1,
+    "raw_key": "DAB_F20F",
+    "source": "cached"
+  },
+  "F21A": {
+    "name": "NEO",
+    "muxes": 1,
+    "raw_key": "DAB_F21A",
+    "source": "cached"
+  },
+  "F21B": {
+    "name": "ADO dab+",
+    "muxes": 27,
+    "raw_key": "DAB_F21B",
+    "source": "cached"
+  },
+  "F21C": {
+    "name": "LATINA dab+",
+    "muxes": 4,
+    "raw_key": "DAB_F21C",
+    "source": "reuse_prefix"
+  },
+  "F228": {
+    "name": "Radio Courtoisie",
+    "muxes": 1,
+    "raw_key": "DAB_F228",
+    "source": "reuse_prefix"
+  },
+  "F22D": {
+    "name": "FRANCE MAGHREB 2",
+    "muxes": 20,
+    "raw_key": "DAB_F22D",
+    "source": "reuse_prefix"
+  },
+  "F230": {
+    "name": "Radio Soleil",
+    "muxes": 1,
+    "raw_key": "DAB_F230",
+    "source": "radiobrowser",
+    "size": [
+      48,
+      48
+    ]
+  },
+  "F24E": {
+    "name": "NOSTALGIE 60/70",
+    "muxes": 1,
+    "raw_key": "FR_F218_NOSTALGI",
+    "source": "reuse_existing"
+  },
+  "F2E2": {
+    "name": "EUROPE 2 DAB+ 80",
+    "muxes": 1,
+    "raw_key": "FR_F219_VIRGIN",
+    "source": "reuse_existing"
+  },
+  "F2F6": {
+    "name": "RTL2 DAB+",
+    "muxes": 1,
+    "raw_key": "FR_F215_RTL2",
+    "source": "reuse_existing"
+  },
+  "F2F7": {
+    "name": "FUN RADIO DAB+",
+    "muxes": 1,
+    "raw_key": "FR_F217_FUN",
+    "source": "reuse_existing"
+  },
+  "F2FD": {
+    "name": "BFM RADIO",
+    "muxes": 1,
+    "raw_key": "DAB_F2FD",
+    "source": "cached"
+  },
+  "F2FE": {
+    "name": "AIRZEN RADIO",
+    "muxes": 1,
+    "raw_key": "DAB_F2FE",
+    "source": "reuse_prefix"
+  },
+  "F305": {
+    "name": "ICI PAYS BASQUE",
+    "muxes": 1,
+    "raw_key": "FR_F205_BLEU",
+    "source": "reuse_existing"
+  },
+  "F36A": {
+    "name": "RADIO ONE",
+    "muxes": 1,
+    "raw_key": "DAB_F36A",
+    "source": "cached"
+  },
+  "F435": {
+    "name": "Radio Alpine Meilleure",
+    "muxes": 1,
+    "raw_key": "DAB_F435",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F436": {
+    "name": "Maritima",
+    "muxes": 3,
+    "raw_key": "DAB_F436",
+    "source": "cached"
+  },
+  "F438": {
+    "name": "KISS FM",
+    "muxes": 3,
+    "raw_key": "DAB_F438",
+    "source": "cached"
+  },
+  "F439": {
+    "name": "MELODY",
+    "muxes": 1,
+    "raw_key": "DAB_F439",
+    "source": "cached"
+  },
+  "F442": {
+    "name": "TOP FM",
+    "muxes": 1,
+    "raw_key": "DAB_F442",
+    "source": "cached"
+  },
+  "F444": {
+    "name": "Fréquence K",
+    "muxes": 1,
+    "raw_key": "DAB_F444",
+    "source": "radiobrowser",
+    "size": [
+      57,
+      57
+    ]
+  },
+  "F445": {
+    "name": "Grenouille",
+    "muxes": 1,
+    "raw_key": "DAB_F445",
+    "source": "cached"
+  },
+  "F446": {
+    "name": "Soleil FM",
+    "muxes": 1,
+    "raw_key": "DAB_F446",
+    "source": "radiobrowser",
+    "size": [
+      48,
+      48
+    ]
+  },
+  "F447": {
+    "name": "MISTRAL FM",
+    "muxes": 3,
+    "raw_key": "DAB_F447",
+    "source": "cached"
+  },
+  "F450": {
+    "name": "Alta Frequenza",
+    "muxes": 3,
+    "raw_key": "DAB_F450",
+    "source": "cached"
+  },
+  "F455": {
+    "name": "Radio Salve Regina",
+    "muxes": 1,
+    "raw_key": "DAB_F455",
+    "source": "radiobrowser",
+    "size": [
+      180,
+      180
+    ]
+  },
+  "F456": {
+    "name": "SCOOP GOLD",
+    "muxes": 2,
+    "raw_key": "FR_F865_SCOOP",
+    "source": "reuse_existing"
+  },
+  "F45C": {
+    "name": "DIVA FM",
+    "muxes": 1,
+    "raw_key": "DAB_F45C",
+    "source": "cached"
+  },
+  "F45E": {
+    "name": "Fréquenza Nostra",
+    "muxes": 1,
+    "raw_key": "DAB_F45E",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F460": {
+    "name": "RCB",
+    "muxes": 1,
+    "raw_key": "DAB_F460",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F461": {
+    "name": "STUDIO 20",
+    "muxes": 1,
+    "raw_key": "DAB_F461",
+    "source": "radiobrowser",
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  "F463": {
+    "name": "Radio Fréquence Méditerranée",
+    "muxes": 1,
+    "raw_key": "DAB_F463",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F480": {
+    "name": "Radio Active",
+    "muxes": 1,
+    "raw_key": "DAB_F480",
+    "source": "radiobrowser",
+    "size": [
+      196,
+      196
+    ]
+  },
+  "F481": {
+    "name": "Radio Camargue",
+    "muxes": 1,
+    "raw_key": "DAB_F481",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F482": {
+    "name": "Métropole Radio",
+    "muxes": 1,
+    "raw_key": "DAB_F482",
+    "source": "radiobrowser",
+    "size": [
+      320,
+      200
+    ]
+  },
+  "F489": {
+    "name": "AGORA",
+    "muxes": 1,
+    "raw_key": "DAB_F489",
+    "source": "cached"
+  },
+  "F491": {
+    "name": "Clin d'oeil",
+    "muxes": 1,
+    "raw_key": "DAB_F491",
+    "source": "cached"
+  },
+  "F495": {
+    "name": "Nice Radio",
+    "muxes": 1,
+    "raw_key": "DAB_F495",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F496": {
+    "name": "Grimaldi FM",
+    "muxes": 1,
+    "raw_key": "DAB_F496",
+    "source": "cached"
+  },
+  "F498": {
+    "name": "Radio Zinzine",
+    "muxes": 1,
+    "raw_key": "DAB_F498",
+    "source": "cached"
+  },
+  "F499": {
+    "name": "Voce Nustrale",
+    "muxes": 1,
+    "raw_key": "DAB_F499",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F4A0": {
+    "name": "Radio Sainte Baume",
+    "muxes": 1,
+    "raw_key": "DAB_F4A0",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F4A6": {
+    "name": "Comète FM",
+    "muxes": 1,
+    "raw_key": "DAB_F4A6",
+    "source": "radiobrowser",
+    "size": [
+      3307,
+      693
+    ]
+  },
+  "F4AA": {
+    "name": "Radio Galere",
+    "muxes": 1,
+    "raw_key": "DAB_F4AA",
+    "source": "cached"
+  },
+  "F4AB": {
+    "name": "IMAGINE",
+    "muxes": 1,
+    "raw_key": "DAB_F4AB",
+    "source": "radiobrowser",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "F4E4": {
+    "name": "SUNSHINE",
+    "muxes": 2,
+    "raw_key": "DAB_F4E4",
+    "source": "cached"
+  },
+  "F4E9": {
+    "name": "Radio Ethic",
+    "muxes": 1,
+    "raw_key": "DAB_F4E9",
+    "source": "cached"
+  },
+  "F4F4": {
+    "name": "FG.DANCE",
+    "muxes": 4,
+    "raw_key": "FR_F22C_RADIO_FG",
+    "source": "reuse_existing"
+  },
+  "F4F5": {
+    "name": "So good Radio",
+    "muxes": 3,
+    "raw_key": "DAB_F4F5",
+    "source": "cached"
+  },
+  "F4F6": {
+    "name": "HELLO PROVENCE",
+    "muxes": 1,
+    "raw_key": "DAB_F4F6",
+    "source": "cached"
+  },
+  "F4FD": {
+    "name": "Aïoli radio",
+    "muxes": 1,
+    "raw_key": "DAB_F4FD",
+    "source": "cached"
+  },
+  "F534": {
+    "name": "Radio Pulsar",
+    "muxes": 1,
+    "raw_key": "DAB_F534",
+    "source": "cached"
+  },
+  "F536": {
+    "name": "Fréquence 3",
+    "muxes": 1,
+    "raw_key": "DAB_F536",
+    "source": "radiobrowser",
+    "size": [
+      1000,
+      350
+    ]
+  },
+  "F537": {
+    "name": "Radio Béton",
+    "muxes": 1,
+    "raw_key": "DAB_F537",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F539": {
+    "name": "Resonance",
+    "muxes": 1,
+    "raw_key": "DAB_F539",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F542": {
+    "name": "Collines FM",
+    "muxes": 1,
+    "raw_key": "DAB_F542",
+    "source": "rb_homepage",
+    "size": [
+      1832,
+      522
+    ]
+  },
+  "F544": {
+    "name": "Radio Gatine",
+    "muxes": 1,
+    "raw_key": "DAB_F544",
+    "source": "radiobrowser",
+    "size": [
+      200,
+      105
+    ]
+  },
+  "F548": {
+    "name": "RADIO CAMPUS",
+    "muxes": 1,
+    "raw_key": "DAB_F548",
+    "source": "cached"
+  },
+  "F563": {
+    "name": "Studio Zef",
+    "muxes": 1,
+    "raw_key": "DAB_F563",
+    "source": "radiobrowser",
+    "size": [
+      164,
+      164
+    ]
+  },
+  "F566": {
+    "name": "Radio Tintouin",
+    "muxes": 1,
+    "raw_key": "DAB_F566",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F567": {
+    "name": "OZ'ONDES FM",
+    "muxes": 1,
+    "raw_key": "DAB_F567",
+    "source": "rb_homepage",
+    "size": [
+      180,
+      180
+    ]
+  },
+  "F568": {
+    "name": "Radio Dynamo",
+    "muxes": 1,
+    "raw_key": "DAB_F568",
+    "source": "radiobrowser",
+    "size": [
+      1300,
+      1300
+    ]
+  },
+  "F57B": {
+    "name": "FORUM dab+",
+    "muxes": 8,
+    "raw_key": "FR_F552_FORUM",
+    "source": "reuse_existing"
+  },
+  "F580": {
+    "name": "Radio Vag",
+    "muxes": 1,
+    "raw_key": "DAB_F580",
+    "source": "radiobrowser",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "F583": {
+    "name": "Radio Val d'Or",
+    "muxes": 1,
+    "raw_key": "DAB_F583",
+    "source": "radiobrowser",
+    "size": [
+      80,
+      80
+    ]
+  },
+  "F589": {
+    "name": "Delta FM",
+    "muxes": 1,
+    "raw_key": "DAB_F589",
+    "source": "radiobrowser",
+    "size": [
+      48,
+      48
+    ]
+  },
+  "F58A": {
+    "name": "Radio Agora",
+    "muxes": 1,
+    "raw_key": "DAB_F58A",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F58B": {
+    "name": "Radio Balistiq",
+    "muxes": 1,
+    "raw_key": "DAB_F58B",
+    "source": "rb_homepage",
+    "size": [
+      180,
+      180
+    ]
+  },
+  "F5A1": {
+    "name": "Radio Active",
+    "muxes": 1,
+    "raw_key": "DAB_F5A1",
+    "source": "radiobrowser",
+    "size": [
+      196,
+      196
+    ]
+  },
+  "F5FE": {
+    "name": "VIBRA dab+",
+    "muxes": 9,
+    "raw_key": "FR_F560_VIBRA",
+    "source": "reuse_existing"
+  },
+  "F632": {
+    "name": "Chérie FM Pyrénées",
+    "muxes": 1,
+    "raw_key": "FR_F224_CHERIEFM",
+    "source": "reuse_prefix"
+  },
+  "F634": {
+    "name": "R.D.C.",
+    "muxes": 1,
+    "raw_key": "DAB_F634",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F635": {
+    "name": "Radio Plus",
+    "muxes": 1,
+    "raw_key": "DAB_F635",
+    "source": "rb_homepage",
+    "size": [
+      180,
+      180
+    ]
+  },
+  "F636": {
+    "name": "Radio Saint-Affrique",
+    "muxes": 1,
+    "raw_key": "DAB_F636",
+    "source": "rb_homepage",
+    "size": [
+      180,
+      180
+    ]
+  },
+  "F637": {
+    "name": "RADIO AVIVA",
+    "muxes": 2,
+    "raw_key": "DAB_F637",
+    "source": "cached"
+  },
+  "F638": {
+    "name": "Radio Marseillette",
+    "muxes": 1,
+    "raw_key": "DAB_F638",
+    "source": "rb_homepage",
+    "size": [
+      2560,
+      1455
+    ]
+  },
+  "F642": {
+    "name": "GRAND SUD FM",
+    "muxes": 1,
+    "raw_key": "DAB_F642",
+    "source": "cached"
+  },
+  "F643": {
+    "name": "Radio Cagnac",
+    "muxes": 1,
+    "raw_key": "DAB_F643",
+    "source": "rb_homepage",
+    "size": [
+      392,
+      220
+    ]
+  },
+  "F646": {
+    "name": "R d'Autan",
+    "muxes": 1,
+    "raw_key": "DAB_F646",
+    "source": "radiobrowser",
+    "size": [
+      112,
+      121
+    ]
+  },
+  "F647": {
+    "name": "Radio Galaxie",
+    "muxes": 1,
+    "raw_key": "DAB_F647",
+    "source": "radiobrowser",
+    "size": [
+      256,
+      256
+    ]
+  },
+  "F64F": {
+    "name": "Pyrénées FM",
+    "muxes": 2,
+    "raw_key": "FR_F6D7_MTAILLOU",
+    "source": "reuse_existing"
+  },
+  "F651": {
+    "name": "RFM Quercy Rouergue",
+    "muxes": 1,
+    "raw_key": "FR_F212_RFM",
+    "source": "reuse_prefix"
+  },
+  "F652": {
+    "name": "Divergence FM",
+    "muxes": 1,
+    "raw_key": "DAB_F652",
+    "source": "radiobrowser",
+    "size": [
+      188,
+      104
+    ]
+  },
+  "F655": {
+    "name": "HIT FM Radio",
+    "muxes": 1,
+    "raw_key": "DAB_F655",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F658": {
+    "name": "FM PLUS",
+    "muxes": 1,
+    "raw_key": "DAB_F658",
+    "source": "rb_homepage",
+    "size": [
+      180,
+      180
+    ]
+  },
+  "F65A": {
+    "name": "RADIO FUZE",
+    "muxes": 1,
+    "raw_key": "DAB_F65A",
+    "source": "radiobrowser",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "F65B": {
+    "name": "CAP FM",
+    "muxes": 1,
+    "raw_key": "DAB_F65B",
+    "source": "rb_homepage",
+    "size": [
+      114,
+      114
+    ]
+  },
+  "F660": {
+    "name": "ECCLESIA",
+    "muxes": 1,
+    "raw_key": "DAB_F660",
+    "source": "cached"
+  },
+  "F671": {
+    "name": "MASTER",
+    "muxes": 1,
+    "raw_key": "DAB_F671",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F679": {
+    "name": "Nostalgie Bagneres Hautes Pyrénées",
+    "muxes": 1,
+    "raw_key": "FR_F218_NOSTALGI",
+    "source": "reuse_prefix"
+  },
+  "F680": {
+    "name": "Radio Albiges",
+    "muxes": 1,
+    "raw_key": "DAB_F680",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F682": {
+    "name": "Oxygène FM",
+    "muxes": 1,
+    "raw_key": "FR_F8AA_OXYGENE",
+    "source": "reuse_prefix"
+  },
+  "F685": {
+    "name": "Delta FM",
+    "muxes": 1,
+    "raw_key": "DAB_F685",
+    "source": "radiobrowser",
+    "size": [
+      48,
+      48
+    ]
+  },
+  "F687": {
+    "name": "Radio Fil de L'eau",
+    "muxes": 1,
+    "raw_key": "DAB_F687",
+    "source": "radiobrowser",
+    "size": [
+      285,
+      195
+    ]
+  },
+  "F688": {
+    "name": "FMR",
+    "muxes": 1,
+    "raw_key": "DAB_F688",
+    "source": "cached"
+  },
+  "F689": {
+    "name": "Transparence",
+    "muxes": 1,
+    "raw_key": "DAB_F689",
+    "source": "radiobrowser",
+    "size": [
+      800,
+      800
+    ]
+  },
+  "F68A": {
+    "name": "TOULOUSE FM",
+    "muxes": 1,
+    "raw_key": "DAB_F68A",
+    "source": "cached"
+  },
+  "F68D": {
+    "name": "Radio Larzac",
+    "muxes": 1,
+    "raw_key": "DAB_F68D",
+    "source": "radiobrowser",
+    "size": [
+      189,
+      240
+    ]
+  },
+  "F68E": {
+    "name": "Radio Temps",
+    "muxes": 1,
+    "raw_key": "DAB_F68E",
+    "source": "radiobrowser",
+    "size": [
+      800,
+      800
+    ]
+  },
+  "F694": {
+    "name": "Radio de la Save",
+    "muxes": 1,
+    "raw_key": "DAB_F694",
+    "source": "rb_homepage",
+    "size": [
+      960,
+      960
+    ]
+  },
+  "F695": {
+    "name": "Canal Sud",
+    "muxes": 1,
+    "raw_key": "DAB_F695",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F697": {
+    "name": "Radio Coteaux",
+    "muxes": 1,
+    "raw_key": "DAB_F697",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F6A0": {
+    "name": "Radio Clapas",
+    "muxes": 1,
+    "raw_key": "DAB_F6A0",
+    "source": "radiobrowser",
+    "size": [
+      140,
+      140
+    ]
+  },
+  "F6A2": {
+    "name": "Fréquence Luz",
+    "muxes": 1,
+    "raw_key": "DAB_F6A2",
+    "source": "rb_homepage",
+    "size": [
+      180,
+      180
+    ]
+  },
+  "F6A3": {
+    "name": "Radio Lodéve",
+    "muxes": 1,
+    "raw_key": "DAB_F6A3",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F6A6": {
+    "name": "VFM",
+    "muxes": 1,
+    "raw_key": "DAB_F6A6",
+    "source": "rb_homepage",
+    "size": [
+      1251,
+      942
+    ]
+  },
+  "F6A8": {
+    "name": "ATOMIC",
+    "muxes": 1,
+    "raw_key": "DAB_F6A8",
+    "source": "cached"
+  },
+  "F6A9": {
+    "name": "Radio Arrels",
+    "muxes": 1,
+    "raw_key": "DAB_F6A9",
+    "source": "radiobrowser",
+    "size": [
+      500,
+      500
+    ]
+  },
+  "F6AE": {
+    "name": "Décibel FM",
+    "muxes": 1,
+    "raw_key": "DAB_F6AE",
+    "source": "radiobrowser",
+    "size": [
+      919,
+      240
+    ]
+  },
+  "F6B2": {
+    "name": "Radio Fréquence Nîmes",
+    "muxes": 1,
+    "raw_key": "DAB_F6B2",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F6B5": {
+    "name": "RADIO BARTAS",
+    "muxes": 1,
+    "raw_key": "DAB_F6B5",
+    "source": "radiobrowser",
+    "size": [
+      386,
+      350
+    ]
+  },
+  "F6B7": {
+    "name": "FLASH NIMES",
+    "muxes": 1,
+    "raw_key": "DAB_F6B7",
+    "source": "radiobrowser",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "F6B8": {
+    "name": "LITTORAL",
+    "muxes": 1,
+    "raw_key": "DAB_F6B8",
+    "source": "cached"
+  },
+  "F6C0": {
+    "name": "RADIO PAIS",
+    "muxes": 1,
+    "raw_key": "DAB_F6C0",
+    "source": "cached"
+  },
+  "F6C2": {
+    "name": "Radio Escapades",
+    "muxes": 1,
+    "raw_key": "DAB_F6C2",
+    "source": "radiobrowser",
+    "size": [
+      445,
+      234
+    ]
+  },
+  "F6C3": {
+    "name": "Radio Margeride",
+    "muxes": 1,
+    "raw_key": "DAB_F6C3",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F6C4": {
+    "name": "Radio Ballade",
+    "muxes": 1,
+    "raw_key": "DAB_F6C4",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F6C5": {
+    "name": "Radio Campus Toulouse",
+    "muxes": 1,
+    "raw_key": "DAB_F6C5",
+    "source": "radiobrowser",
+    "size": [
+      48,
+      48
+    ]
+  },
+  "F6C7": {
+    "name": "FM EVANGILE 66",
+    "muxes": 1,
+    "raw_key": "DAB_F6C7",
+    "source": "cached"
+  },
+  "F6C8": {
+    "name": "Agora",
+    "muxes": 1,
+    "raw_key": "DAB_F6C8",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F6CA": {
+    "name": "DFM 930",
+    "muxes": 1,
+    "raw_key": "DAB_F6CA",
+    "source": "radiobrowser",
+    "size": [
+      222,
+      190
+    ]
+  },
+  "F6D1": {
+    "name": "Radio Inter-Val",
+    "muxes": 1,
+    "raw_key": "DAB_F6D1",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F6D3": {
+    "name": "Plus FM",
+    "muxes": 1,
+    "raw_key": "DAB_F6D3",
+    "source": "rb_homepage",
+    "size": [
+      180,
+      180
+    ]
+  },
+  "F6D5": {
+    "name": "RADIO LENGA D'OC",
+    "muxes": 2,
+    "raw_key": "DAB_F6D5",
+    "source": "cached"
+  },
+  "F6D6": {
+    "name": "RAJE Avignon",
+    "muxes": 1,
+    "raw_key": "DAB_F6D6",
+    "source": "rb_homepage",
+    "size": [
+      180,
+      180
+    ]
+  },
+  "F6E0": {
+    "name": "Radio Val Pireneos",
+    "muxes": 1,
+    "raw_key": "DAB_F6E0",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F6E2": {
+    "name": "Radio Festival",
+    "muxes": 1,
+    "raw_key": "DAB_F6E2",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F6E3": {
+    "name": "ONE FM",
+    "muxes": 1,
+    "raw_key": "DAB_F6E3",
+    "source": "radiobrowser",
+    "size": [
+      80,
+      80
+    ]
+  },
+  "F6FD": {
+    "name": "100% DAB+",
+    "muxes": 5,
+    "raw_key": "FR_F692_100_100",
+    "source": "reuse_existing"
+  },
+  "F6FE": {
+    "name": "RTS LaRADIOduSUD",
+    "muxes": 2,
+    "raw_key": "FR_F645_RTS",
+    "source": "reuse_existing"
+  },
+  "F6FF": {
+    "name": "100%SOUVENIRS",
+    "muxes": 3,
+    "raw_key": "FR_F692_100_100",
+    "source": "reuse_existing"
+  },
+  "F731": {
+    "name": "Accent 4",
+    "muxes": 1,
+    "raw_key": "DAB_F731",
+    "source": "rb_homepage",
+    "size": [
+      180,
+      180
+    ]
+  },
+  "F733": {
+    "name": "LATITUDE",
+    "muxes": 1,
+    "raw_key": "DAB_F733",
+    "source": "cached"
+  },
+  "F738": {
+    "name": "MAGNUM LA RADIO",
+    "muxes": 1,
+    "raw_key": "FR_F73B_MAGNUM",
+    "source": "reuse_existing"
+  },
+  "F739": {
+    "name": "Radio Jerico",
+    "muxes": 1,
+    "raw_key": "DAB_F739",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F743": {
+    "name": "Direct FM Nancy",
+    "muxes": 1,
+    "raw_key": "DAB_F743",
+    "source": "cached"
+  },
+  "F744": {
+    "name": "Judaïca",
+    "muxes": 1,
+    "raw_key": "DAB_F744",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F750": {
+    "name": "RVM",
+    "muxes": 1,
+    "raw_key": "DAB_F750",
+    "source": "rb_homepage",
+    "size": [
+      2323,
+      2323
+    ]
+  },
+  "F753": {
+    "name": "RCF Lorraine Nancy",
+    "muxes": 1,
+    "raw_key": "FR_F851_RCF",
+    "source": "reuse_prefix"
+  },
+  "F75B": {
+    "name": "Fréquence Verte",
+    "muxes": 1,
+    "raw_key": "DAB_F75B",
+    "source": "cached"
+  },
+  "F784": {
+    "name": "AZUR FM",
+    "muxes": 3,
+    "raw_key": "DAB_F784",
+    "source": "cached"
+  },
+  "F791": {
+    "name": "Est FM",
+    "muxes": 1,
+    "raw_key": "DAB_F791",
+    "source": "rb_homepage",
+    "size": [
+      434,
+      433
+    ]
+  },
+  "F793": {
+    "name": "RADIO MELODIE",
+    "muxes": 1,
+    "raw_key": "DAB_F793",
+    "source": "cached"
+  },
+  "F795": {
+    "name": "ECN",
+    "muxes": 4,
+    "raw_key": "DAB_F795",
+    "source": "cached"
+  },
+  "F796": {
+    "name": "Radio Déclic",
+    "muxes": 1,
+    "raw_key": "DAB_F796",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F797": {
+    "name": "Meuse FM",
+    "muxes": 1,
+    "raw_key": "DAB_F797",
+    "source": "radiobrowser",
+    "size": [
+      471,
+      188
+    ]
+  },
+  "F798": {
+    "name": "Radio A.R.I.A.",
+    "muxes": 1,
+    "raw_key": "DAB_F798",
+    "source": "radiobrowser",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "F7A6": {
+    "name": "Radio Cristal",
+    "muxes": 1,
+    "raw_key": "DAB_F7A6",
+    "source": "rb_homepage",
+    "size": [
+      180,
+      180
+    ]
+  },
+  "F7AB": {
+    "name": "LOR'FM",
+    "muxes": 2,
+    "raw_key": "DAB_F7AB",
+    "source": "cached"
+  },
+  "F7AC": {
+    "name": "Studio 1",
+    "muxes": 1,
+    "raw_key": "DAB_F7AC",
+    "source": "cached"
+  },
+  "F7AF": {
+    "name": "CERISE FM",
+    "muxes": 4,
+    "raw_key": "DAB_F7AF",
+    "source": "cached"
+  },
+  "F7B0": {
+    "name": "Radio Bellevue",
+    "muxes": 1,
+    "raw_key": "DAB_F7B0",
+    "source": "rb_homepage",
+    "size": [
+      180,
+      180
+    ]
+  },
+  "F7B2": {
+    "name": "RADIO MAU-NAU",
+    "muxes": 1,
+    "raw_key": "DAB_F7B2",
+    "source": "cached"
+  },
+  "F7B4": {
+    "name": "RADIO RDM",
+    "muxes": 1,
+    "raw_key": "DAB_F7B4",
+    "source": "cached"
+  },
+  "F7B8": {
+    "name": "Radio Graffiti",
+    "muxes": 1,
+    "raw_key": "DAB_F7B8",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F7C0": {
+    "name": "ACTIVE RADIO",
+    "muxes": 1,
+    "raw_key": "DAB_F7C0",
+    "source": "cached"
+  },
+  "F7C2": {
+    "name": "Radio Gué Mozot",
+    "muxes": 1,
+    "raw_key": "DAB_F7C2",
+    "source": "radiobrowser",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "F7F6": {
+    "name": "CHAMPAGNE FM",
+    "muxes": 1,
+    "raw_key": "FR_F748_CHAMP_FM",
+    "source": "reuse_existing"
+  },
+  "F7F7": {
+    "name": "MAGNUM LA RADIO",
+    "muxes": 4,
+    "raw_key": "FR_F73B_MAGNUM",
+    "source": "reuse_existing"
+  },
+  "F7F9": {
+    "name": "Radio MNE",
+    "muxes": 1,
+    "raw_key": "DAB_F7F9",
+    "source": "cached"
+  },
+  "F7FB": {
+    "name": "PLANETE",
+    "muxes": 1,
+    "raw_key": "DAB_F7FB",
+    "source": "cached"
+  },
+  "F7FC": {
+    "name": "RADIO JUDAICA",
+    "muxes": 1,
+    "raw_key": "DAB_F7FC",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F7FD": {
+    "name": "REC",
+    "muxes": 1,
+    "raw_key": "DAB_F7FD",
+    "source": "cached"
+  },
+  "F835": {
+    "name": "VIRGIN RADIO",
+    "muxes": 28,
+    "raw_key": "FR_F219_VIRGIN",
+    "source": "reuse_prefix"
+  },
+  "F83E": {
+    "name": "M RADIO LYON",
+    "muxes": 1,
+    "raw_key": "FR_F225_MFMRADIO",
+    "source": "reuse_existing"
+  },
+  "F842": {
+    "name": "RADIO ESPACE",
+    "muxes": 4,
+    "raw_key": "DAB_F842",
+    "source": "reuse_prefix"
+  },
+  "F843": {
+    "name": "Rock FM",
+    "muxes": 1,
+    "raw_key": "DAB_F843",
+    "source": "rb_homepage",
+    "size": [
+      180,
+      180
+    ]
+  },
+  "F844": {
+    "name": "TFM",
+    "muxes": 1,
+    "raw_key": "DAB_F844",
+    "source": "radiobrowser",
+    "size": [
+      284,
+      139
+    ]
+  },
+  "F847": {
+    "name": "RADIO MONT-BLANC",
+    "muxes": 1,
+    "raw_key": "DAB_F847",
+    "source": "reuse_prefix"
+  },
+  "F848": {
+    "name": "IMPACT FM",
+    "muxes": 2,
+    "raw_key": "DAB_F848",
+    "source": "cached"
+  },
+  "F850": {
+    "name": "Gresivaudan",
+    "muxes": 1,
+    "raw_key": "DAB_F850",
+    "source": "cached"
+  },
+  "F852": {
+    "name": "Déclic",
+    "muxes": 1,
+    "raw_key": "DAB_F852",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F853": {
+    "name": "R-DWA",
+    "muxes": 1,
+    "raw_key": "DAB_F853",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F859": {
+    "name": "F M R",
+    "muxes": 1,
+    "raw_key": "DAB_F859",
+    "source": "cached"
+  },
+  "F85D": {
+    "name": "PLAYLIST RADIO",
+    "muxes": 1,
+    "raw_key": "DAB_F85D",
+    "source": "cached"
+  },
+  "F85E": {
+    "name": "RADIO MILLENIUM",
+    "muxes": 1,
+    "raw_key": "DAB_F85E",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F867": {
+    "name": "Radio Semnoz",
+    "muxes": 1,
+    "raw_key": "DAB_F867",
+    "source": "cached"
+  },
+  "F868": {
+    "name": "RADIO DRAGON",
+    "muxes": 1,
+    "raw_key": "DAB_F868",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F869": {
+    "name": "Phare FM Grenoble",
+    "muxes": 1,
+    "raw_key": "FR_F7AD_PHARE_FM",
+    "source": "reuse_prefix"
+  },
+  "F86A": {
+    "name": "Phare FM",
+    "muxes": 1,
+    "raw_key": "FR_F7AD_PHARE_FM",
+    "source": "reuse_prefix"
+  },
+  "F86B": {
+    "name": "H2O Grand Annecy",
+    "muxes": 1,
+    "raw_key": "DAB_F86B",
+    "source": "rb_homepage",
+    "size": [
+      671,
+      363
+    ]
+  },
+  "F86C": {
+    "name": "RADIO FESTIVAL",
+    "muxes": 1,
+    "raw_key": "DAB_F86C",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F870": {
+    "name": "RADIO COULEUR CHARTREUSE",
+    "muxes": 1,
+    "raw_key": "DAB_F870",
+    "source": "rb_homepage",
+    "size": [
+      200,
+      200
+    ]
+  },
+  "F873": {
+    "name": "Radio MODUL",
+    "muxes": 1,
+    "raw_key": "DAB_F873",
+    "source": "rb_homepage",
+    "size": [
+      180,
+      180
+    ]
+  },
+  "F882": {
+    "name": "I S A",
+    "muxes": 5,
+    "raw_key": "DAB_F882",
+    "source": "reuse_prefix"
+  },
+  "F883": {
+    "name": "LYON 1ERE",
+    "muxes": 1,
+    "raw_key": "DAB_F883",
+    "source": "cached"
+  },
+  "F886": {
+    "name": "Soleil FM",
+    "muxes": 1,
+    "raw_key": "DAB_F886",
+    "source": "radiobrowser",
+    "size": [
+      48,
+      48
+    ]
+  },
+  "F887": {
+    "name": "TONIC RADIO",
+    "muxes": 4,
+    "raw_key": "DAB_F887",
+    "source": "cached"
+  },
+  "F888": {
+    "name": "Fréquence 7",
+    "muxes": 1,
+    "raw_key": "DAB_F888",
+    "source": "rb_homepage",
+    "size": [
+      48,
+      48
+    ]
+  },
+  "F889": {
+    "name": "RLF",
+    "muxes": 1,
+    "raw_key": "DAB_F889",
+    "source": "cached"
+  },
+  "F891": {
+    "name": "Campus Grenoble",
+    "muxes": 1,
+    "raw_key": "DAB_F891",
+    "source": "cached"
+  },
+  "F895": {
+    "name": "New's FM",
+    "muxes": 1,
+    "raw_key": "DAB_F895",
+    "source": "cached"
+  },
+  "F897": {
+    "name": "Sun 101.5",
+    "muxes": 1,
+    "raw_key": "DAB_F897",
+    "source": "radiobrowser",
+    "size": [
+      152,
+      152
+    ]
+  },
+  "F898": {
+    "name": "Radio Salam",
+    "muxes": 1,
+    "raw_key": "DAB_F898",
+    "source": "radiobrowser",
+    "size": [
+      289,
+      120
+    ]
+  },
+  "F8A1": {
+    "name": "MAX RADIO",
+    "muxes": 2,
+    "raw_key": "DAB_F8A1",
+    "source": "cached"
+  },
+  "F8A4": {
+    "name": "CAPSAO",
+    "muxes": 3,
+    "raw_key": "DAB_F8A4",
+    "source": "cached"
+  },
+  "F8A6": {
+    "name": "RADIO ELLEBORE",
+    "muxes": 1,
+    "raw_key": "DAB_F8A6",
+    "source": "cached"
+  },
+  "F8A7": {
+    "name": "R K S",
+    "muxes": 1,
+    "raw_key": "DAB_F8A7",
+    "source": "cached"
+  },
+  "F8A9": {
+    "name": "SOL FM",
+    "muxes": 2,
+    "raw_key": "DAB_F8A9",
+    "source": "cached"
+  },
+  "F8AB": {
+    "name": "Info RC",
+    "muxes": 1,
+    "raw_key": "DAB_F8AB",
+    "source": "rb_homepage",
+    "size": [
+      64,
+      64
+    ]
+  },
+  "F8AC": {
+    "name": "Radio A",
+    "muxes": 1,
+    "raw_key": "DAB_F8AC",
+    "source": "rb_homepage",
+    "size": [
+      180,
+      180
+    ]
+  },
+  "F8AD": {
+    "name": "Radio Pluriel",
+    "muxes": 1,
+    "raw_key": "DAB_F8AD",
+    "source": "cached"
+  },
+  "F8AF": {
+    "name": "RADIO MICHELINE",
+    "muxes": 1,
+    "raw_key": "DAB_F8AF",
+    "source": "radiobrowser",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "F8B2": {
+    "name": "Radio Zig Zag",
+    "muxes": 1,
+    "raw_key": "DAB_F8B2",
+    "source": "radiobrowser",
+    "size": [
+      402,
+      399
+    ]
+  },
+  "F8B3": {
+    "name": "ACTIV DAB+",
+    "muxes": 1,
+    "raw_key": "DAB_F8B3",
+    "source": "cached"
+  },
+  "F8B5": {
+    "name": "Radio Armenie",
+    "muxes": 1,
+    "raw_key": "DAB_F8B5",
+    "source": "cached"
+  },
+  "F8C0": {
+    "name": "Radio d'Ici",
+    "muxes": 1,
+    "raw_key": "DAB_F8C0",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F8C1": {
+    "name": "R'Tignes",
+    "muxes": 1,
+    "raw_key": "DAB_F8C1",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F8C5": {
+    "name": "Radio Val d'Isère",
+    "muxes": 1,
+    "raw_key": "DAB_F8C5",
+    "source": "rb_homepage",
+    "size": [
+      180,
+      180
+    ]
+  },
+  "F8C7": {
+    "name": "Radio Zones",
+    "muxes": 1,
+    "raw_key": "DAB_F8C7",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F8C8": {
+    "name": "Radio Saint-Ferréol",
+    "muxes": 1,
+    "raw_key": "DAB_F8C8",
+    "source": "rb_homepage",
+    "size": [
+      536,
+      239
+    ]
+  },
+  "F8FC": {
+    "name": "I S A Hits",
+    "muxes": 2,
+    "raw_key": "DAB_F882",
+    "source": "reuse_existing"
+  },
+  "F8FD": {
+    "name": "I S A Gold",
+    "muxes": 2,
+    "raw_key": "DAB_F882",
+    "source": "reuse_existing"
+  },
+  "F8FE": {
+    "name": "RADIO PITCHOUN",
+    "muxes": 24,
+    "raw_key": "DAB_F8FE",
+    "source": "reuse_prefix"
+  },
+  "F8FF": {
+    "name": "Oxygene",
+    "muxes": 1,
+    "raw_key": "FR_F8AA_OXYGENE",
+    "source": "reuse_prefix"
+  },
+  "F932": {
+    "name": "Radio 6",
+    "muxes": 4,
+    "raw_key": "DAB_F932",
+    "source": "cached"
+  },
+  "F933": {
+    "name": "Mona FM",
+    "muxes": 1,
+    "raw_key": "DAB_F933",
+    "source": "cached"
+  },
+  "F934": {
+    "name": "METROPOLYS",
+    "muxes": 2,
+    "raw_key": "DAB_F934",
+    "source": "cached"
+  },
+  "F935": {
+    "name": "Delta FM",
+    "muxes": 1,
+    "raw_key": "DAB_F935",
+    "source": "radiobrowser",
+    "size": [
+      48,
+      48
+    ]
+  },
+  "F941": {
+    "name": "Uylenspiegel",
+    "muxes": 1,
+    "raw_key": "DAB_F941",
+    "source": "cached"
+  },
+  "F942": {
+    "name": "RDL",
+    "muxes": 1,
+    "raw_key": "DAB_F942",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F943": {
+    "name": "Horizon",
+    "muxes": 1,
+    "raw_key": "DAB_F943",
+    "source": "radiobrowser",
+    "size": [
+      1599,
+      1600
+    ]
+  },
+  "F946": {
+    "name": "RPL radio",
+    "muxes": 1,
+    "raw_key": "DAB_F946",
+    "source": "cached"
+  },
+  "F948": {
+    "name": "PLUS",
+    "muxes": 1,
+    "raw_key": "DAB_F948",
+    "source": "cached"
+  },
+  "F949": {
+    "name": "Echo FM",
+    "muxes": 1,
+    "raw_key": "DAB_F949",
+    "source": "rb_homepage",
+    "size": [
+      180,
+      180
+    ]
+  },
+  "F952": {
+    "name": "CAMPUS AMIENS",
+    "muxes": 1,
+    "raw_key": "DAB_F952",
+    "source": "cached"
+  },
+  "F953": {
+    "name": "Radio 3 des",
+    "muxes": 1,
+    "raw_key": "DAB_F953",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "F978": {
+    "name": "Micros-Rebelles",
+    "muxes": 1,
+    "raw_key": "DAB_F978",
+    "source": "radiobrowser",
+    "size": [
+      157,
+      157
+    ]
+  },
+  "F982": {
+    "name": "Planète FM",
+    "muxes": 1,
+    "raw_key": "DAB_F982",
+    "source": "rb_homepage",
+    "size": [
+      250,
+      167
+    ]
+  },
+  "F985": {
+    "name": "BLC",
+    "muxes": 1,
+    "raw_key": "DAB_F985",
+    "source": "cached"
+  },
+  "F986": {
+    "name": "GALAXIE RADIO",
+    "muxes": 1,
+    "raw_key": "DAB_F986",
+    "source": "cached"
+  },
+  "F988": {
+    "name": "GALAXIE RADIO",
+    "muxes": 1,
+    "raw_key": "DAB_F988",
+    "source": "cached"
+  },
+  "F989": {
+    "name": "RADIO CAMPUS",
+    "muxes": 2,
+    "raw_key": "DAB_F989",
+    "source": "cached"
+  },
+  "F990": {
+    "name": "BANQUISE",
+    "muxes": 1,
+    "raw_key": "DAB_F990",
+    "source": "cached"
+  },
+  "F993": {
+    "name": "PFM",
+    "muxes": 1,
+    "raw_key": "DAB_F993",
+    "source": "cached"
+  },
+  "F994": {
+    "name": "Radio Club",
+    "muxes": 1,
+    "raw_key": "DAB_F994",
+    "source": "radiobrowser",
+    "size": [
+      270,
+      270
+    ]
+  },
+  "F9EF": {
+    "name": "DELTA FM (dab)",
+    "muxes": 3,
+    "raw_key": "DAB_F9EF",
+    "source": "cached"
+  },
+  "F9F1": {
+    "name": "FUEGO",
+    "muxes": 22,
+    "raw_key": "DAB_F9F1",
+    "source": "cached"
+  },
+  "F9F4": {
+    "name": "RADIO MARIAFR",
+    "muxes": 7,
+    "raw_key": "DAB_F9F4",
+    "source": "reuse_prefix"
+  },
+  "F9F5": {
+    "name": "MELODY",
+    "muxes": 40,
+    "raw_key": "DAB_F9F5",
+    "source": "cached"
+  },
+  "F9F7": {
+    "name": "PLAYLOUD",
+    "muxes": 2,
+    "raw_key": "DAB_F9F7",
+    "source": "cached"
+  },
+  "F9F8": {
+    "name": "DELTA +",
+    "muxes": 2,
+    "raw_key": "DAB_F9F8",
+    "source": "cached"
+  },
+  "F9FA": {
+    "name": "Happyness Radio",
+    "muxes": 1,
+    "raw_key": "DAB_F9FA",
+    "source": "cached"
+  },
+  "F9FC": {
+    "name": "R.C.V.99",
+    "muxes": 1,
+    "raw_key": "DAB_F9FC",
+    "source": "cached"
+  },
+  "F9FD": {
+    "name": "BOOMERANG",
+    "muxes": 1,
+    "raw_key": "DAB_F9FD",
+    "source": "cached"
+  },
+  "F9FF": {
+    "name": "CONTACT",
+    "muxes": 1,
+    "raw_key": "DAB_F9FF",
+    "source": "cached"
+  },
+  "FA33": {
+    "name": "RADIO OXYGENE",
+    "muxes": 1,
+    "raw_key": "DAB_FA33",
+    "source": "radiobrowser",
+    "size": [
+      105,
+      48
+    ]
+  },
+  "FA37": {
+    "name": "NTI",
+    "muxes": 1,
+    "raw_key": "DAB_FA37",
+    "source": "cached"
+  },
+  "FA38": {
+    "name": "NEPTUNE",
+    "muxes": 1,
+    "raw_key": "DAB_FA38",
+    "source": "cached"
+  },
+  "FA40": {
+    "name": "FORUM MAINE ET LOIRE",
+    "muxes": 1,
+    "raw_key": "FR_F552_FORUM",
+    "source": "reuse_prefix"
+  },
+  "FA41": {
+    "name": "GRAFFITI",
+    "muxes": 1,
+    "raw_key": "DAB_FA41",
+    "source": "cached"
+  },
+  "FA44": {
+    "name": "JET FM",
+    "muxes": 3,
+    "raw_key": "DAB_FA44",
+    "source": "cached"
+  },
+  "FA45": {
+    "name": "RFC",
+    "muxes": 1,
+    "raw_key": "DAB_FA45",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FA54": {
+    "name": "RADIO PAYS DE LEON",
+    "muxes": 1,
+    "raw_key": "DAB_FA54",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FA55": {
+    "name": "Radio Chrono",
+    "muxes": 1,
+    "raw_key": "DAB_FA55",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FA56": {
+    "name": "ALTERNANTES",
+    "muxes": 2,
+    "raw_key": "DAB_FA56",
+    "source": "cached"
+  },
+  "FA58": {
+    "name": "RCA",
+    "muxes": 5,
+    "raw_key": "DAB_FA58",
+    "source": "cached"
+  },
+  "FA59": {
+    "name": "R.M.N",
+    "muxes": 6,
+    "raw_key": "DAB_FA59",
+    "source": "cached"
+  },
+  "FA5B": {
+    "name": "TIMBRE FM",
+    "muxes": 1,
+    "raw_key": "DAB_FA5B",
+    "source": "cached"
+  },
+  "FA5D": {
+    "name": "ATLANTIS",
+    "muxes": 1,
+    "raw_key": "DAB_FA5D",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FA5F": {
+    "name": "LEGENDE FM",
+    "muxes": 1,
+    "raw_key": "DAB_FA5F",
+    "source": "cached"
+  },
+  "FA63": {
+    "name": "JADE FM",
+    "muxes": 1,
+    "raw_key": "DAB_FA63",
+    "source": "radiobrowser",
+    "size": [
+      256,
+      256
+    ]
+  },
+  "FA64": {
+    "name": "Radio Balises",
+    "muxes": 1,
+    "raw_key": "DAB_FA64",
+    "source": "cached"
+  },
+  "FA80": {
+    "name": "RADIO LASER",
+    "muxes": 1,
+    "raw_key": "DAB_FA80",
+    "source": "cached"
+  },
+  "FA81": {
+    "name": "FIDELITE",
+    "muxes": 2,
+    "raw_key": "DAB_FA81",
+    "source": "cached"
+  },
+  "FA83": {
+    "name": "JAIME RADIO",
+    "muxes": 4,
+    "raw_key": "DAB_FA83",
+    "source": "cached"
+  },
+  "FA84": {
+    "name": "Radio Bonheur",
+    "muxes": 1,
+    "raw_key": "DAB_FEEB",
+    "source": "reuse_prefix"
+  },
+  "FA85": {
+    "name": "Canal B",
+    "muxes": 1,
+    "raw_key": "DAB_FA85",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FA86": {
+    "name": "PLUM'FM",
+    "muxes": 1,
+    "raw_key": "DAB_FA86",
+    "source": "cached"
+  },
+  "FA88": {
+    "name": "OCEANE",
+    "muxes": 6,
+    "raw_key": "DAB_FA88",
+    "source": "cached"
+  },
+  "FA89": {
+    "name": " S U N",
+    "muxes": 2,
+    "raw_key": "DAB_FA89",
+    "source": "cached"
+  },
+  "FA92": {
+    "name": "ARVORIG FM",
+    "muxes": 1,
+    "raw_key": "DAB_FA92",
+    "source": "cached"
+  },
+  "FA93": {
+    "name": "C Lab",
+    "muxes": 1,
+    "raw_key": "DAB_FA93",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FA95": {
+    "name": "Sing Sing",
+    "muxes": 1,
+    "raw_key": "DAB_FA95",
+    "source": "radiobrowser",
+    "size": [
+      638,
+      97
+    ]
+  },
+  "FA96": {
+    "name": "Décibel",
+    "muxes": 1,
+    "raw_key": "DAB_FA96",
+    "source": "radiobrowser",
+    "size": [
+      919,
+      240
+    ]
+  },
+  "FA98": {
+    "name": "FREQUENCE MUTINE",
+    "muxes": 1,
+    "raw_key": "DAB_FA98",
+    "source": "cached"
+  },
+  "FA99": {
+    "name": "Radio Kreiz Breizh",
+    "muxes": 1,
+    "raw_key": "DAB_FA99",
+    "source": "rb_homepage",
+    "size": [
+      180,
+      180
+    ]
+  },
+  "FA9B": {
+    "name": "Radio Soleil 35",
+    "muxes": 1,
+    "raw_key": "DAB_FA9B",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FA9C": {
+    "name": "Radio Nord Bretagne",
+    "muxes": 1,
+    "raw_key": "DAB_FA9C",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FAA1": {
+    "name": "Radio Univers",
+    "muxes": 1,
+    "raw_key": "DAB_FAA1",
+    "source": "radiobrowser",
+    "size": [
+      80,
+      80
+    ]
+  },
+  "FAA2": {
+    "name": "RADIO BRO GWENE",
+    "muxes": 1,
+    "raw_key": "DAB_FAA2",
+    "source": "radiobrowser",
+    "size": [
+      853,
+      280
+    ]
+  },
+  "FAA3": {
+    "name": "Nov FM",
+    "muxes": 1,
+    "raw_key": "DAB_FAA3",
+    "source": "radiobrowser",
+    "size": [
+      2391,
+      1589
+    ]
+  },
+  "FAA4": {
+    "name": "RPS FM",
+    "muxes": 1,
+    "raw_key": "DAB_FAA4",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FAA5": {
+    "name": "HARMONIE",
+    "muxes": 1,
+    "raw_key": "DAB_FAA5",
+    "source": "cached"
+  },
+  "FAA9": {
+    "name": "Radio Activ'",
+    "muxes": 1,
+    "raw_key": "DAB_FAA9",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FAB1": {
+    "name": "PRUN'",
+    "muxes": 2,
+    "raw_key": "DAB_FAB1",
+    "source": "cached"
+  },
+  "FAB2": {
+    "name": "KERNEWS",
+    "muxes": 2,
+    "raw_key": "DAB_FAB2",
+    "source": "cached"
+  },
+  "FAB4": {
+    "name": "RADIO U",
+    "muxes": 3,
+    "raw_key": "DAB_FAB4",
+    "source": "cached"
+  },
+  "FAB6": {
+    "name": "EURADIO+",
+    "muxes": 8,
+    "raw_key": "DAB_FAB6",
+    "source": "cached"
+  },
+  "FAB8": {
+    "name": "NEPTUNE FM",
+    "muxes": 1,
+    "raw_key": "DAB_FAB8",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FAF3": {
+    "name": "TENDANCE OUEST",
+    "muxes": 2,
+    "raw_key": "FR_FB38_TENDANCE",
+    "source": "reuse_existing"
+  },
+  "FAF9": {
+    "name": "BRETAGNE 5",
+    "muxes": 4,
+    "raw_key": "DAB_FAF9",
+    "source": "cached"
+  },
+  "FAFA": {
+    "name": "OUEST TRACK",
+    "muxes": 1,
+    "raw_key": "DAB_FAFA",
+    "source": "cached"
+  },
+  "FAFB": {
+    "name": "RVS en dab+",
+    "muxes": 1,
+    "raw_key": "DAB_FAFB",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FAFD": {
+    "name": "OXYGENE",
+    "muxes": 1,
+    "raw_key": "FR_F8AA_OXYGENE",
+    "source": "reuse_existing"
+  },
+  "FB32": {
+    "name": "Radio VFM",
+    "muxes": 1,
+    "raw_key": "DAB_FB32",
+    "source": "cached"
+  },
+  "FB35": {
+    "name": "Sea FM",
+    "muxes": 1,
+    "raw_key": "DAB_FB35",
+    "source": "rb_homepage",
+    "size": [
+      180,
+      180
+    ]
+  },
+  "FB42": {
+    "name": "**666**",
+    "muxes": 1,
+    "raw_key": "DAB_FB42",
+    "source": "cached"
+  },
+  "FB43": {
+    "name": "Plus FM",
+    "muxes": 1,
+    "raw_key": "DAB_FB43",
+    "source": "rb_homepage",
+    "size": [
+      180,
+      180
+    ]
+  },
+  "FB44": {
+    "name": "RADIO ALBATROS",
+    "muxes": 1,
+    "raw_key": "DAB_FB44",
+    "source": "cached"
+  },
+  "FB46": {
+    "name": "Fréquence Sillé",
+    "muxes": 1,
+    "raw_key": "DAB_FB46",
+    "source": "cached"
+  },
+  "FB48": {
+    "name": "Radio Prevert",
+    "muxes": 1,
+    "raw_key": "DAB_FB48",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FB52": {
+    "name": "Radio Phénix",
+    "muxes": 1,
+    "raw_key": "DAB_FB52",
+    "source": "cached"
+  },
+  "FB54": {
+    "name": "Radio Principe Actif",
+    "muxes": 1,
+    "raw_key": "DAB_FB54",
+    "source": "rb_homepage",
+    "size": [
+      57,
+      57
+    ]
+  },
+  "FB55": {
+    "name": "Contact FM",
+    "muxes": 1,
+    "raw_key": "DAB_FB55",
+    "source": "radiobrowser",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FB56": {
+    "name": "HAG'FM",
+    "muxes": 1,
+    "raw_key": "DAB_FB56",
+    "source": "rb_homepage",
+    "size": [
+      180,
+      180
+    ]
+  },
+  "FB57": {
+    "name": "OXYGENE RADIO",
+    "muxes": 1,
+    "raw_key": "FR_F8AA_OXYGENE",
+    "source": "reuse_prefix"
+  },
+  "FB69": {
+    "name": "RCF ORNE",
+    "muxes": 1,
+    "raw_key": "FR_F851_RCF",
+    "source": "reuse_prefix"
+  },
+  "FB81": {
+    "name": "INTENSITÉ dab+",
+    "muxes": 1,
+    "raw_key": "DAB_FB81",
+    "source": "cached"
+  },
+  "FB86": {
+    "name": "RADIO ALPA",
+    "muxes": 1,
+    "raw_key": "DAB_FB86",
+    "source": "cached"
+  },
+  "FB90": {
+    "name": "RADIO GRAND CIEL",
+    "muxes": 1,
+    "raw_key": "DAB_FB90",
+    "source": "cached"
+  },
+  "FB91": {
+    "name": "ESPACE NORMANDIE",
+    "muxes": 2,
+    "raw_key": "DAB_FB91",
+    "source": "rb_homepage",
+    "size": [
+      1134,
+      709
+    ]
+  },
+  "FB92": {
+    "name": "Radio Flam",
+    "muxes": 1,
+    "raw_key": "DAB_FB92",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FB94": {
+    "name": "Pulse",
+    "muxes": 1,
+    "raw_key": "DAB_FB94",
+    "source": "rb_homepage",
+    "size": [
+      57,
+      57
+    ]
+  },
+  "FB95": {
+    "name": "Radio Coup de Foudre",
+    "muxes": 1,
+    "raw_key": "DAB_FB95",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FB96": {
+    "name": "Horizon FM",
+    "muxes": 1,
+    "raw_key": "DAB_FB96",
+    "source": "radiobrowser",
+    "size": [
+      1599,
+      1600
+    ]
+  },
+  "FBFB": {
+    "name": "Principe Actif",
+    "muxes": 1,
+    "raw_key": "DAB_FBFB",
+    "source": "cached"
+  },
+  "FBFC": {
+    "name": "SWEET FM 49 dab+",
+    "muxes": 1,
+    "raw_key": "FR_FB89_SWEET_FM",
+    "source": "reuse_existing"
+  },
+  "FBFD": {
+    "name": "FOREVER dab+",
+    "muxes": 4,
+    "raw_key": "DAB_FBFD",
+    "source": "reuse_prefix"
+  },
+  "FC36": {
+    "name": "Oméga Média",
+    "muxes": 1,
+    "raw_key": "DAB_FC36",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FC37": {
+    "name": "RADIO NUMERO 1",
+    "muxes": 1,
+    "raw_key": "DAB_FC37",
+    "source": "cached"
+  },
+  "FC40": {
+    "name": "SNR",
+    "muxes": 1,
+    "raw_key": "DAB_FC40",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FC42": {
+    "name": "PLEIN AIR",
+    "muxes": 2,
+    "raw_key": "DAB_FC42",
+    "source": "cached"
+  },
+  "FC46": {
+    "name": "Radio Bresse",
+    "muxes": 1,
+    "raw_key": "DAB_FC46",
+    "source": "radiobrowser",
+    "size": [
+      326,
+      215
+    ]
+  },
+  "FC51": {
+    "name": "RADIO BIP",
+    "muxes": 1,
+    "raw_key": "DAB_FC51",
+    "source": "cached"
+  },
+  "FC56": {
+    "name": "Comtoise Radio",
+    "muxes": 1,
+    "raw_key": "DAB_FC56",
+    "source": "radiobrowser",
+    "size": [
+      179,
+      56
+    ]
+  },
+  "FC57": {
+    "name": "Radio Fox",
+    "muxes": 1,
+    "raw_key": "DAB_FC57",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FC58": {
+    "name": "Radio Shalom Besançon",
+    "muxes": 1,
+    "raw_key": "DAB_FC58",
+    "source": "rb_homepage",
+    "size": [
+      180,
+      180
+    ]
+  },
+  "FC82": {
+    "name": "Radio Campus",
+    "muxes": 1,
+    "raw_key": "DAB_FC82",
+    "source": "cached"
+  },
+  "FC83": {
+    "name": "Radio Cactus",
+    "muxes": 1,
+    "raw_key": "DAB_FC83",
+    "source": "radiobrowser",
+    "size": [
+      150,
+      150
+    ]
+  },
+  "FC84": {
+    "name": "Radyonne FM",
+    "muxes": 1,
+    "raw_key": "DAB_FC84",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FC88": {
+    "name": "Tonic FM",
+    "muxes": 1,
+    "raw_key": "DAB_FC88",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FC89": {
+    "name": "RVM",
+    "muxes": 1,
+    "raw_key": "DAB_FC89",
+    "source": "rb_homepage",
+    "size": [
+      2323,
+      2323
+    ]
+  },
+  "FC90": {
+    "name": "Radio Prévert",
+    "muxes": 1,
+    "raw_key": "DAB_FC90",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FC91": {
+    "name": "Aléo",
+    "muxes": 1,
+    "raw_key": "DAB_FC91",
+    "source": "rb_homepage",
+    "size": [
+      1920,
+      437
+    ]
+  },
+  "FC93": {
+    "name": "Radio Swing",
+    "muxes": 1,
+    "raw_key": "DAB_FC93",
+    "source": "radiobrowser",
+    "size": [
+      286,
+      130
+    ]
+  },
+  "FC95": {
+    "name": "K6FM",
+    "muxes": 1,
+    "raw_key": "DAB_FC95",
+    "source": "cached"
+  },
+  "FC96": {
+    "name": "Plein Coeur",
+    "muxes": 3,
+    "raw_key": "DAB_FC96",
+    "source": "cached"
+  },
+  "FC99": {
+    "name": "Azur FM",
+    "muxes": 1,
+    "raw_key": "DAB_FC99",
+    "source": "radiobrowser",
+    "size": [
+      250,
+      250
+    ]
+  },
+  "FCFD": {
+    "name": "FREQUENCEPLUS",
+    "muxes": 1,
+    "raw_key": "FR_FC34_F_PLUS",
+    "source": "reuse_existing"
+  },
+  "FCFF": {
+    "name": "TRAN6STOR",
+    "muxes": 1,
+    "raw_key": "DAB_FCFF",
+    "source": "cached"
+  },
+  "FD33": {
+    "name": "Sunouest",
+    "muxes": 1,
+    "raw_key": "DAB_FD33",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FD34": {
+    "name": "WIT FM dab+",
+    "muxes": 5,
+    "raw_key": "DAB_FD34",
+    "source": "cached"
+  },
+  "FD37": {
+    "name": "Hélène FM",
+    "muxes": 1,
+    "raw_key": "DAB_FD37",
+    "source": "rb_homepage",
+    "size": [
+      180,
+      180
+    ]
+  },
+  "FD41": {
+    "name": "R BONNE NOUVELLE",
+    "muxes": 2,
+    "raw_key": "DAB_FD41",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FD42": {
+    "name": "Radio MDM",
+    "muxes": 1,
+    "raw_key": "DAB_FD42",
+    "source": "rb_homepage",
+    "size": [
+      180,
+      180
+    ]
+  },
+  "FD43": {
+    "name": "Isabelle FM",
+    "muxes": 1,
+    "raw_key": "DAB_FD43",
+    "source": "radiobrowser",
+    "size": [
+      114,
+      114
+    ]
+  },
+  "FD44": {
+    "name": "ARL",
+    "muxes": 2,
+    "raw_key": "DAB_FD44",
+    "source": "cached"
+  },
+  "FD45": {
+    "name": "BLACKBOX dab+",
+    "muxes": 2,
+    "raw_key": "DAB_FD45",
+    "source": "cached"
+  },
+  "FD46": {
+    "name": "GURE IRRATIA",
+    "muxes": 1,
+    "raw_key": "DAB_FD46",
+    "source": "cached"
+  },
+  "FD48": {
+    "name": "LAPURDI",
+    "muxes": 1,
+    "raw_key": "DAB_FD48",
+    "source": "cached"
+  },
+  "FD56": {
+    "name": "Radios libres en Périgord",
+    "muxes": 1,
+    "raw_key": "DAB_FD56",
+    "source": "radiobrowser",
+    "size": [
+      4000,
+      4000
+    ]
+  },
+  "FD59": {
+    "name": "Attitude",
+    "muxes": 1,
+    "raw_key": "DAB_FD59",
+    "source": "radiobrowser",
+    "size": [
+      80,
+      80
+    ]
+  },
+  "FD5B": {
+    "name": "FOREVER dab+",
+    "muxes": 1,
+    "raw_key": "DAB_FBFD",
+    "source": "reuse_existing"
+  },
+  "FD5C": {
+    "name": "DUNES",
+    "muxes": 1,
+    "raw_key": "DAB_FD5C",
+    "source": "cached"
+  },
+  "FD82": {
+    "name": "Mélodie FM",
+    "muxes": 1,
+    "raw_key": "DAB_FD82",
+    "source": "rb_homepage",
+    "size": [
+      1500,
+      1000
+    ]
+  },
+  "FD83": {
+    "name": "Radio Collége",
+    "muxes": 1,
+    "raw_key": "DAB_FD83",
+    "source": "radiobrowser",
+    "size": [
+      400,
+      400
+    ]
+  },
+  "FD85": {
+    "name": "DEMOISELLE FM",
+    "muxes": 1,
+    "raw_key": "DAB_FD85",
+    "source": "cached"
+  },
+  "FD86": {
+    "name": "Radio Cadence Musique",
+    "muxes": 1,
+    "raw_key": "DAB_FD86",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FD89": {
+    "name": "Radio Star",
+    "muxes": 1,
+    "raw_key": "FR_F440_STAR",
+    "source": "reuse_prefix"
+  },
+  "FD90": {
+    "name": "Radio Vallée Bergerac",
+    "muxes": 1,
+    "raw_key": "DAB_FD90",
+    "source": "rb_homepage",
+    "size": [
+      1600,
+      1804
+    ]
+  },
+  "FD92": {
+    "name": "Cristal FM",
+    "muxes": 1,
+    "raw_key": "DAB_FD92",
+    "source": "rb_homepage",
+    "size": [
+      180,
+      180
+    ]
+  },
+  "FD98": {
+    "name": "Radio Espoir",
+    "muxes": 1,
+    "raw_key": "DAB_FD98",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FD99": {
+    "name": "La Clé des Ondes",
+    "muxes": 1,
+    "raw_key": "DAB_FD99",
+    "source": "cached"
+  },
+  "FDA0": {
+    "name": "TERRE MARINE FM",
+    "muxes": 1,
+    "raw_key": "DAB_FDA0",
+    "source": "cached"
+  },
+  "FDA5": {
+    "name": "LIBERTE FM",
+    "muxes": 1,
+    "raw_key": "DAB_FDA5",
+    "source": "radiobrowser",
+    "size": [
+      256,
+      256
+    ]
+  },
+  "FDA7": {
+    "name": "AQUI FM BASSIN",
+    "muxes": 1,
+    "raw_key": "DAB_FDA7",
+    "source": "radiobrowser",
+    "size": [
+      64,
+      64
+    ]
+  },
+  "FDA8": {
+    "name": "PLAGEFM DAB+",
+    "muxes": 1,
+    "raw_key": "DAB_FDA8",
+    "source": "cached"
+  },
+  "FDA9": {
+    "name": "Radio Campus BX",
+    "muxes": 1,
+    "raw_key": "DAB_FDA9",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FDB2": {
+    "name": "ZOOM RADIO",
+    "muxes": 1,
+    "raw_key": "DAB_FDB2",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FDB4": {
+    "name": "INSIDE RADIO",
+    "muxes": 2,
+    "raw_key": "DAB_FDB4",
+    "source": "cached"
+  },
+  "FDB7": {
+    "name": "RDC",
+    "muxes": 1,
+    "raw_key": "DAB_FDB7",
+    "source": "radiobrowser",
+    "size": [
+      256,
+      256
+    ]
+  },
+  "FDB8": {
+    "name": "FOREVER dab+",
+    "muxes": 1,
+    "raw_key": "DAB_FBFD",
+    "source": "reuse_existing"
+  },
+  "FDB9": {
+    "name": "Radio Bonne Humeur",
+    "muxes": 1,
+    "raw_key": "DAB_FDB9",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FDFB": {
+    "name": "SURF FM+",
+    "muxes": 1,
+    "raw_key": "DAB_FDFB",
+    "source": "cached"
+  },
+  "FDFD": {
+    "name": "Nos Cultures",
+    "muxes": 1,
+    "raw_key": "DAB_FDFD",
+    "source": "cached"
+  },
+  "FE10": {
+    "name": "RFI",
+    "muxes": 6,
+    "raw_key": "DAB_FE10",
+    "source": "cached"
+  },
+  "FE11": {
+    "name": "Radio Saint-Barth FM",
+    "muxes": 1,
+    "raw_key": "FR_F220_NRJ",
+    "source": "reuse_prefix"
+  },
+  "FE30": {
+    "name": "Radio 2000",
+    "muxes": 1,
+    "raw_key": "DAB_FE30",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FE31": {
+    "name": "Ici et Maintenant",
+    "muxes": 1,
+    "raw_key": "FR_F220_NRJ",
+    "source": "reuse_prefix"
+  },
+  "FE32": {
+    "name": "Fréquence Protestante",
+    "muxes": 1,
+    "raw_key": "DAB_FE32",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FE34": {
+    "name": "TROPIQUES FM",
+    "muxes": 3,
+    "raw_key": "DAB_FE34",
+    "source": "reuse_prefix"
+  },
+  "FE36": {
+    "name": "Radio Plus FM",
+    "muxes": 1,
+    "raw_key": "FR_F220_NRJ",
+    "source": "reuse_prefix"
+  },
+  "FE38": {
+    "name": "Métis FM",
+    "muxes": 1,
+    "raw_key": "FR_F440_STAR",
+    "source": "reuse_prefix"
+  },
+  "FE39": {
+    "name": "Radio Star",
+    "muxes": 1,
+    "raw_key": "FR_F440_STAR",
+    "source": "reuse_prefix"
+  },
+  "FE41": {
+    "name": "ESPACE FM",
+    "muxes": 1,
+    "raw_key": "DAB_FE41",
+    "source": "cached"
+  },
+  "FE43": {
+    "name": "CHANTE FRANCE",
+    "muxes": 39,
+    "raw_key": "DAB_FE43",
+    "source": "reuse_prefix"
+  },
+  "FE45": {
+    "name": "VOLTAGE dab+",
+    "muxes": 1,
+    "raw_key": "DAB_FE45",
+    "source": "reuse_prefix"
+  },
+  "FE46": {
+    "name": "ALIGRE",
+    "muxes": 1,
+    "raw_key": "FR_F212_RFM",
+    "source": "reuse_prefix"
+  },
+  "FE50": {
+    "name": "GENERATIONS",
+    "muxes": 34,
+    "raw_key": "DAB_FE50",
+    "source": "reuse_prefix"
+  },
+  "FE53": {
+    "name": "MBS",
+    "muxes": 1,
+    "raw_key": "DAB_FE53",
+    "source": "cached"
+  },
+  "FE55": {
+    "name": "Radio Puisaleine",
+    "muxes": 1,
+    "raw_key": "DAB_FE55",
+    "source": "radiobrowser",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  "FE56": {
+    "name": "Horizon FM",
+    "muxes": 1,
+    "raw_key": "DAB_FE56",
+    "source": "radiobrowser",
+    "size": [
+      1599,
+      1600
+    ]
+  },
+  "FE57": {
+    "name": "Radio Oxygene",
+    "muxes": 1,
+    "raw_key": "FR_F8AA_OXYGENE",
+    "source": "reuse_prefix"
+  },
+  "FE58": {
+    "name": "Radio Valois Multien RVM",
+    "muxes": 1,
+    "raw_key": "DAB_FE58",
+    "source": "rb_homepage",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "FE59": {
+    "name": "France Maghreb",
+    "muxes": 1,
+    "raw_key": "DAB_F22D",
+    "source": "reuse_prefix"
+  },
+  "FE5A": {
+    "name": "EvryOne",
+    "muxes": 1,
+    "raw_key": "DAB_FE5A",
+    "source": "radiobrowser",
+    "size": [
+      180,
+      180
+    ]
+  },
+  "FE5B": {
+    "name": "Fun Radio",
+    "muxes": 1,
+    "raw_key": "FR_F217_FUN",
+    "source": "reuse_prefix"
+  },
+  "FE5E": {
+    "name": "RADIO LIBERTAIRE",
+    "muxes": 1,
+    "raw_key": "DAB_FE5E",
+    "source": "cached"
+  },
+  "FE5F": {
+    "name": "RTL 2",
+    "muxes": 1,
+    "raw_key": "FR_F215_RTL2",
+    "source": "reuse_prefix"
+  },
+  "FE60": {
+    "name": "Zinfosradio",
+    "muxes": 1,
+    "raw_key": "DAB_FE60",
+    "source": "rb_homepage",
+    "size": [
+      699,
+      700
+    ]
+  },
+  "FE67": {
+    "name": "Nostalgie Guyane",
+    "muxes": 1,
+    "raw_key": "FR_F218_NOSTALGI",
+    "source": "reuse_prefix"
+  },
+  "FE68": {
+    "name": "CHERIE FM GUADELOUPE",
+    "muxes": 1,
+    "raw_key": "FR_F224_CHERIEFM",
+    "source": "reuse_prefix"
+  },
+  "FE69": {
+    "name": "RMV",
+    "muxes": 1,
+    "raw_key": "DAB_FE69",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FE6C": {
+    "name": "TROPIC FM",
+    "muxes": 1,
+    "raw_key": "DAB_FE6C",
+    "source": "radiobrowser",
+    "size": [
+      48,
+      48
+    ]
+  },
+  "FE6F": {
+    "name": "Radio Ntsika",
+    "muxes": 1,
+    "raw_key": "DAB_FE6F",
+    "source": "rb_homepage",
+    "size": [
+      1866,
+      1866
+    ]
+  },
+  "FE71": {
+    "name": "Radio Melodia",
+    "muxes": 1,
+    "raw_key": "DAB_FE71",
+    "source": "radiobrowser",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FE72": {
+    "name": "SUN FM",
+    "muxes": 1,
+    "raw_key": "DAB_FE72",
+    "source": "rb_homepage",
+    "size": [
+      512,
+      512
+    ]
+  },
+  "FE80": {
+    "name": "Radio Zirondel FM",
+    "muxes": 1,
+    "raw_key": "DAB_FE80",
+    "source": "radiobrowser",
+    "size": [
+      200,
+      200
+    ]
+  },
+  "FE81": {
+    "name": "Radio Vexin Val-de-Seine",
+    "muxes": 1,
+    "raw_key": "FR_F220_NRJ",
+    "source": "reuse_prefix"
+  },
+  "FE82": {
+    "name": "RADIO LOVELY",
+    "muxes": 1,
+    "raw_key": "DAB_FE82",
+    "source": "rb_homepage",
+    "size": [
+      512,
+      512
+    ]
+  },
+  "FE83": {
+    "name": "Vallée FM Radio Marne-la-Vallée",
+    "muxes": 1,
+    "raw_key": "DAB_FEFA",
+    "source": "reuse_prefix"
+  },
+  "FE84": {
+    "name": "Handi FM",
+    "muxes": 1,
+    "raw_key": "DAB_FE84",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FE86": {
+    "name": "SENSATIONS+",
+    "muxes": 2,
+    "raw_key": "DAB_FE86",
+    "source": "radiobrowser",
+    "size": [
+      48,
+      48
+    ]
+  },
+  "FE87": {
+    "name": "Radio Mercure",
+    "muxes": 1,
+    "raw_key": "DAB_FE87",
+    "source": "radiobrowser",
+    "size": [
+      500,
+      500
+    ]
+  },
+  "FE89": {
+    "name": "URBAN HIT",
+    "muxes": 2,
+    "raw_key": "DAB_FE89",
+    "source": "cached"
+  },
+  "FE90": {
+    "name": "Radio Plus",
+    "muxes": 1,
+    "raw_key": "DAB_FE90",
+    "source": "rb_homepage",
+    "size": [
+      180,
+      180
+    ]
+  },
+  "FE92": {
+    "name": "Radio Ginglet la Boucle",
+    "muxes": 1,
+    "raw_key": "DAB_FE92",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FE93": {
+    "name": "AFRICA RADIO",
+    "muxes": 15,
+    "raw_key": "DAB_FE93",
+    "source": "reuse_prefix"
+  },
+  "FE95": {
+    "name": "77 FM",
+    "muxes": 1,
+    "raw_key": "DAB_FE95",
+    "source": "rb_homepage",
+    "size": [
+      114,
+      114
+    ]
+  },
+  "FE96": {
+    "name": "Radio Mille Pattes",
+    "muxes": 1,
+    "raw_key": "DAB_FE96",
+    "source": "radiobrowser",
+    "size": [
+      60,
+      60
+    ]
+  },
+  "FE97": {
+    "name": "Mangembo FM",
+    "muxes": 1,
+    "raw_key": "DAB_FE97",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FE99": {
+    "name": "BPM",
+    "muxes": 1,
+    "raw_key": "DAB_FE99",
+    "source": "radiobrowser",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "FEA0": {
+    "name": "Radio Décibel",
+    "muxes": 1,
+    "raw_key": "DAB_FEA0",
+    "source": "radiobrowser",
+    "size": [
+      919,
+      240
+    ]
+  },
+  "FEA2": {
+    "name": "Radio Néo",
+    "muxes": 1,
+    "raw_key": "DAB_FEA2",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FEA3": {
+    "name": "Vivre FM",
+    "muxes": 1,
+    "raw_key": "DAB_FEA3",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FEA4": {
+    "name": "Radio Campus Paris",
+    "muxes": 1,
+    "raw_key": "DAB_FEA4",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FEA5": {
+    "name": "Radio La Voix du Nord",
+    "muxes": 1,
+    "raw_key": "DAB_FEA5",
+    "source": "radiobrowser",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "FEA6": {
+    "name": "Radio Carrefour",
+    "muxes": 1,
+    "raw_key": "DAB_FEA6",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FEA7": {
+    "name": "Radio L.G.B.",
+    "muxes": 1,
+    "raw_key": "DAB_FEA7",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FEA8": {
+    "name": "Radio Zantak",
+    "muxes": 1,
+    "raw_key": "FR_F224_CHERIEFM",
+    "source": "reuse_prefix"
+  },
+  "FEB1": {
+    "name": "Radio Espérance",
+    "muxes": 1,
+    "raw_key": "DAB_FEB1",
+    "source": "radiobrowser",
+    "size": [
+      120,
+      120
+    ]
+  },
+  "FEB3": {
+    "name": "Radio Imagine",
+    "muxes": 1,
+    "raw_key": "DAB_FEB3",
+    "source": "radiobrowser",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "FEC3": {
+    "name": "Radio Contact",
+    "muxes": 1,
+    "raw_key": "DAB_FEC3",
+    "source": "radiobrowser",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FEC5": {
+    "name": "Radio Liberté",
+    "muxes": 1,
+    "raw_key": "DAB_FEC5",
+    "source": "radiobrowser",
+    "size": [
+      256,
+      256
+    ]
+  },
+  "FEC7": {
+    "name": "Horizon FM +",
+    "muxes": 1,
+    "raw_key": "DAB_FEC7",
+    "source": "radiobrowser",
+    "size": [
+      1599,
+      1600
+    ]
+  },
+  "FECF": {
+    "name": "Inrocks Radio",
+    "muxes": 3,
+    "raw_key": "DAB_FECF",
+    "source": "cached"
+  },
+  "FED0": {
+    "name": "Antinea Radio",
+    "muxes": 5,
+    "raw_key": "DAB_FED0",
+    "source": "cached"
+  },
+  "FED2": {
+    "name": "Fun Radio Guyane",
+    "muxes": 1,
+    "raw_key": "FR_F217_FUN",
+    "source": "reuse_prefix"
+  },
+  "FED6": {
+    "name": "FG.CHIC",
+    "muxes": 1,
+    "raw_key": "DAB_FED6",
+    "source": "cached"
+  },
+  "FED9": {
+    "name": "EVASION DAB+",
+    "muxes": 2,
+    "raw_key": "FR_FE35_EVASION",
+    "source": "reuse_existing"
+  },
+  "FEDA": {
+    "name": "LaGrandeMusique",
+    "muxes": 1,
+    "raw_key": "DAB_FEDA",
+    "source": "cached"
+  },
+  "FEE1": {
+    "name": "Collector",
+    "muxes": 1,
+    "raw_key": "DAB_FEE1",
+    "source": "cached"
+  },
+  "FEE2": {
+    "name": "PANAME",
+    "muxes": 3,
+    "raw_key": "DAB_FEE2",
+    "source": "cached"
+  },
+  "FEE3": {
+    "name": "Phare FM",
+    "muxes": 6,
+    "raw_key": "FR_F7AD_PHARE_FM",
+    "source": "reuse_existing"
+  },
+  "FEE5": {
+    "name": "CINEMUSIC Radio",
+    "muxes": 1,
+    "raw_key": "DAB_FEE5",
+    "source": "cached"
+  },
+  "FEE6": {
+    "name": "Radio ALFA",
+    "muxes": 2,
+    "raw_key": "DAB_FEE6",
+    "source": "cached"
+  },
+  "FEE7": {
+    "name": "CAMPUS",
+    "muxes": 1,
+    "raw_key": "DAB_FEE7",
+    "source": "cached"
+  },
+  "FEE8": {
+    "name": "CROONER RADIO",
+    "muxes": 20,
+    "raw_key": "DAB_FEE8",
+    "source": "reuse_prefix"
+  },
+  "FEE9": {
+    "name": "LOVELY",
+    "muxes": 1,
+    "raw_key": "DAB_FEE9",
+    "source": "cached"
+  },
+  "FEEA": {
+    "name": "NRJ PARIS",
+    "muxes": 1,
+    "raw_key": "FR_F220_NRJ",
+    "source": "reuse_prefix"
+  },
+  "FEEB": {
+    "name": "BONHEUR DAB+",
+    "muxes": 13,
+    "raw_key": "DAB_FEEB",
+    "source": "cached"
+  },
+  "FEEC": {
+    "name": "MyZen Radio",
+    "muxes": 1,
+    "raw_key": "DAB_FEEC",
+    "source": "cached"
+  },
+  "FEED": {
+    "name": "Radio LiFE",
+    "muxes": 1,
+    "raw_key": "DAB_FEED",
+    "source": "cached"
+  },
+  "FEEE": {
+    "name": "107.7 IDF",
+    "muxes": 1,
+    "raw_key": "FR_F222_107_7_FM",
+    "source": "reuse_existing"
+  },
+  "FEF0": {
+    "name": "Radio Monaco",
+    "muxes": 1,
+    "raw_key": "DAB_FEF0",
+    "source": "cached"
+  },
+  "FEF1": {
+    "name": "RADIO J",
+    "muxes": 1,
+    "raw_key": "DAB_FEF1",
+    "source": "cached"
+  },
+  "FEF2": {
+    "name": "MAXXIMUM",
+    "muxes": 1,
+    "raw_key": "DAB_FEF2",
+    "source": "cached"
+  },
+  "FEF8": {
+    "name": "CAUSE COMMUNE",
+    "muxes": 1,
+    "raw_key": "DAB_FEF8",
+    "source": "cached"
+  },
+  "FEF9": {
+    "name": "LIVENATION RADIO",
+    "muxes": 1,
+    "raw_key": "DAB_FEF9",
+    "source": "cached"
+  },
+  "FEFA": {
+    "name": "TRACE",
+    "muxes": 2,
+    "raw_key": "DAB_FEFA",
+    "source": "cached"
+  },
+  "FEFB": {
+    "name": "RCF NOTRE DAME",
+    "muxes": 1,
+    "raw_key": "FR_F851_RCF",
+    "source": "reuse_existing"
+  },
+  "FEFC": {
+    "name": "MCD",
+    "muxes": 2,
+    "raw_key": "DAB_FEFC",
+    "source": "cached"
+  },
+  "FEFD": {
+    "name": "Happyness Oise",
+    "muxes": 1,
+    "raw_key": "DAB_FEFD",
+    "source": "cached"
+  },
+  "FEFE": {
+    "name": "WRP",
+    "muxes": 2,
+    "raw_key": "DAB_FEFE",
+    "source": "cached"
+  },
+  "FF39": {
+    "name": "Bréniges FM",
+    "muxes": 1,
+    "raw_key": "DAB_FF39",
+    "source": "rb_homepage",
+    "size": [
+      180,
+      180
+    ]
+  },
+  "FF3B": {
+    "name": "Radio Pays de Guéret",
+    "muxes": 1,
+    "raw_key": "DAB_FF3B",
+    "source": "radiobrowser",
+    "size": [
+      64,
+      64
+    ]
+  },
+  "FF41": {
+    "name": "BEAUB FM",
+    "muxes": 1,
+    "raw_key": "DAB_FF41",
+    "source": "cached"
+  },
+  "FF42": {
+    "name": "Radio Campus",
+    "muxes": 1,
+    "raw_key": "DAB_FF42",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FF43": {
+    "name": "HORIZON DAB",
+    "muxes": 1,
+    "raw_key": "DAB_FF43",
+    "source": "cached"
+  },
+  "FF44": {
+    "name": "LOGOS FM",
+    "muxes": 1,
+    "raw_key": "DAB_FF44",
+    "source": "cached"
+  },
+  "FF47": {
+    "name": "Radio Vassivière",
+    "muxes": 1,
+    "raw_key": "DAB_FF47",
+    "source": "rb_homepage",
+    "size": [
+      245,
+      245
+    ]
+  },
+  "FF48": {
+    "name": "RADIO ARVERNE",
+    "muxes": 1,
+    "raw_key": "DAB_FF48",
+    "source": "cached"
+  },
+  "FF52": {
+    "name": "RMB",
+    "muxes": 1,
+    "raw_key": "DAB_FF52",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FF53": {
+    "name": "RVA",
+    "muxes": 1,
+    "raw_key": "DAB_FF53",
+    "source": "cached"
+  },
+  "FF5A": {
+    "name": "Cosmic FM",
+    "muxes": 1,
+    "raw_key": "DAB_FF5A",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FF70": {
+    "name": "Radio Open FM",
+    "muxes": 1,
+    "raw_key": "DAB_FF70",
+    "source": "rb_homepage",
+    "size": [
+      180,
+      180
+    ]
+  },
+  "FF81": {
+    "name": "Radio PAC",
+    "muxes": 1,
+    "raw_key": "DAB_FF81",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  },
+  "FF82": {
+    "name": "Radio Craponne",
+    "muxes": 1,
+    "raw_key": "DAB_FF82",
+    "source": "rb_homepage",
+    "size": [
+      180,
+      180
+    ]
+  },
+  "FF85": {
+    "name": "FLASHFM LIMOUSIN",
+    "muxes": 1,
+    "raw_key": "DAB_FF85",
+    "source": "radiobrowser",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "FF88": {
+    "name": "RJFM",
+    "muxes": 1,
+    "raw_key": "DAB_FF88",
+    "source": "rb_homepage",
+    "size": [
+      281,
+      284
+    ]
+  },
+  "FF89": {
+    "name": "Radio Coquelicot",
+    "muxes": 1,
+    "raw_key": "DAB_FF89",
+    "source": "radiobrowser",
+    "size": [
+      150,
+      150
+    ]
+  },
+  "FF8A": {
+    "name": "Radio Vicomté",
+    "muxes": 1,
+    "raw_key": "DAB_FF8A",
+    "source": "radio_fr",
+    "size": [
+      300,
+      300
+    ]
+  }
+}
