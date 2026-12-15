@@ -1,70 +1,136 @@
 # Guide Utilisateur — Better Camera (`/etc/better_camera.conf`)
 
-Ce guide détaille les paramètres de `/etc/better_camera.conf`, indique clairement **ce qui agit sur VisioPark 1, sur VisioPark 2 ou sur les deux**, et explique les différents filtres (`easu`, `sharp`, `rcas`).
+Ce guide explique en détail **chaque paramètre** de `/etc/better_camera.conf`, les **concepts de traitement d'image** associés (`easu`, `sharp`, `rcas`, `contrast`, `vibrance`, `black`, `split`), l'impact selon votre équipement (**VisioPark 1** vs **VisioPark 2**), ainsi que des **exemples visuels**.
 
 ---
 
-## 1. Matrice d'impact des paramètres (VP1 vs VP2)
+## 1. Configuration par défaut (`/etc/better_camera.conf`)
 
-| Paramètre | Valeurs | Défaut | VisioPark 1 (`libVP1`) | VisioPark 2 (`libVP2`) | Rôle |
+```ini
+# Better Camera (VisioPark HD 819x624) - NAC Wave4
+# Apres modification, redemarrez : systemctl restart ovip-parking-aid.service
+hires=1
+scale=1.6
+shader=easu
+rcas=70
+contrast=50
+vibrance=55
+black=12
+split=0
+keep_360=1
+trace=1
+```
+
+---
+
+## 2. Matrice d'impact des paramètres (VP1 vs VP2)
+
+| Paramètre | Plage | Défaut | VisioPark 1 (`libVP1`) | VisioPark 2 (`libVP2`) | Rôle |
 |---|---|---|---|---|---|
-| **`shader`** | `stock` \| `sharp` \| `easu` | `easu` | **Actif** (passe `s4_lut`) | **Actif** (shader `libVP2`) | Algorithme principal d'échantillonnage / netteté (voir §2). |
-| **`rcas`** | `0` .. `100` | `70` | **Actif** (passe `fade_factor`) | **Actif** (shader `libVP2`) | Intensité du **Luma CAS / RCAS** (contraste adaptatif sur la luminance). Cumulable avec `shader`. |
-| **`contrast`** | `-50` .. `100` | `50` | **Actif** | **Actif** | Courbe S douce de contraste (supprime l'aspect plat du signal analogique). |
-| **`vibrance`** | `-50` .. `100` | `55` | **Actif** | **Actif** | Rehausse les couleurs ternes sans sur-saturer les couleurs déjà vives. |
-| **`black`** | `0` .. `30` | `12` | **Actif** | **Actif** | Ajuste le point noir (`12` = retire le voile laiteux sans boucher les zones sombres la nuit). |
-| **`split`** | `0` ou `1` | `0` | **Actif** | **Actif** | Mode comparaison en direct : barre jaune centrée sur la vue principale (`x = 450 px`), gauche = stock, droite = traité. |
-| **`hires`** | `0` ou `1` | `1` | **Actif** (`512×390` → `819×624`) | *Sans effet* (pas de FBO `512×390` sur VP2) | Supprime la perte de résolution du FBO intermédiaire sur VP1. |
-| **`scale`** | `1.0` .. `3.0` | `1.6` | **Actif** (`×1.6` = écran 10" WHD) | *Sans effet* | Facteur multiplicateur du FBO `hires` sur VP1. |
-| **`keep_360`** | `0` ou `1` | `1` | **Actif** (`eng_VPSM_Step`) | **Impossible depuis le NAC** | Empêche la disparition par timeout de la vue 360° à l'arrêt. Sur VP2, ce timeout est géré dans le **boîtier externe VisioPark 2**, pas dans le NAC. |
-| **`trace`** | `0` ou `1` | `1` | **Actif** | **Actif** | Écrit les logs dans `/tmp/better_camera.log` (`0` pour désactiver en usage quotidien). |
+| **`shader`** | `stock` \| `sharp` \| `easu` | `easu` | **Actif** (passe `s4_lut`) | **Actif** (shader `libVP2`) | Filtre principal d'échantillonnage et de reconstruction des contours. |
+| **`rcas`** | `0` .. `100` | `70` | **Actif** (passe `fade_factor`) | **Actif** (shader `libVP2`) | Intensité du filtre **Luma CAS / RCAS** (netteté adaptative sur la luminance). |
+| **`contrast`** | `-50` .. `100` | `50` | **Actif** | **Actif** | Courbe en S douce de contraste (redonne du relief au signal analogique). |
+| **`vibrance`** | `-50` .. `100` | `55` | **Actif** | **Actif** | Saturation intelligente (ravive les teintes ternes sans sur-saturer les couleurs vives). |
+| **`black`** | `0` .. `30` | `12` | **Actif** | **Actif** | Décalage du point noir pour supprimer le voile laiteux du signal CVBS. |
+| **`split`** | `0` ou `1` | `0` | **Actif** | **Actif** | Mode comparaison en direct : barre jaune au milieu de la vue principale (`x = 450 px`), gauche = stock, droite = traité. |
+| **`hires`** | `0` ou `1` | `1` | **Actif** (`512×390` → `819×624`) | *Sans effet* | Agrandit les FBO intermédiaires sur VP1 pour supprimer le double flou bilinéaire. |
+| **`scale`** | `1.0` .. `3.0` | `1.6` | **Actif** (`×1.6` = écran 10" WHD) | *Sans effet* | Facteur d'échelle des FBO `hires` sur VP1. |
+| **`keep_360`** | `0` ou `1` | `1` | **Actif** (`eng_VPSM_Step`) | **Impossible depuis le NAC** | Empêche la disparition par timeout de la vue 360° à l'arrêt. Sur VP2, ce timeout est géré par le **boîtier externe VisioPark 2**. |
+| **`trace`** | `0` ou `1` | `1` | **Actif** | **Actif** | Active le journal `/tmp/better_camera.log` (`0` pour désactiver en usage quotidien). |
 
 ---
 
-## 2. Différence entre `stock`, `sharp`, `easu` et `rcas`
+## 3. Explication détaillée de chaque concept
 
-- **`shader=stock`** : filtrage bilinéaire d'origine (doux, sans renforcement).
-- **`shader=sharp`** : filtre **Unsharp Mask borné** (*clamped unsharp* sur 5 pixels voisins). Renforce directement les micro-détails et les textures (bitume, lignes, trottoirs) tout en bloquant les halos blancs/noirs artificiels.
-- **`shader=easu`** : **Edge-Adaptive Spatial Upsampling** (inspiré d'AMD FSR 1.0, sur 12 pixels voisins). Analyse localement la direction des contours (horizontaux / verticaux) pour agrandir l'image en gardant des bords lisses et propres, avec moins d'effet d'escalier que `sharp`.
-- **`rcas=0..100`** : **Robust Contrast-Adaptive Sharpening** (Luma CAS). Agit uniquement sur la luminance en adaptant automatiquement la force selon le contraste local (renforce les zones molles sans saturer les zones déjà très contrastées).
-  - `rcas=0` : désactivé
-  - `rcas=35..50` : renforcement modéré
-  - `rcas=75..100` : renforcement marqué (recommandé pour tester sur VisioPark 2)
+### A. Netteté & reconstruction (`shader` et `rcas`)
+- **`shader=stock`** : filtrage bilinéaire d'origine du GPU. Image douce, sans accentuation.
+- **`shader=sharp` (Unsharp Mask borné 5-taps)** : compare chaque pixel à ses 4 voisins (haut, bas, gauche, droite) pour renforcer les micro-détails (bitume, trottoirs, plaques), tout en **bornant** le résultat entre le minimum et le maximum locaux (*clamped unsharp*) afin d'éviter les halos blancs ou noirs artificiels.
+- **`shader=easu` (Edge-Adaptive Spatial Upsampling)** : inspiré d'AMD FidelityFX Super Resolution (FSR 1.0). Il analyse un voisinage de **12 texels** pour détecter localement la direction des bords (horizontaux ou verticaux) et agrandir le signal `720×480` / `640×480` en préservant des lignes propres et lisses, avec moins d'effet d'escalier que `sharp`.
+- **`rcas` (Robust Contrast-Adaptive Sharpening / Luma CAS)** : agit **uniquement sur la luminance** (sans dériver les couleurs) en adaptant automatiquement la force du filtre au contraste local : il renforce les zones molles mais se retient automatiquement sur les contours déjà très tranchés. Cumulable avec `shader=easu` ou `shader=sharp`.
 
----
+### B. Colorimétrie & dynamique (`contrast`, `vibrance`, `black`)
+Le signal analogique CVBS des caméras PSA a naturellement un rendu un peu **plat, terne et laiteux** (les noirs tirent vers le gris foncé). Ces trois paramètres corrigent ce défaut directement dans le shader GPU, sans coût CPU :
 
-## 3. Profils recommandés
+- **`black` (Point noir, `0..30`, défaut `12`)** :
+  Soustrait un léger seuil dans les ombres puis ré-étale la plage jusqu'au blanc (`(c - bp) / (1 - bp)` avec `bp = black × 0.004`).
+  - `black=4` : enlève un léger voile (`1,6 %`).
+  - `black=12` : noirs profonds et propres de jour (`4,8 %`), image nettement plus « moderne ».
+  - *Conseil de nuit* : si les zones très sombres paraissent trop bouchées la nuit dans un parking non éclairé, baissez `black` vers `4` ou `6`.
+- **`contrast` (Courbe en S douce, `-50..100`, défaut `50`)** :
+  Mélange l'image avec une courbe en S (`smoothstep` : `3x² - 2x³`). Contrairement à un contraste linéaire brutal qui écrête les blancs et les noirs, une courbe en S accentue surtout les **tons moyens** (bitume, carrosseries, marquages) en douceur.
+  - `0` : désactivé
+  - `20..35` : naturel / modéré
+  - `50` : dynamique et très lisible (défaut)
+- **`vibrance` (Saturation intelligente, `-50..100`, défaut `55`)** :
+  Contrairement à une saturation classique qui pousse toutes les couleurs uniformément (au risque de rendre les feux stop rouges ou les lignes jaunes fluo), la **vibrance** calcule la saturation déjà présente sur chaque pixel et **amplifie surtout les couleurs ternes/délavées** tout en protégeant les couleurs déjà vives.
 
-### Pour VisioPark 2 (caméra avant + arrière, `libVP2.so`)
-- **Test netteté + contours propres (recommandé)** :
-  ```ini
-  shader=easu
-  rcas=80
-  trace=1
-  ```
-- **Test netteté maximale** :
-  ```ini
-  shader=sharp
-  rcas=90
-  trace=1
-  ```
-- **Comparaison rapide avec l'origine** : `shader=stock` et `rcas=0`.
-
-### Pour VisioPark 1 (caméra arrière seule, `libVP1.so`)
-- **Équilibré** : `hires=1`, `scale=1.6`, `shader=sharp`, `rcas=40`, `keep_360=1`
-- **Piqué maximal** : `hires=1`, `scale=1.6`, `shader=sharp`, `rcas=75`, `keep_360=1`
+### C. Outil de comparaison (`split`)
+- **`split=1`** : affiche une **barre verticale jaune** pile au centre de la vue caméra principale (`x = 450 px`).
+  - **À gauche** : image 100 % stock (sans `easu`, sans `rcas`, sans `contrast`/`vibrance`/`black`).
+  - **À droite** : image avec tous vos réglages actifs.
+  - Idéal pour ajuster vos réglages en direct sur l'écran de la voiture, puis remettre `split=0`.
 
 ---
 
-## 4. Appliquer un nouveau réglage à chaud (sans reboot)
+## 4. Exemples visuels générés
 
+Toutes les planches ci-dessous sont calculées avec les **formules exactes** des shaders GLSL embarqués dans `libbetter_camera.so` :
+
+- **Impact de `contrast` / `vibrance` / `black` et du mode `split=1` (VisioPark 2 `720×480` → `819×624`)** :
+  - Grille 6 profils : [examples/vp2_grading_comparison.png](examples/vp2_grading_comparison.png)
+  - Aperçu 1:1 du mode `split=1` : [examples/vp2_split_preview.png](examples/vp2_split_preview.png)
+- **Comparaison des shaders `stock` / `sharp` / `easu` / `rcas`** :
+  - VisioPark 2 (`720×480` → `819×624`) : [examples/vp2_comparison_grid.png](examples/vp2_comparison_grid.png)
+  - VisioPark 1 (`640×480` → FBO `512×390` vs `hires=1` `819×624`) : [examples/vp1_comparison_grid.png](examples/vp1_comparison_grid.png)
+  - Images individuelles VP2 (`819×624` 1:1) : [stock](examples/vp2_01_stock.png) | [sharp rcas=0](examples/vp2_02_sharp_rcas0.png) | [easu rcas=80](examples/vp2_03_easu_rcas80.png) | [sharp rcas=90](examples/vp2_04_sharp_rcas90.png)
+
+---
+
+## 5. Profils recommandés & réglage à chaud (sans reboot)
+
+### Profil Défaut / Poussé (très net et contrasté — défaut actuel)
+```ini
+hires=1
+scale=1.6
+shader=easu
+rcas=70
+contrast=50
+vibrance=55
+black=12
+split=0
+keep_360=1
+trace=0
+```
+
+### Profil Nuit / Doux (préserve au maximum les ombres)
+```ini
+hires=1
+scale=1.6
+shader=easu
+rcas=60
+contrast=25
+vibrance=30
+black=4
+split=0
+keep_360=1
+trace=0
+```
+
+### Profil Comparaison avant/après en direct (`split=1`)
+Ajoutez simplement `split=1` et redémarrez `ovip-parking-aid.service`.
+
+### Appliquer une modification sur le NAC (en SSH, sans reboot)
 ```sh
 mount -o remount,rw /
 cat > /etc/better_camera.conf <<'EOF'
 hires=1
 scale=1.6
 shader=easu
-rcas=80
+rcas=70
+contrast=50
+vibrance=55
+black=12
+split=0
 keep_360=1
 trace=1
 EOF
@@ -74,10 +140,8 @@ rm -f /tmp/better_camera.log
 systemctl restart ovip-parking-aid.service
 ```
 
-Activez ensuite la caméra puis vérifiez dans le log :
+Activez ensuite la caméra et vérifiez les logs :
 ```sh
 cat /tmp/better_camera.log
 ```
-Sur VisioPark 2, vous devez voir `viv_map: tex 1 720x480 fmt=0x8fc3` (flux NTSC UYVY confirmé) et `vp2 program ... replaced (shader=2 rcas=80 ...)` (ou `vp2 binary frag shader ...`).
-
-Des planches comparatives visuelles sont disponibles dans [examples/vp2_comparison_grid.png](examples/vp2_comparison_grid.png) et [examples/vp1_comparison_grid.png](examples/vp1_comparison_grid.png).
+Sur VisioPark 2, vous devez voir `viv_map: tex 1 720x480 fmt=0x8fc3` et `vp2 program ... replaced (shader=2 rcas=70 c=50 v=55 b=12 split=0)`.

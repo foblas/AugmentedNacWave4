@@ -6,7 +6,7 @@ Toutes les étapes se font directement en copier-coller dans le terminal SSH du 
 
 ## Phase 0 — Vérification (lecture seule)
 
-Copiez-collez le contenu de `scripts/00_preflight_check.sh` dans `/tmp/00_preflight_check.sh` puis exécutez :
+Copiez-collez `scripts/00_preflight_check.sh` dans `/tmp/00_preflight_check.sh` puis exécutez :
 
 ```sh
 sh /tmp/00_preflight_check.sh
@@ -34,7 +34,7 @@ Copiez-collez `scripts/02_apply_better_camera.sh` dans `/tmp/02_apply_better_cam
 sh /tmp/02_apply_better_camera.sh
 ```
 
-`ovip-parking-aid.service` redémarre immédiatement. Enclenchez la marche arrière puis vérifiez le journal :
+`ovip-parking-aid.service` redémarre immédiatement avec les réglages par défaut (`shader=easu`, `rcas=70`, `contrast=50`, `vibrance=55`, `black=12`, `split=0`). Enclenchez la caméra puis vérifiez le journal :
 
 ```sh
 cat /tmp/better_camera.log
@@ -42,8 +42,8 @@ cat /tmp/better_camera.log
 
 Vous devez voir :
 - Au démarrage : `better_camera loaded (VP1+VP2): ...`
-- Sur **VisioPark 1** : `hires: tex ... 512x390 -> 819x624`, `shader ...: s4_lut ... -> sharp`, `shader ...: fade_factor -> Luma CAS`
-- Sur **VisioPark 2** : `viv_map: tex ...`, `vp2 program ... replaced with Luma CAS` (ou `vp2 binary frag shader ...`)
+- Sur **VisioPark 1** : `hires: tex ... 512x390 -> 819x624`, `shader ...: s4_lut ... -> sharp`, `shader ...: fade_factor -> Luma CAS+Grade`
+- Sur **VisioPark 2** : `viv_map: tex 1 720x480 fmt=0x8fc3`, `vp2 program ... replaced (shader=2 rcas=70 c=50 v=55 b=12 split=0)`
 
 ---
 
@@ -55,11 +55,16 @@ Modifiez `/etc/better_camera.conf` (après `mount -o remount,rw /`) puis redéma
 systemctl restart ovip-parking-aid.service
 ```
 
-Paramètres disponibles :
-- `hires=1` (`0` pour revenir au FBO `512×390` sur VP1)
-- `shader=sharp` (`stock` pour désactiver le sharpen dans `s4_lut` sur VP1)
-- `rcas=35` (`0` à `100` pour ajuster l'intensité du Luma CAS sur VP1 et VP2)
-- `keep_360=1` (`0` pour restaurer l'effacement à l'arrêt de la vue 360° sur VP1)
+Paramètres disponibles (détails complets dans [USER_GUIDE.md](USER_GUIDE.md)) :
+- `shader=easu` (`stock` | `sharp` | `easu`) — **VP1 & VP2**
+- `rcas=70` (`0..100`, netteté Luma CAS) — **VP1 & VP2**
+- `contrast=50` (`-50..100`, courbe S de contraste) — **VP1 & VP2**
+- `vibrance=55` (`-50..100`, saturation intelligente) — **VP1 & VP2**
+- `black=12` (`0..30`, point noir / suppression voile laiteux) — **VP1 & VP2**
+- `split=0` (`0` ou `1`, comparaison gauche=stock / droite=traité à `x=450 px`) — **VP1 & VP2**
+- `hires=1` / `scale=1.6` (FBO `512×390` → `819×624`) — **VP1**
+- `keep_360=1` (maintien vue 360° à l'arrêt) — **VP1**
+- `trace=1` (`0` ou `1`, logs `/tmp/better_camera.log`) — **VP1 & VP2**
 
 ---
 
