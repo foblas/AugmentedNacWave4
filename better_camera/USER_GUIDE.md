@@ -17,6 +17,7 @@ contrast=50
 vibrance=55
 black=12
 split=0
+deinterlace=stock
 keep_360=1
 trace=1
 ```
@@ -33,6 +34,7 @@ trace=1
 | **`vibrance`** | `-50` .. `100` | `55` | **Actif** | **Actif** | Saturation intelligente (ravive les teintes ternes sans sur-saturer les couleurs vives). |
 | **`black`** | `0` .. `30` | `12` | **Actif** | **Actif** | Décalage du point noir pour supprimer le voile laiteux du signal CVBS. |
 | **`split`** | `0` ou `1` | `0` | **Actif** | **Actif** | Mode comparaison en direct : barre jaune au milieu de la vue principale (`x = 450 px`), gauche = stock, droite = traité. |
+| **`deinterlace`** | `stock` \| `off` \| `medium` \| `low` \| `high` | `stock` | **Actif** (`initIPU`) | **Actif** (`initIPU`) | Contrôle le désentrelacement matériel IPU i.MX6 (`/dev/mxc_ipu`). Par défaut le firmware initialise à `low` (`2`). |
 | **`hires`** | `0` ou `1` | `1` | **Actif** (`512×390` → `819×624`) | *Sans effet* | Agrandit les FBO intermédiaires sur VP1 pour supprimer le double flou bilinéaire. |
 | **`scale`** | `1.0` .. `3.0` | `1.6` | **Actif** (`×1.6` = écran 10" WHD) | *Sans effet* | Facteur d'échelle des FBO `hires` sur VP1. |
 | **`keep_360`** | `0` ou `1` | `1` | **Actif** (`eng_VPSM_Step`) | **Impossible depuis le NAC** | Empêche la disparition par timeout de la vue 360° à l'arrêt. Sur VP2, ce timeout est géré par le **boîtier externe VisioPark 2**. |
@@ -64,7 +66,13 @@ Le signal analogique CVBS des caméras PSA a naturellement un rendu un peu **pla
 - **`vibrance` (Saturation intelligente, `-50..100`, défaut `55`)** :
   Contrairement à une saturation classique qui pousse toutes les couleurs uniformément (au risque de rendre les feux stop rouges ou les lignes jaunes fluo), la **vibrance** calcule la saturation déjà présente sur chaque pixel et **amplifie surtout les couleurs ternes/délavées** tout en protégeant les couleurs déjà vives.
 
-### C. Outil de comparaison (`split`)
+### C. Désentrelacement matériel IPU (`deinterlace`) & Comparaison (`split`)
+- **`deinterlace=stock|off|medium|low|high`** (défaut `stock`) : contrôle le mode du désentrelaceur matériel de l'i.MX6 (`/dev/mxc_ipu`) dans `CCaptureVFLBase::initIPU()`. Dans le firmware d'origine, la valeur par défaut est `2` (`low`).
+  - `stock` : conserve le réglage d'origine (et l'affiche dans `/tmp/better_camera.log` : `ipu_init: deinterlace stock=...`).
+  - `low` (`2`, `LOW_MOTION`) : désentrelacement adaptatif 3 trames — meilleure finesse verticale sur les détails fixes (lignes, trottoirs, plaques).
+  - `medium` (`1`, `MEDIUM_MOTION`) : compromis mouvement / détails fixes.
+  - `high` (`3`, `HIGH_MOTION`) : intra-trame rapide — zéro effet de peigne en mouvement rapide, mais moins de résolution verticale.
+  - `off` (`0`) : désactivé (trames brutes, effet de peigne en mouvement).
 - **`split=1`** : affiche une **barre verticale jaune** pile au centre de la vue caméra principale (`x = 450 px`).
   - **À gauche** : image 100 % stock (sans `easu`, sans `rcas`, sans `contrast`/`vibrance`/`black`).
   - **À droite** : image avec tous vos réglages actifs.
@@ -98,6 +106,7 @@ contrast=50
 vibrance=55
 black=12
 split=0
+deinterlace=stock
 keep_360=1
 trace=0
 ```
@@ -112,6 +121,7 @@ contrast=25
 vibrance=30
 black=4
 split=0
+deinterlace=stock
 keep_360=1
 trace=0
 ```
@@ -131,6 +141,7 @@ contrast=50
 vibrance=55
 black=12
 split=0
+deinterlace=stock
 keep_360=1
 trace=1
 EOF

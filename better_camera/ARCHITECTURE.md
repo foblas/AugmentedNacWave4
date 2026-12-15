@@ -44,7 +44,7 @@ flowchart TD
 
 | Étape | Stock | Avec `better_camera` |
 |---|---|---|
-| **Entrée flux ECU VP2 (`/dev/video0`)** | **`720×480`** (NTSC, format `0x8fc3` = `GL_VIV_UYVY` confirmé en live via `glTexDirectVIVMap`) ou `720×576` (PAL) | Identique (source matérielle externe) |
+| **Entrée flux ECU VP2 (`/dev/video0`)** | **`720×480`** (NTSC, format `0x8fc3` = `GL_VIV_UYVY` confirmé en live via `glTexDirectVIVMap`) ou `720×576` (PAL) | Identique (désentrelacement matériel `/dev/mxc_ipu` pilotable via `deinterlace=` dans `CCaptureVFLBase::initIPU`, défaut firmware = `2` / `LOW_MOTION`) |
 | **Redressement / FBO 360° / Timeout 360°** | Calculé dans le **boîtier externe VisioPark 2** | **Non modifiable depuis le NAC** (`libVP2.so` ne fait pas le calcul 360° et n'utilise pas `libvpsm`) |
 | **Shader d'affichage (`libVP2.so` / `libxsg.so`)** | Shader binaire précompilé (`glProgramBinaryOES` / `glShaderBinary`), copie bilinéaire simple | Remplacé à la volée par GLSL ES 2.0 compilé sur GPU Vivante (`libGLSLC.so`) : **`shader=easu` / `sharp` + `rcas` (Luma CAS)** |
 | **Fenêtre Wayland `parkaid`** | `1280×720` (centrée `x=320..1600`) | Identique (`1280×720`) |
@@ -62,4 +62,4 @@ flowchart TD
 | `/usr/lib/ovip/Vehicle/libvpcore_g1N.so` | `ccfddb853b7bcd0d83e975f22e14084bd164b8ec7b9bc8fc97be74d29af739eb` |
 | `/usr/lib/ovip/Vehicle/libvpcore_g2N.so` | `855491ba375e18817ab2c4c111338ddb771a69b6020c73da4f275009dfd883cd` |
 | `/usr/lib/ovip/Vehicle/libvpcore_g2P.so` | `f3946b3e239be504a3e44a42fe945567e950a4b0d3e9014a535d8c098fdf07cf` |
-| `libbetter_camera.so` (compilé GLIBC 2.4, VP1+VP2) | `585083e3f0b292da88c009f688a5842cf6095cb2ffb67b3b1b328241e728738b` |
+| `libbetter_camera.so` (compilé GLIBC 2.4, VP1+VP2) | `66942b4140138d653bc6f46f126fa86c74ad3052e40265172bfed9a1d8c8c9d5` |

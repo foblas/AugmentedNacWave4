@@ -44,24 +44,26 @@ static struct {
     int        hires;
     float      scale;
     ShaderMode shader;
-    int        rcas;       /* 0..100 */
-    int        contrast;   /* -50..100 */
-    int        vibrance;   /* -50..100 */
-    int        black;      /* 0..30 */
-    int        split;      /* 0..1 */
-    int        keep_360;   /* 1 = empeche l'effacement de la vue 360 a l'arret (VP1) */
+    int        rcas;        /* 0..100 */
+    int        contrast;    /* -50..100 */
+    int        vibrance;    /* -50..100 */
+    int        black;       /* 0..30 */
+    int        split;       /* 0..1 */
+    int        deinterlace; /* -1=stock, 0=off, 1=medium, 2=low, 3=high */
+    int        keep_360;    /* 1 = empeche l'effacement de la vue 360 a l'arret (VP1) */
     int        trace;
 } g_cfg = {
-    .hires    = 1,
-    .scale    = 1.6f,
-    .shader   = SHADER_EASU,
-    .rcas     = 70,
-    .contrast = 50,
-    .vibrance = 55,
-    .black    = 12,
-    .split    = 0,
-    .keep_360 = 1,
-    .trace    = 1
+    .hires       = 1,
+    .scale       = 1.6f,
+    .shader      = SHADER_EASU,
+    .rcas        = 70,
+    .contrast    = 50,
+    .vibrance    = 55,
+    .black       = 12,
+    .split       = 0,
+    .deinterlace = -1,
+    .keep_360    = 1,
+    .trace       = 1
 };
 
 static FILE *g_log = NULL;
@@ -153,6 +155,13 @@ static void load_config(void) {
             g_cfg.black = v;
         } else if (strncmp(line, "split=", 6) == 0) {
             g_cfg.split = parse_int(line + 6) ? 1 : 0;
+        } else if (strncmp(line, "deinterlace=", 12) == 0) {
+            const char *v = line + 12;
+            if (strcmp(v, "stock") == 0) g_cfg.deinterlace = -1;
+            else if (strcmp(v, "off") == 0 || strcmp(v, "0") == 0) g_cfg.deinterlace = 0;
+            else if (strcmp(v, "medium") == 0 || strcmp(v, "1") == 0) g_cfg.deinterlace = 1;
+            else if (strcmp(v, "low") == 0 || strcmp(v, "2") == 0) g_cfg.deinterlace = 2;
+            else if (strcmp(v, "high") == 0 || strcmp(v, "3") == 0) g_cfg.deinterlace = 3;
         } else if (strncmp(line, "keep_360=", 9) == 0) {
             g_cfg.keep_360 = parse_int(line + 9) ? 1 : 0;
         } else if (strncmp(line, "trace=", 6) == 0) {
@@ -259,8 +268,8 @@ __attribute__((constructor))
 static void on_load(void) {
     unsetenv("LD_PRELOAD");
     load_config();
-    log_msg("better_camera loaded (VP1+VP2): hires=%d scale=%.2f shader=%d rcas=%d contrast=%d vibrance=%d black=%d split=%d keep_360=%d",
-            g_cfg.hires, g_cfg.scale, (int)g_cfg.shader, g_cfg.rcas, g_cfg.contrast, g_cfg.vibrance, g_cfg.black, g_cfg.split, g_cfg.keep_360);
+    log_msg("better_camera loaded (VP1+VP2): hires=%d scale=%.2f shader=%d rcas=%d contrast=%d vibrance=%d black=%d split=%d deint=%d keep_360=%d",
+            g_cfg.hires, g_cfg.scale, (int)g_cfg.shader, g_cfg.rcas, g_cfg.contrast, g_cfg.vibrance, g_cfg.black, g_cfg.split, g_cfg.deinterlace, g_cfg.keep_360);
 }
 
 static int caller_is_visiopark(void *ret_addr) {
@@ -1012,4 +1021,33 @@ int eng_VPSM_Step(const unsigned char *in, unsigned int *out) {
         }
     }
     return rc;
+}
+
+/* ---- Hook Desentrelacement IPU i.MX6 (libVP1.so & libVP2.so) ----------- */
+
+typedef int (*pfn_initIPU)(void *self);
+static pfn_initIPU real_initIPU = NULL;
+
+int _ZN2vf10components15CCaptureVFLBase7initIPUEv(void *self) {
+    if (!real_initIPU) {
+        real_initIPU = (pfn_initIPU)dlsym(RTLD_NEXT, "_ZN2vf10components15CCaptureVFLBase7initIPUEv");
+        if (!real_initIPU) {
+            const char *libs[] = { "libVP2.so", "libVP1.so" };
+            for (int i = 0; i < 2 && !real_initIPU; i++) {
+                void *h = dlopen(libs[i], RTLD_LAZY | RTLD_NOLOAD);
+                if (h) real_initIPU = (pfn_initIPU)dlsym(h, "_ZN2vf10components15CCaptureVFLBase7initIPUEv");
+            }
+        }
+    }
+    if (self) {
+        int *mode_ptr = (int *)((unsigned char *)self + 0x188);
+        int orig = *mode_ptr;
+        if (g_cfg.deinterlace >= 0 && g_cfg.deinterlace <= 3) {
+            *mode_ptr = g_cfg.deinterlace;
+            log_msg("ipu_init: deinterlace %d -> %d (0=off 1=medium 2=low 3=high)", orig, g_cfg.deinterlace);
+        } else {
+            log_msg("ipu_init: deinterlace stock=%d (0=off 1=medium 2=low 3=high)", orig);
+        }
+    }
+    return real_initIPU ? real_initIPU(self) : 0;
 }

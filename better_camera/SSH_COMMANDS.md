@@ -62,6 +62,7 @@ Paramètres disponibles (détails complets dans [USER_GUIDE.md](USER_GUIDE.md)) 
 - `vibrance=55` (`-50..100`, saturation intelligente) — **VP1 & VP2**
 - `black=12` (`0..30`, point noir / suppression voile laiteux) — **VP1 & VP2**
 - `split=0` (`0` ou `1`, comparaison gauche=stock / droite=traité à `x=450 px`) — **VP1 & VP2**
+- `deinterlace=stock` (`stock` | `off` | `medium` | `low` | `high`, désentrelacement IPU i.MX6) — **VP1 & VP2**
 - `hires=1` / `scale=1.6` (FBO `512×390` → `819×624`) — **VP1**
 - `keep_360=1` (maintien vue 360° à l'arrêt) — **VP1**
 - `trace=1` (`0` ou `1`, logs `/tmp/better_camera.log`) — **VP1 & VP2**
