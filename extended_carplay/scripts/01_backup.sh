@@ -9,7 +9,8 @@ mkdir -p "$BACKUP_DIR"
 for f in \
     /usr/share/ovip/CarPlayHMILib/libCarPlayHMILib.so.1.0.0 \
     /usr/lib/ovip/Conn/libCarPlayAL.so.1.0.0 \
-    /usr/lib/ovip/HMIInternal/HMIInternalApplication/libHMIInternalApplication.so.1.0.0
+    /usr/lib/ovip/HMIInternal/HMIInternalApplication/libHMIInternalApplication.so.1.0.0 \
+    /usr/lib/ovip/Conn/libPhoneHMILib.so.1.0.0
 do
     base=$(basename "$f")
     if [ -f "$BACKUP_DIR/$base" ]; then

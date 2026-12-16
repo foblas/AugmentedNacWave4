@@ -22,7 +22,8 @@ sha256sum \
   /usr/share/ovip/ScreenManager/ScreenAreas.ini \
   /usr/share/ovip/CarPlayHMILib/libCarPlayHMILib.so.1.0.0 \
   /usr/lib/ovip/Conn/libCarPlayAL.so.1.0.0 \
-  /usr/lib/ovip/HMIInternal/HMIInternalApplication/libHMIInternalApplication.so.1.0.0
+  /usr/lib/ovip/HMIInternal/HMIInternalApplication/libHMIInternalApplication.so.1.0.0 \
+  /usr/lib/ovip/Conn/libPhoneHMILib.so.1.0.0
 
 echo "=== 4. Vérification des octets ARM avant patch ==="
 printf "HMILib 0x032170 (attendu 0170a093): "
@@ -37,6 +38,8 @@ printf "CarPlayAL 0x096548 (attendu 9980a0e3): "
 dd if=/usr/lib/ovip/Conn/libCarPlayAL.so.1.0.0 bs=1 skip=$((0x096548)) count=4 2>/dev/null | hexdump -ve '1/1 "%02x"'; echo
 printf "HMIInternal 0x01de70 (attendu 000052e3000098e524008de50600001a244095e5060054e37100000a070054e3040054137040d5050000000a0140a0e3): "
 dd if=/usr/lib/ovip/HMIInternal/HMIInternalApplication/libHMIInternalApplication.so.1.0.0 bs=1 skip=$((0x01de70)) count=48 2>/dev/null | hexdump -ve '1/1 "%02x"'; echo
+printf "PhoneHMI 0x057b20 (attendu 34609605): "
+dd if=/usr/lib/ovip/Conn/libPhoneHMILib.so.1.0.0 bs=1 skip=$((0x057b20)) count=4 2>/dev/null | hexdump -ve '1/1 "%02x"'; echo
 ```
 
 **Valeurs attendues :**
@@ -44,7 +47,8 @@ dd if=/usr/lib/ovip/HMIInternal/HMIInternalApplication/libHMIInternalApplication
 - `libCarPlayHMILib.so.1.0.0` : `6841e16cdba3536285cbc9f2ebaaed29dffe1567aa2b7b9b72217464b6288245`
 - `libCarPlayAL.so.1.0.0` : `d413022b0a324ac14c890c90892cc3ba246786a1d2e7e36a366f03d4d7c18377`
 - `libHMIInternalApplication.so.1.0.0` : `aa2364a06f826f4562da9aa063e6909fadd9ac30287f1a8337671b18101483b6`
-- Octets ARM : `0170a093`, `0120a013...`, `f04f2de9...`, `b780a0e3`, `9980a0e3`, `000052e3...`.
+- `libPhoneHMILib.so.1.0.0` : `414cd00aae1e177f056e219dcc5126bf91e9754926c4bbaacb1c85a927c066eb`
+- Octets ARM : `0170a093`, `0120a013...`, `f04f2de9...`, `b780a0e3`, `9980a0e3`, `000052e3...`, `34609605`.
 
 ---
 
@@ -58,7 +62,8 @@ mkdir -p "$BACKUP_DIR"
 for f in \
   /usr/share/ovip/CarPlayHMILib/libCarPlayHMILib.so.1.0.0 \
   /usr/lib/ovip/Conn/libCarPlayAL.so.1.0.0 \
-  /usr/lib/ovip/HMIInternal/HMIInternalApplication/libHMIInternalApplication.so.1.0.0
+  /usr/lib/ovip/HMIInternal/HMIInternalApplication/libHMIInternalApplication.so.1.0.0 \
+  /usr/lib/ovip/Conn/libPhoneHMILib.so.1.0.0
 do
   base=$(basename "$f")
   [ -f "$BACKUP_DIR/$base" ] || cp -a "$f" "$BACKUP_DIR/$base"
@@ -143,13 +148,29 @@ sha256sum "$LIB_IA"
 
 ---
 
-## Phase 5 — Synchronisation, remontage `ro` et redémarrage
+## Phase 5 — Patcher `libPhoneHMILib.so.1.0.0` (touche physique Téléphone → page principale CarPlay)
+
+> Patch de `HMIAdaptor::sltShowCarPlayMainScreen(bool)` (`0x057b20`, 4 octets : `34609605` → `30609605`) pour appeler `ICarPlayQtService::requestShowCPMainScreen()` au lieu de `requestShowCPPhoneScreen()` lors de l'appui sur la touche physique *Téléphone*.
+
+```sh
+LIB_PHONE=/usr/lib/ovip/Conn/libPhoneHMILib.so.1.0.0
+chmod u+w "$LIB_PHONE" 2>/dev/null || true
+
+patch_bytes "$LIB_PHONE" $((0x057b20)) 4 '\x30\x60\x96\x05'
+
+# Vérification SHA-256 post-patch (attendu: 97d9ab1669c5a998755b7da526dedebc3f0ad0b3e55718bd0b4874b9e4ad9bc7)
+sha256sum "$LIB_PHONE"
+```
+
+---
+
+## Phase 6 — Synchronisation, remontage `ro` et redémarrage
 
 ```sh
 sync
 mount -o remount,ro / 2>/dev/null || true
 
-# Redémarrage complet recommandé pour recharger les 3 bibliothèques en mémoire
+# Redémarrage complet recommandé pour recharger les 4 bibliothèques en mémoire
 reboot
 ```
 
@@ -172,6 +193,7 @@ Checklist visuelle & tactile :
 - [ ] Les icônes sont rondes (ratio non déformé).
 - [ ] Le tactile répond sur la barre de dock à gauche (`x < 320`) et sur le bord droit (`x > 1600`).
 - [ ] L'appui sur la touche physique *Clim* affiche bien l'écran climatisation.
+- [ ] L'appui sur la touche physique *Téléphone* (depuis un autre écran NAC) bascule sur la page principale / Dashboard CarPlay au lieu de la page Téléphone.
 - [ ] En quittant CarPlay (icône Peugeot), les deux bandeaux latéraux réapparaissent normalement.
 
 ---
@@ -185,16 +207,18 @@ BACKUP_DIR=/Data/mnt-wt/extended_carplay_backup
 LIB_HMI=/usr/share/ovip/CarPlayHMILib/libCarPlayHMILib.so.1.0.0
 LIB_AL=/usr/lib/ovip/Conn/libCarPlayAL.so.1.0.0
 LIB_IA=/usr/lib/ovip/HMIInternal/HMIInternalApplication/libHMIInternalApplication.so.1.0.0
+LIB_PHONE=/usr/lib/ovip/Conn/libPhoneHMILib.so.1.0.0
 
 mount -o remount,rw /
 
 [ -f "$BACKUP_DIR/libCarPlayHMILib.so.1.0.0" ] && cp -a "$BACKUP_DIR/libCarPlayHMILib.so.1.0.0" "$LIB_HMI"
 [ -f "$BACKUP_DIR/libCarPlayAL.so.1.0.0" ] && { chmod u+w "$LIB_AL" 2>/dev/null || true; cp -a "$BACKUP_DIR/libCarPlayAL.so.1.0.0" "$LIB_AL"; }
 [ -f "$BACKUP_DIR/libHMIInternalApplication.so.1.0.0" ] && cp -a "$BACKUP_DIR/libHMIInternalApplication.so.1.0.0" "$LIB_IA"
+[ -f "$BACKUP_DIR/libPhoneHMILib.so.1.0.0" ] && cp -a "$BACKUP_DIR/libPhoneHMILib.so.1.0.0" "$LIB_PHONE"
 
 sync
 mount -o remount,ro / 2>/dev/null || true
-sha256sum "$LIB_HMI" "$LIB_AL" "$LIB_IA"
+sha256sum "$LIB_HMI" "$LIB_AL" "$LIB_IA" "$LIB_PHONE"
 reboot
 ```
 

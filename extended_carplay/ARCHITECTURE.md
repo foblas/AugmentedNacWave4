@@ -64,6 +64,7 @@ flowchart TD
 | `libCarPlayHMILib.so.1.0.0` | `6841e16cdba3536285cbc9f2ebaaed29dffe1567aa2b7b9b72217464b6288245` |
 | `libCarPlayAL.so.1.0.0` | `d413022b0a324ac14c890c90892cc3ba246786a1d2e7e36a366f03d4d7c18377` |
 | `libHMIInternalApplication.so.1.0.0` | `aa2364a06f826f4562da9aa063e6909fadd9ac30287f1a8337671b18101483b6` |
+| `libPhoneHMILib.so.1.0.0` | `414cd00aae1e177f056e219dcc5126bf91e9754926c4bbaacb1c85a927c066eb` |
 
 ### Détail des patchs binaires ARM (little-endian)
 
@@ -101,6 +102,16 @@ Sur WHD (`m_isWHD == 1`), `CStatusLineManager::isStatusLineAllowed()` court-circ
 | `CStatusLineManager::isStatusLineAllowed()` | `0x378fde70` | `0x01de70` | `000052e3000098e524008de50600001a244095e5060054e37100000a070054e3040054137040d5050000000a0140a0e3` | `244095e5000098e524008de5070054e3040054137040d5050400000a060054e374409505010054030040a0030140a013` (retourne `false` si `state==6 && offboardType==1` (CarPlay), conserve l'état précédent si `state==4/7`, retourne `true` sinon) |
 
 - **SHA-256 post-patch** : `f3a63b44bc4aad5bdaa24e8a8f14030d4771e603c9b251e7a3ff69606fbb0a87`
+
+#### `libPhoneHMILib.so.1.0.0` (4 octets — touche physique Téléphone → page principale CarPlay)
+
+Lorsqu'une session CarPlay est active, l'appui sur la touche physique *Téléphone* passe par `HMIAdaptor::sltShowCarPlayMainScreen(bool isRequestedFromCarousel)`. Lorsque `isRequestedFromCarousel == 0`, le code d'origine appelle `ICarPlayQtService::requestShowCPPhoneScreen()` (offset vtable `+0x34`), ce qui déclenche `CarPlayHMIBLAdaptor::requestPhone()` → `CCarPlayDeviceControlManager::requestPhone()` → `requestUI("mobilephone:")`. En remplaçant par `+0x30`, l'appel bascule sur `ICarPlayQtService::requestShowCPMainScreen()`, identique à l'icône CarPlay du menu NAC (affiche CarPlay sans forcer `mobilephone:`).
+
+| Fonction | Adresse virtuelle | Offset fichier | Original (hex) | Patché (hex / ARM) |
+|---|---|---|---|---|
+| `HMIAdaptor::sltShowCarPlayMainScreen(bool)` | `0x37d17b20` | `0x057b20` | `34609605` (`ldreq r6, [r6, #0x34]`) | `30609605` (`ldreq r6, [r6, #0x30]` — appelle `requestShowCPMainScreen()`) |
+
+- **SHA-256 post-patch** : `97d9ab1669c5a998755b7da526dedebc3f0ad0b3e55718bd0b4874b9e4ad9bc7`
 
 ---
 
