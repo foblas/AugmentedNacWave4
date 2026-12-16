@@ -34,7 +34,7 @@ Copiez-collez `scripts/02_apply_better_camera.sh` dans `/tmp/02_apply_better_cam
 sh /tmp/02_apply_better_camera.sh
 ```
 
-`ovip-parking-aid.service` redémarre immédiatement avec les réglages par défaut (`shader=easu`, `rcas=70`, `contrast=50`, `vibrance=55`, `black=12`, `split=0`). Enclenchez la caméra puis vérifiez le journal :
+`ovip-parking-aid.service` redémarre immédiatement avec les réglages par défaut (`shader=bicubic`, `rcas=70`, `contrast=50`, `vibrance=55`, `black=12`, `split=0`, `deinterlace=stock`). Enclenchez la caméra puis vérifiez le journal :
 
 ```sh
 cat /tmp/better_camera.log
@@ -43,7 +43,8 @@ cat /tmp/better_camera.log
 Vous devez voir :
 - Au démarrage : `better_camera loaded (VP1+VP2): ...`
 - Sur **VisioPark 1** : `hires: tex ... 512x390 -> 819x624`, `shader ...: s4_lut ... -> sharp`, `shader ...: fade_factor -> Luma CAS+Grade`
-- Sur **VisioPark 2** : `viv_map: tex 1 720x480 fmt=0x8fc3`, `vp2 program ... replaced (shader=2 rcas=70 c=50 v=55 b=12 split=0)`
+- Sur **VisioPark 2** : `viv_map: tex 1 720x480 fmt=0x8fc3`, `vp2 program ... replaced (shader=3 rcas=70 c=50 v=55 b=12 split=0)`
+- Désentrelacement IPU : `ipu_init: deinterlace stock=2 (0=off 1=medium 2=low 3=high)` (ou `deinterlace 2 -> <val>` si modifié)
 
 ---
 
@@ -56,7 +57,7 @@ systemctl restart ovip-parking-aid.service
 ```
 
 Paramètres disponibles (détails complets dans [USER_GUIDE.md](USER_GUIDE.md)) :
-- `shader=easu` (`stock` | `sharp` | `easu`) — **VP1 & VP2**
+- `shader=bicubic` (`stock` | `sharp` | `bicubic` / `fast` | `easu`) — **VP1 & VP2**
 - `rcas=70` (`0..100`, netteté Luma CAS) — **VP1 & VP2**
 - `contrast=50` (`-50..100`, courbe S de contraste) — **VP1 & VP2**
 - `vibrance=55` (`-50..100`, saturation intelligente) — **VP1 & VP2**

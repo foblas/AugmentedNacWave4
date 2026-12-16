@@ -35,9 +35,10 @@ typedef void           GLvoid;
 /* ---- Configuration (/etc/better_camera.conf) ---------------------------- */
 
 typedef enum {
-    SHADER_STOCK = 0,
-    SHADER_SHARP = 1,
-    SHADER_EASU  = 2
+    SHADER_STOCK   = 0,
+    SHADER_SHARP   = 1,
+    SHADER_EASU    = 2,
+    SHADER_BICUBIC = 3
 } ShaderMode;
 
 static struct {
@@ -55,7 +56,7 @@ static struct {
 } g_cfg = {
     .hires       = 1,
     .scale       = 1.6f,
-    .shader      = SHADER_EASU,
+    .shader      = SHADER_BICUBIC,
     .rcas        = 70,
     .contrast    = 50,
     .vibrance    = 55,
@@ -132,6 +133,7 @@ static void load_config(void) {
             const char *v = line + 7;
             if (strcmp(v, "stock") == 0) g_cfg.shader = SHADER_STOCK;
             else if (strcmp(v, "easu") == 0) g_cfg.shader = SHADER_EASU;
+            else if (strcmp(v, "bicubic") == 0 || strcmp(v, "fast") == 0) g_cfg.shader = SHADER_BICUBIC;
             else g_cfg.shader = SHADER_SHARP;
         } else if (strncmp(line, "rcas=", 5) == 0) {
             int r = parse_int(line + 5);
@@ -512,7 +514,7 @@ static const char *GLSL_VP2_VERT =
     "    gl_Position = u_modelViewProjectionMatrix * a_vertex;\n"
     "}\n";
 
-/* VP2 Fragment : supporte u_bc_mode (0=stock, 1=sharp, 2=easu) + u_bc_rcas + u_bc_grade (contrast, vibrance, black, split) */
+/* VP2 Fragment : supporte u_bc_mode (0=stock, 1=sharp, 2=easu, 3=bicubic) + u_bc_rcas + u_bc_grade (contrast, vibrance, black, split) */
 static const char *GLSL_VP2_FRAG =
     "precision mediump float;\n"
     "varying vec2 v_texCoord;\n"
@@ -522,6 +524,34 @@ static const char *GLSL_VP2_FRAG =
     "uniform float u_bc_mode;\n"
     "uniform vec4 u_bc_grade;\n"
     "float luma(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }\n"
+    "vec3 sample_bicubic(vec2 uv, vec2 d) {\n"
+    "    vec2 sz = 1.0 / d;\n"
+    "    vec2 p = uv * sz - 0.5;\n"
+    "    vec2 i = floor(p);\n"
+    "    vec2 f = p - i;\n"
+    "    vec2 f2 = f * f;\n"
+    "    vec2 f3 = f2 * f;\n"
+    "    vec2 w0 = f * (-0.5 + f - 0.5 * f2);\n"
+    "    vec2 w1 = 1.0 - 2.5 * f2 + 1.5 * f3;\n"
+    "    vec2 w2 = 0.5 * f + 2.0 * f2 - 1.5 * f3;\n"
+    "    vec2 w3 = -0.5 * f2 + 0.5 * f3;\n"
+    "    vec2 w12 = w1 + w2;\n"
+    "    vec2 off12 = w2 / max(w12, vec2(0.0001));\n"
+    "    vec2 tc0  = (i - 0.5) * d;\n"
+    "    vec2 tc12 = (i + 0.5 + off12) * d;\n"
+    "    vec2 tc3  = (i + 2.5) * d;\n"
+    "    float wt = w12.x * w0.y;\n"
+    "    float wl = w0.x  * w12.y;\n"
+    "    float wc = w12.x * w12.y;\n"
+    "    float wr = w3.x  * w12.y;\n"
+    "    float wb = w12.x * w3.y;\n"
+    "    vec3 res = texture2D(u_texture, vec2(tc12.x, tc0.y)).rgb * wt\n"
+    "             + texture2D(u_texture, vec2(tc0.x,  tc12.y)).rgb * wl\n"
+    "             + texture2D(u_texture, vec2(tc12.x, tc12.y)).rgb * wc\n"
+    "             + texture2D(u_texture, vec2(tc3.x,  tc12.y)).rgb * wr\n"
+    "             + texture2D(u_texture, vec2(tc12.x, tc3.y)).rgb * wb;\n"
+    "    return clamp(res / max(wt + wl + wc + wr + wb, 0.0001), 0.0, 1.0);\n"
+    "}\n"
     "vec3 sample_easu(vec2 uv, vec2 d) {\n"
     "    vec2 sz = 1.0 / d;\n"
     "    vec2 p = uv * sz - 0.5;\n"
@@ -558,25 +588,33 @@ static const char *GLSL_VP2_FRAG =
     "    }\n"
     "    vec2 d = (u_textureSize.x > 1.0 && u_textureSize.y > 1.0)\n"
     "             ? (1.0 / u_textureSize) : vec2(1.0 / 720.0, 1.0 / 480.0);\n"
-    "    vec3 e = (u_bc_mode > 1.5) ? sample_easu(v_texCoord, d) : vColor.rgb;\n"
-    "    vec3 b = texture2D(u_texture, v_texCoord + vec2(0.0, -d.y)).rgb;\n"
-    "    vec3 l = texture2D(u_texture, v_texCoord + vec2(-d.x, 0.0)).rgb;\n"
-    "    vec3 r = texture2D(u_texture, v_texCoord + vec2( d.x, 0.0)).rgb;\n"
-    "    vec3 h = texture2D(u_texture, v_texCoord + vec2(0.0,  d.y)).rgb;\n"
-    "    if (u_bc_mode > 0.5 && u_bc_mode < 1.5) {\n"
-    "        vec3 mn = min(e, min(min(b, h), min(l, r)));\n"
-    "        vec3 mx = max(e, max(max(b, h), max(l, r)));\n"
-    "        vec3 blur = (b + h + l + r) * 0.25;\n"
-    "        e = clamp(e + (e - blur) * 0.65, mn, mx);\n"
+    "    vec3 e = vColor.rgb;\n"
+    "    if (u_bc_mode > 2.5) {\n"
+    "        e = sample_bicubic(v_texCoord, d);\n"
+    "    } else if (u_bc_mode > 1.5) {\n"
+    "        e = sample_easu(v_texCoord, d);\n"
     "    }\n"
-    "    if (u_bc_rcas > 0.001) {\n"
-    "        float le = luma(e), lb = luma(b), ll = luma(l), lr = luma(r), lh = luma(h);\n"
-    "        float mn = min(le, min(min(lb, lh), min(ll, lr)));\n"
-    "        float mx = max(le, max(max(lb, lh), max(ll, lr)));\n"
-    "        float amp = clamp(min(mn, 1.0 - mx) / max(mx, 0.001), 0.0, 1.0);\n"
-    "        float w = -sqrt(amp) * (0.20 * u_bc_rcas);\n"
-    "        float diff = (lb + ll + lr + lh - 4.0 * le) * w / (1.0 + 4.0 * w);\n"
-    "        e = clamp(e + vec3(diff * 2.2), 0.0, 1.0);\n"
+    "    bool is_sharp = (u_bc_mode > 0.5 && u_bc_mode < 1.5);\n"
+    "    if (is_sharp || u_bc_rcas > 0.001) {\n"
+    "        vec3 b = texture2D(u_texture, v_texCoord + vec2(0.0, -d.y)).rgb;\n"
+    "        vec3 l = texture2D(u_texture, v_texCoord + vec2(-d.x, 0.0)).rgb;\n"
+    "        vec3 r = texture2D(u_texture, v_texCoord + vec2( d.x, 0.0)).rgb;\n"
+    "        vec3 h = texture2D(u_texture, v_texCoord + vec2(0.0,  d.y)).rgb;\n"
+    "        if (is_sharp) {\n"
+    "            vec3 mn = min(e, min(min(b, h), min(l, r)));\n"
+    "            vec3 mx = max(e, max(max(b, h), max(l, r)));\n"
+    "            vec3 blur = (b + h + l + r) * 0.25;\n"
+    "            e = clamp(e + (e - blur) * 0.65, mn, mx);\n"
+    "        }\n"
+    "        if (u_bc_rcas > 0.001) {\n"
+    "            float le = luma(e), lb = luma(b), ll = luma(l), lr = luma(r), lh = luma(h);\n"
+    "            float mn = min(le, min(min(lb, lh), min(ll, lr)));\n"
+    "            float mx = max(le, max(max(lb, lh), max(ll, lr)));\n"
+    "            float amp = clamp(min(mn, 1.0 - mx) / max(mx, 0.001), 0.0, 1.0);\n"
+    "            float w = -sqrt(amp) * (0.20 * u_bc_rcas);\n"
+    "            float diff = (lb + ll + lr + lh - 4.0 * le) * w / (1.0 + 4.0 * w);\n"
+    "            e = clamp(e + vec3(diff * 2.2), 0.0, 1.0);\n"
+    "        }\n"
     "    }\n"
     "    if (u_bc_grade.z > 0.0001) {\n"
     "        float bp = u_bc_grade.z;\n"

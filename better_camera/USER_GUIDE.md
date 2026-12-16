@@ -1,6 +1,6 @@
 # Guide Utilisateur — Better Camera (`/etc/better_camera.conf`)
 
-Ce guide explique en détail **chaque paramètre** de `/etc/better_camera.conf`, les **concepts de traitement d'image** associés (`easu`, `sharp`, `rcas`, `contrast`, `vibrance`, `black`, `split`), l'impact selon votre équipement (**VisioPark 1** vs **VisioPark 2**), ainsi que des **exemples visuels**.
+Ce guide explique en détail **chaque paramètre** de `/etc/better_camera.conf`, les **concepts de traitement d'image** associés (`bicubic`, `easu`, `sharp`, `rcas`, `contrast`, `vibrance`, `black`, `deinterlace`, `split`), l'impact selon votre équipement (**VisioPark 1** vs **VisioPark 2**), ainsi que des **exemples visuels**.
 
 ---
 
@@ -11,7 +11,7 @@ Ce guide explique en détail **chaque paramètre** de `/etc/better_camera.conf`,
 # Apres modification, redemarrez : systemctl restart ovip-parking-aid.service
 hires=1
 scale=1.6
-shader=easu
+shader=bicubic
 rcas=70
 contrast=50
 vibrance=55
@@ -28,7 +28,7 @@ trace=1
 
 | Paramètre | Plage | Défaut | VisioPark 1 (`libVP1`) | VisioPark 2 (`libVP2`) | Rôle |
 |---|---|---|---|---|---|
-| **`shader`** | `stock` \| `sharp` \| `easu` | `easu` | **Actif** (passe `s4_lut`) | **Actif** (shader `libVP2`) | Filtre principal d'échantillonnage et de reconstruction des contours. |
+| **`shader`** | `stock` \| `sharp` \| `bicubic` (`fast`) \| `easu` | `bicubic` | **Actif** (passe `s4_lut`) | **Actif** (shader `libVP2`) | Filtre principal d'échantillonnage et de reconstruction des contours. |
 | **`rcas`** | `0` .. `100` | `70` | **Actif** (passe `fade_factor`) | **Actif** (shader `libVP2`) | Intensité du filtre **Luma CAS / RCAS** (netteté adaptative sur la luminance). |
 | **`contrast`** | `-50` .. `100` | `50` | **Actif** | **Actif** | Courbe en S douce de contraste (redonne du relief au signal analogique). |
 | **`vibrance`** | `-50` .. `100` | `55` | **Actif** | **Actif** | Saturation intelligente (ravive les teintes ternes sans sur-saturer les couleurs vives). |
@@ -45,10 +45,11 @@ trace=1
 ## 3. Explication détaillée de chaque concept
 
 ### A. Netteté & reconstruction (`shader` et `rcas`)
-- **`shader=stock`** : filtrage bilinéaire d'origine du GPU. Image douce, sans accentuation.
-- **`shader=sharp` (Unsharp Mask borné 5-taps)** : compare chaque pixel à ses 4 voisins (haut, bas, gauche, droite) pour renforcer les micro-détails (bitume, trottoirs, plaques), tout en **bornant** le résultat entre le minimum et le maximum locaux (*clamped unsharp*) afin d'éviter les halos blancs ou noirs artificiels.
-- **`shader=easu` (Edge-Adaptive Spatial Upsampling)** : inspiré d'AMD FidelityFX Super Resolution (FSR 1.0). Il analyse un voisinage de **12 texels** pour détecter localement la direction des bords (horizontaux ou verticaux) et agrandir le signal `720×480` / `640×480` en préservant des lignes propres et lisses, avec moins d'effet d'escalier que `sharp`.
-- **`rcas` (Robust Contrast-Adaptive Sharpening / Luma CAS)** : agit **uniquement sur la luminance** (sans dériver les couleurs) en adaptant automatiquement la force du filtre au contraste local : il renforce les zones molles mais se retient automatiquement sur les contours déjà très tranchés. Cumulable avec `shader=easu` ou `shader=sharp`.
+- **`shader=stock`** (`0`, **1 tap** `rcas=0` / **5 taps** `rcas>0`) : filtrage bilinéaire d'origine du GPU. Le plus rapide, image douce sans accentuation.
+- **`shader=sharp`** (`1`, **5 taps** — *Unsharp Mask borné*) : compare chaque pixel à ses 4 voisins (haut, bas, gauche, droite) pour renforcer les micro-détails (bitume, trottoirs, plaques), tout en **bornant** le résultat entre le minimum et le maximum locaux (*clamped unsharp*) afin d'éviter les halos blancs ou noirs artificiels. Rapide, mais conserve les marches d'escalier du bilinéaire sur les diagonales.
+- **`shader=bicubic` / `fast`** (`3`, **6 taps** `rcas=0` / **10 taps** `rcas>0` — **défaut**) : interpolation **Catmull-Rom 5-taps** exploitant le filtrage `GL_LINEAR` matériel du GPU Vivante. Donne des courbes et des lignes de direction lisses sans aliasing ni scintillement, tout en consommant **2× à 3× moins de lectures texture** qu'`easu` (fluide sur les lignes en mouvement).
+- **`shader=bicubic`** (`2`, **13 taps** `rcas=0` / **17 taps** `rcas>0` — *Edge-Adaptive Spatial Upsampling*) : analyse un voisinage de **12 texels** pour détecter localement la direction des bords et appliquer un renforcement directionnel. Sur Vivante GC2000 avec texture `GL_VIV_UYVY`, ce grand nombre de lectures non alignées peut saturer la bande passante mémoire et provoquer des saccades/artefacts sur les lignes de direction mobiles.
+- **`rcas` (Robust Contrast-Adaptive Sharpening / Luma CAS)** : agit **uniquement sur la luminance** (sans dériver les couleurs) en adaptant automatiquement la force du filtre au contraste local : il renforce les zones molles mais se retient automatiquement sur les contours déjà très tranchés. Cumulable avec `shader=bicubic`, `shader=sharp` ou `shader=bicubic`. (À `rcas=0`, le coût texture est réduit de 4 taps.)
 
 ### B. Colorimétrie & dynamique (`contrast`, `vibrance`, `black`)
 Le signal analogique CVBS des caméras PSA a naturellement un rendu un peu **plat, terne et laiteux** (les noirs tirent vers le gris foncé). Ces trois paramètres corrigent ce défaut directement dans le shader GPU, sans coût CPU :
@@ -67,12 +68,13 @@ Le signal analogique CVBS des caméras PSA a naturellement un rendu un peu **pla
   Contrairement à une saturation classique qui pousse toutes les couleurs uniformément (au risque de rendre les feux stop rouges ou les lignes jaunes fluo), la **vibrance** calcule la saturation déjà présente sur chaque pixel et **amplifie surtout les couleurs ternes/délavées** tout en protégeant les couleurs déjà vives.
 
 ### C. Désentrelacement matériel IPU (`deinterlace`) & Comparaison (`split`)
-- **`deinterlace=stock|off|medium|low|high`** (défaut `stock`) : contrôle le mode du désentrelaceur matériel de l'i.MX6 (`/dev/mxc_ipu`) dans `CCaptureVFLBase::initIPU()`. Dans le firmware d'origine, la valeur par défaut est `2` (`low`).
-  - `stock` : conserve le réglage d'origine (et l'affiche dans `/tmp/better_camera.log` : `ipu_init: deinterlace stock=...`).
+- **`deinterlace=stock|off|medium|low|high`** (défaut `stock`, accepte aussi `0|1|2|3`) : contrôle le mode du désentrelaceur matériel de l'i.MX6 (`/dev/mxc_ipu`) dans `CCaptureVFLBase::initIPU()`. Dans le firmware d'origine, la valeur par défaut est `2` (`low`).
+  - `stock` : conserve le réglage d'origine (et l'affiche dans `/tmp/better_camera.log` : `ipu_init: deinterlace stock=<val> (0=off 1=medium 2=low 3=high)`).
   - `low` (`2`, `LOW_MOTION`) : désentrelacement adaptatif 3 trames — meilleure finesse verticale sur les détails fixes (lignes, trottoirs, plaques).
   - `medium` (`1`, `MEDIUM_MOTION`) : compromis mouvement / détails fixes.
   - `high` (`3`, `HIGH_MOTION`) : intra-trame rapide — zéro effet de peigne en mouvement rapide, mais moins de résolution verticale.
   - `off` (`0`) : désactivé (trames brutes, effet de peigne en mouvement).
+  - *Logs* : au démarrage (`better_camera loaded ... deint=<val>`) puis à l'init IPU (`ipu_init: deinterlace <orig> -> <val>` si forcé, ou `ipu_init: deinterlace stock=<orig>`).
 - **`split=1`** : affiche une **barre verticale jaune** pile au centre de la vue caméra principale (`x = 450 px`).
   - **À gauche** : image 100 % stock (sans `easu`, sans `rcas`, sans `contrast`/`vibrance`/`black`).
   - **À droite** : image avec tous vos réglages actifs.
@@ -100,7 +102,7 @@ Toutes les planches ci-dessous sont calculées avec les **formules exactes** des
 ```ini
 hires=1
 scale=1.6
-shader=easu
+shader=bicubic
 rcas=70
 contrast=50
 vibrance=55
@@ -115,7 +117,7 @@ trace=0
 ```ini
 hires=1
 scale=1.6
-shader=easu
+shader=bicubic
 rcas=60
 contrast=25
 vibrance=30
@@ -135,7 +137,7 @@ mount -o remount,rw /
 cat > /etc/better_camera.conf <<'EOF'
 hires=1
 scale=1.6
-shader=easu
+shader=bicubic
 rcas=70
 contrast=50
 vibrance=55
@@ -155,4 +157,4 @@ Activez ensuite la caméra et vérifiez les logs :
 ```sh
 cat /tmp/better_camera.log
 ```
-Sur VisioPark 2, vous devez voir `viv_map: tex 1 720x480 fmt=0x8fc3` et `vp2 program ... replaced (shader=2 rcas=70 c=50 v=55 b=12 split=0)`.
+Sur VisioPark 2, vous devez voir `viv_map: tex 1 720x480 fmt=0x8fc3` et `vp2 program ... replaced (shader=3 rcas=70 c=50 v=55 b=12 split=0)`.
