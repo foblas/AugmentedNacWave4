@@ -50,6 +50,7 @@ Screenshot directory: [`screenshots/`](screenshots/)
 
 ### Latest changes
 
+- **`new_radio_icons`** (2026-12-18): **DAB+ corrections** — adds MTI (`F83A`) and Radio Mega (`F8A8`) for Valence/Montélimar, updates Virgin Radio and Tsugi Radio logos, and fixes several incorrect station logo mappings.
 - **`better_camera`** (2026-12-16): new default **fast high-quality camera mode** — gives smoother curves and guide lines while using much less graphics power than the previous enhanced mode, so the camera stays fluid. Sharpening can also be turned off without wasting graphics work on VisioPark 2. The deinterlacing option is now fully documented and adjustable.
 - **`extended_carplay`** (2026-12-16): the physical *Phone* button now opens the **CarPlay main page/dashboard** when CarPlay is active, instead of forcing the phone app.
 - **`enable-tmc`** (2026-12-14): first release — **traffic information is permanently re-enabled** after startup.
@@ -137,6 +138,7 @@ Dossier des captures : [`screenshots/`](screenshots/)
 
 ### Derniers changements
 
+- **`new_radio_icons`** (18/12/2026) : **corrections DAB+** — ajout de MTI (`F83A`) et Radio Mega (`F8A8`) pour Valence/Montélimar, mise à jour des logos Virgin Radio et Tsugi Radio, et correction de plusieurs associations de logos erronées.
 - **`better_camera`** (16/12/2026) : nouveau **mode caméra rapide de haute qualité** par défaut — il offre des courbes et lignes de guidage plus lisses tout en consommant bien moins de ressources graphiques que le mode amélioré précédent, ce qui garde la caméra fluide. La netteté peut aussi être désactivée sans travail graphique inutile sur VisioPark 2. L'option de désentrelacement est désormais entièrement documentée et réglable.
 - **`extended_carplay`** (16/12/2026) : le bouton physique *Téléphone* ouvre maintenant la **page principale / le tableau de bord CarPlay** lorsqu'une session CarPlay est active, au lieu de forcer l'application téléphone.
 - **`enable-tmc`** (14/12/2026) : première version — les **informations trafic sont définitivement réactivées** après le démarrage.
