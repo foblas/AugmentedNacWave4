@@ -38,9 +38,83 @@
 - **10" Wide-HD display:** this module is designed for Peugeot 10" Wide-HD screens where CarPlay normally leaves climate sidebars visible.
 - **Reversibility:** all changes can be undone at any time from the backup created during installation.
 
+### Installation
+
+The module is installed from a computer connected to the same network as the NAC. You only need to copy the module folder to the NAC with a file-transfer client, then run the provided scripts in order.
+
+> [!IMPORTANT]
+> Your NAC Wave 4 must already be rooted with SSH/SFTP access. The first script checks that the firmware is `44.07.33.32_NAC-r0` before changing anything.
+
+#### 1. Copy the `extended_carplay` folder to the NAC (SCP/SFTP)
+
+1. Get the project on your computer: either **download the ZIP** from GitHub ([AugmentedNacWave4](https://github.com/smeukinou/AugmentedNacWave4) → **Code → Download ZIP**) and extract it, or clone it with `git clone https://github.com/smeukinou/AugmentedNacWave4.git`. Keep the `extended_carplay` folder and its `scripts` subfolder together.
+2. Install and open [WinSCP](https://winscp.net/) (free, Windows). On macOS or Linux, use FileZilla or the `scp` command.
+3. Create a session with:
+   - **File protocol:** `SCP` (or `SFTP`)
+   - **Host name:** the IP address of your NAC (normally `192.168.4.2`)
+   - **Port number:** `22`
+   - **User name:** `root`
+   - **Password:** your NAC root password
+4. Click **Login** and accept the host key if prompted.
+5. On the right side (the NAC), open `/tmp`. On the left side (your computer), open the project folder, then drag and drop the `extended_carplay` folder into `/tmp`. You should see `/tmp/extended_carplay/scripts/` on the NAC.
+   - Command-line equivalent: `scp -r extended_carplay root@192.168.4.2:/tmp/`
+
+#### 2. Open a terminal on the NAC
+
+In WinSCP, use **Commands → Open Terminal** (or `Ctrl+T` and accept PuTTY), or connect with any SSH client to `root@192.168.4.2`.
+
+#### 3. Run the installation steps in order
+
+```sh
+cd /tmp/extended_carplay/scripts
+chmod +x *
+```
+
+Then run the scripts one by one:
+
+1. **Compatibility check (read-only):**
+   ```sh
+   ./00_preflight_check.sh
+   ```
+   Continue only if the last line is `PREFLIGHT OK`.
+2. **Backup:** saves the original files in `/Data/mnt-wt/extended_carplay_backup`.
+   ```sh
+   ./01_backup.sh
+   ```
+3. **Installation:** applies the changes:
+   ```sh
+   ./02_apply_extended_carplay.sh
+   ```
+   Wait for `Patchs appliqués avec succès` and the expected SHA-256 values.
+4. **Restart the NAC:**
+   ```sh
+   reboot
+   ```
+   The SSH connection closes; this is normal.
+
+After the restart, connect an iPhone and start CarPlay, then check:
+- CarPlay fills the whole 10" screen, edge to edge, with round icons.
+- Touch responds on the left dock and the right edge of the screen.
+- The physical *Climate* button opens the climate screen.
+- The physical *Phone* button opens the CarPlay home/dashboard.
+- Leaving CarPlay brings both climate sidebars back normally.
+
+> [!NOTE]
+> `/tmp` is cleared when the NAC restarts. If you need to roll back later, copy the module folder to `/tmp` again with WinSCP first; the backup itself stays in `/Data/mnt-wt/extended_carplay_backup`.
+
+#### Rollback (undo everything)
+
+Copy the module folder to `/tmp` again if needed (see step 1), then run:
+
+```sh
+cd /tmp/extended_carplay/scripts
+chmod +x *
+./99_rollback.sh
+reboot
+```
+
 ### Documentation
 
-- [SSH_COMMANDS.md](SSH_COMMANDS.md) — step-by-step installation, testing, and rollback commands (French).
 - [ARCHITECTURE.md](ARCHITECTURE.md) — technical analysis for advanced users (French).
 - [ICOCKPIT_CLUSTER_VIDEO.md](ICOCKPIT_CLUSTER_VIDEO.md) — notes on the i-Cockpit cluster video behaviour (French).
 
@@ -82,8 +156,82 @@
 - **Écran 10" Wide-HD :** ce module est prévu pour les écrans Peugeot 10" Wide-HD sur lesquels CarPlay laisse normalement visibles les bandeaux de climatisation.
 - **Réversibilité :** toutes les modifications peuvent être annulées à tout moment depuis la sauvegarde créée à l'installation.
 
+### Installation
+
+Le module s'installe depuis un ordinateur connecté au même réseau que le NAC. Il suffit de copier le dossier du module sur le NAC avec un client de transfert de fichiers, puis d'exécuter les scripts fournis dans l'ordre.
+
+> [!IMPORTANT]
+> Votre NAC Wave 4 doit déjà être rooté avec un accès SSH/SFTP. Le premier script vérifie que le firmware est bien `44.07.33.32_NAC-r0` avant toute modification.
+
+#### 1. Copier le dossier `extended_carplay` sur le NAC (SCP/SFTP)
+
+1. Récupérez le projet sur votre ordinateur : soit **téléchargez le ZIP** depuis GitHub ([AugmentedNacWave4](https://github.com/smeukinou/AugmentedNacWave4) → **Code → Download ZIP**) puis décompressez-le, soit clonez-le avec `git clone https://github.com/smeukinou/AugmentedNacWave4.git`. Gardez le dossier `extended_carplay` et son sous-dossier `scripts` ensemble.
+2. Installez et ouvrez [WinSCP](https://winscp.net/) (gratuit, Windows). Sous macOS ou Linux, utilisez FileZilla ou la commande `scp`.
+3. Créez une session avec :
+   - **Protocole de fichier :** `SCP` (ou `SFTP`)
+   - **Nom d'hôte :** l'adresse IP de votre NAC (normalement `192.168.4.2`)
+   - **Numéro de port :** `22`
+   - **Nom d'utilisateur :** `root`
+   - **Mot de passe :** le mot de passe root de votre NAC
+4. Cliquez sur **Connexion** et acceptez la clé d'hôte si demandé.
+5. À droite (le NAC), ouvrez `/tmp`. À gauche (votre ordinateur), ouvrez le dossier du projet, puis faites glisser le dossier `extended_carplay` dans `/tmp`. Vous devez voir `/tmp/extended_carplay/scripts/` sur le NAC.
+   - Équivalent en ligne de commande : `scp -r extended_carplay root@192.168.4.2:/tmp/`
+
+#### 2. Ouvrir un terminal sur le NAC
+
+Dans WinSCP, utilisez **Commandes → Ouvrir un terminal** (ou `Ctrl+T` puis acceptez PuTTY), ou connectez-vous avec n'importe quel client SSH sur `root@192.168.4.2`.
+
+#### 3. Exécuter les étapes d'installation dans l'ordre
+
+```sh
+cd /tmp/extended_carplay/scripts
+chmod +x *
+```
+
+Puis exécutez les scripts un par un :
+
+1. **Vérification de compatibilité (lecture seule) :**
+   ```sh
+   ./00_preflight_check.sh
+   ```
+   Ne continuez que si la dernière ligne affiche `PREFLIGHT OK`.
+2. **Sauvegarde :** enregistre les fichiers d'origine dans `/Data/mnt-wt/extended_carplay_backup`.
+   ```sh
+   ./01_backup.sh
+   ```
+3. **Installation :** applique les modifications :
+   ```sh
+   ./02_apply_extended_carplay.sh
+   ```
+   Attendez le message `Patchs appliqués avec succès` et les valeurs SHA-256 attendues.
+4. **Redémarrer le NAC :**
+   ```sh
+   reboot
+   ```
+   La connexion SSH se ferme, c'est normal.
+
+Après le redémarrage, branchez un iPhone et lancez CarPlay, puis vérifiez :
+- CarPlay occupe tout l'écran 10", de bord à bord, avec des icônes rondes.
+- Le tactile répond sur le dock à gauche et sur le bord droit de l'écran.
+- La touche physique *Clim* ouvre l'écran de climatisation.
+- La touche physique *Téléphone* ouvre la page principale / le tableau de bord CarPlay.
+- En quittant CarPlay, les deux bandeaux de climatisation réapparaissent normalement.
+
+> [!NOTE]
+> `/tmp` est vidé lorsque le NAC redémarre. Si vous devez faire un rollback plus tard, copiez d'abord de nouveau le dossier du module dans `/tmp` avec WinSCP ; la sauvegarde, elle, reste dans `/Data/mnt-wt/extended_carplay_backup`.
+
+#### Rollback (annuler toute l'installation)
+
+Copiez de nouveau le dossier du module dans `/tmp` si nécessaire (voir étape 1), puis exécutez :
+
+```sh
+cd /tmp/extended_carplay/scripts
+chmod +x *
+./99_rollback.sh
+reboot
+```
+
 ### Documentation
 
-- [SSH_COMMANDS.md](SSH_COMMANDS.md) — commandes pas-à-pas d'installation, de test et de rollback (en français).
 - [ARCHITECTURE.md](ARCHITECTURE.md) — analyse technique pour utilisateurs avancés (en français).
 - [ICOCKPIT_CLUSTER_VIDEO.md](ICOCKPIT_CLUSTER_VIDEO.md) — notes sur le comportement vidéo du combiné i-Cockpit (en français).

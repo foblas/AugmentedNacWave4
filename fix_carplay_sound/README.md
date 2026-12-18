@@ -38,9 +38,77 @@
 - **Target firmware:** verified for **`44.07.33.32_NAC-r0`**. Run the compatibility check before installation.
 - **Reversibility:** all changes can be undone at any time from the backup created during installation.
 
+### Installation
+
+The module is installed from a computer connected to the same network as the NAC. You only need to copy the module folder to the NAC with a file-transfer client, then run the provided scripts in order.
+
+> [!IMPORTANT]
+> Your NAC Wave 4 must already be rooted with SSH/SFTP access. The first script checks that the firmware is `44.07.33.32_NAC-r0` before changing anything.
+
+#### 1. Copy the `fix_carplay_sound` folder to the NAC (SCP/SFTP)
+
+1. Get the project on your computer: either **download the ZIP** from GitHub ([AugmentedNacWave4](https://github.com/smeukinou/AugmentedNacWave4) → **Code → Download ZIP**) and extract it, or clone it with `git clone https://github.com/smeukinou/AugmentedNacWave4.git`. Keep the `fix_carplay_sound` folder and its `scripts` subfolder together.
+2. Install and open [WinSCP](https://winscp.net/) (free, Windows). On macOS or Linux, use FileZilla or the `scp` command.
+3. Create a session with:
+   - **File protocol:** `SCP` (or `SFTP`)
+   - **Host name:** the IP address of your NAC (normally `192.168.4.2`)
+   - **Port number:** `22`
+   - **User name:** `root`
+   - **Password:** your NAC root password
+4. Click **Login** and accept the host key if prompted.
+5. On the right side (the NAC), open `/tmp`. On the left side (your computer), open the project folder, then drag and drop the `fix_carplay_sound` folder into `/tmp`. You should see `/tmp/fix_carplay_sound/scripts/` on the NAC.
+   - Command-line equivalent: `scp -r fix_carplay_sound root@192.168.4.2:/tmp/`
+
+#### 2. Open a terminal on the NAC
+
+In WinSCP, use **Commands → Open Terminal** (or `Ctrl+T` and accept PuTTY), or connect with any SSH client to `root@192.168.4.2`.
+
+#### 3. Run the installation steps in order
+
+```sh
+cd /tmp/fix_carplay_sound/scripts
+chmod +x *
+```
+
+Then run the scripts one by one:
+
+1. **Compatibility check (read-only):**
+   ```sh
+   ./00_preflight_check.sh
+   ```
+   Continue only if the last line is `PREFLIGHT OK`.
+2. **Backup:** saves the original audio configuration file in `/Data/mnt-wt/fix_carplay_sound_backup`.
+   ```sh
+   ./01_backup.sh
+   ```
+3. **Installation:** applies the change:
+   ```sh
+   ./02_apply_fix_carplay_sound.sh
+   ```
+   Wait for `[OK] Patch appliqué avec succès` and the expected SHA-256 value.
+4. **Restart the NAC:**
+   ```sh
+   reboot
+   ```
+   The SSH connection closes; this is normal. After the restart, start Siri or CarPlay navigation guidance: the voice should be clearly louder at the same volume setting, while CarPlay music stays unchanged.
+
+> [!NOTE]
+> `/tmp` is cleared when the NAC restarts. If you need to roll back later, copy the module folder to `/tmp` again with WinSCP first; the backup itself stays in `/Data/mnt-wt/fix_carplay_sound_backup`.
+
+#### Rollback (undo everything)
+
+Copy the module folder to `/tmp` again if needed (see step 1), then run:
+
+```sh
+cd /tmp/fix_carplay_sound/scripts
+chmod +x *
+./99_rollback.sh
+reboot
+```
+
 ### Documentation
 
-- [SSH_COMMANDS.md](SSH_COMMANDS.md) — step-by-step installation, testing, and rollback commands (French).
+The installation, testing, and rollback procedures are described in the Installation section above.
 
 ---
 
@@ -80,6 +148,74 @@
 - **Firmware cible :** vérifié pour **`44.07.33.32_NAC-r0`**. Lancez la vérification de compatibilité avant l'installation.
 - **Réversibilité :** toutes les modifications peuvent être annulées à tout moment depuis la sauvegarde créée à l'installation.
 
+### Installation
+
+Le module s'installe depuis un ordinateur connecté au même réseau que le NAC. Il suffit de copier le dossier du module sur le NAC avec un client de transfert de fichiers, puis d'exécuter les scripts fournis dans l'ordre.
+
+> [!IMPORTANT]
+> Votre NAC Wave 4 doit déjà être rooté avec un accès SSH/SFTP. Le premier script vérifie que le firmware est bien `44.07.33.32_NAC-r0` avant toute modification.
+
+#### 1. Copier le dossier `fix_carplay_sound` sur le NAC (SCP/SFTP)
+
+1. Récupérez le projet sur votre ordinateur : soit **téléchargez le ZIP** depuis GitHub ([AugmentedNacWave4](https://github.com/smeukinou/AugmentedNacWave4) → **Code → Download ZIP**) puis décompressez-le, soit clonez-le avec `git clone https://github.com/smeukinou/AugmentedNacWave4.git`. Gardez le dossier `fix_carplay_sound` et son sous-dossier `scripts` ensemble.
+2. Installez et ouvrez [WinSCP](https://winscp.net/) (gratuit, Windows). Sous macOS ou Linux, utilisez FileZilla ou la commande `scp`.
+3. Créez une session avec :
+   - **Protocole de fichier :** `SCP` (ou `SFTP`)
+   - **Nom d'hôte :** l'adresse IP de votre NAC (normalement `192.168.4.2`)
+   - **Numéro de port :** `22`
+   - **Nom d'utilisateur :** `root`
+   - **Mot de passe :** le mot de passe root de votre NAC
+4. Cliquez sur **Connexion** et acceptez la clé d'hôte si demandé.
+5. À droite (le NAC), ouvrez `/tmp`. À gauche (votre ordinateur), ouvrez le dossier du projet, puis faites glisser le dossier `fix_carplay_sound` dans `/tmp`. Vous devez voir `/tmp/fix_carplay_sound/scripts/` sur le NAC.
+   - Équivalent en ligne de commande : `scp -r fix_carplay_sound root@192.168.4.2:/tmp/`
+
+#### 2. Ouvrir un terminal sur le NAC
+
+Dans WinSCP, utilisez **Commandes → Ouvrir un terminal** (ou `Ctrl+T` puis acceptez PuTTY), ou connectez-vous avec n'importe quel client SSH sur `root@192.168.4.2`.
+
+#### 3. Exécuter les étapes d'installation dans l'ordre
+
+```sh
+cd /tmp/fix_carplay_sound/scripts
+chmod +x *
+```
+
+Puis exécutez les scripts un par un :
+
+1. **Vérification de compatibilité (lecture seule) :**
+   ```sh
+   ./00_preflight_check.sh
+   ```
+   Ne continuez que si la dernière ligne affiche `PREFLIGHT OK`.
+2. **Sauvegarde :** enregistre le fichier de configuration audio d'origine dans `/Data/mnt-wt/fix_carplay_sound_backup`.
+   ```sh
+   ./01_backup.sh
+   ```
+3. **Installation :** applique la modification :
+   ```sh
+   ./02_apply_fix_carplay_sound.sh
+   ```
+   Attendez le message `[OK] Patch appliqué avec succès` et la valeur SHA-256 attendue.
+4. **Redémarrer le NAC :**
+   ```sh
+   reboot
+   ```
+   La connexion SSH se ferme, c'est normal. Après le redémarrage, déclenchez Siri ou le guidage CarPlay : la voix doit être nettement plus forte au même réglage de volume, tandis que la musique CarPlay reste inchangée.
+
+> [!NOTE]
+> `/tmp` est vidé lorsque le NAC redémarre. Si vous devez faire un rollback plus tard, copiez d'abord de nouveau le dossier du module dans `/tmp` avec WinSCP ; la sauvegarde, elle, reste dans `/Data/mnt-wt/fix_carplay_sound_backup`.
+
+#### Rollback (annuler toute l'installation)
+
+Copiez de nouveau le dossier du module dans `/tmp` si nécessaire (voir étape 1), puis exécutez :
+
+```sh
+cd /tmp/fix_carplay_sound/scripts
+chmod +x *
+./99_rollback.sh
+reboot
+```
+
 ### Documentation
 
-- [SSH_COMMANDS.md](SSH_COMMANDS.md) — commandes pas-à-pas d'installation, de test et de rollback (en français).
+Les procédures d'installation, de test et de rollback sont décrites dans la section Installation ci-dessus.

@@ -81,7 +81,7 @@ def main() -> None:
 </head>
 <body>
   <h1>Logos Radio France (FRA) — {total} codes PI/SId ({len(rows)} mis à jour + {len(extra_cards)} nouveaux DAB+)</h1>
-  <p>Fond sombre IVI (<code>#0B111E</code>). Ouvrez <code>GUIDE_SFTP.md</code> pour le transfert sur NAC Wave 4.</p>
+  <p>Fond sombre IVI (<code>#0B111E</code>). Ouvrez la section <code>Installation</code> du <code>README.md</code> pour le transfert sur NAC Wave 4.</p>
   <h2>1. Codes PI existants mis à jour ({len(rows)})</h2>
   <div class="grid">{''.join(cards)}</div>
   <h2>2. Nouveaux codes SId DAB+ ajoutés ({len(extra_cards)})</h2>

@@ -19,7 +19,7 @@ The project is built around three promises:
 > - **Rooted unit required:** your NAC Wave 4 must already be rooted with SSH/SFTP access.
 > - **Firmware compatibility:** the camera, traffic, CarPlay display, and CarPlay sound modules are verified for firmware **`44.07.33.32_NAC-r0`** only. Each module includes a compatibility check to run before installing.
 > - **Always keep a backup:** every module includes a backup and rollback procedure so you can undo it at any time.
-> - **Language:** all `README.md` files are bilingual, English first then French. The detailed technical and installation guides remain in French.
+> - **Language:** all `README.md` files are bilingual, English first then French. The detailed technical architecture guides remain in French.
 
 ---
 
@@ -27,11 +27,11 @@ The project is built around three promises:
 
 | Module | What you will notice in the car | Firmware | Learn more |
 |---|---|---|---|
-| [`better_camera/`](better_camera/README.md) | **Sharper, cleaner parking camera image** for VisioPark 1 and VisioPark 2: smoother lines, better contrast and colors, reduced interlacing artifacts, and the 360° view stays on at standstill. No change to the car's menus or climate bars. | `44.07.33.32_NAC-r0` | [README](better_camera/README.md) · [User Guide](better_camera/USER_GUIDE.md) · [Installation](better_camera/SSH_COMMANDS.md) · [Technical Architecture](better_camera/ARCHITECTURE.md) |
-| [`enable-tmc/`](enable-tmc/README.md) | **Traffic information (Pay-TMC) is available again** after each start, instead of being silently disabled. It appears wherever FM Pay-TMC traffic is broadcast and enabled. | `44.07.33.32_NAC-r0` | [README](enable-tmc/README.md) · [Installation](enable-tmc/SSH_COMMANDS.md) · [Technical Architecture](enable-tmc/ARCHITECTURE.md) |
-| [`extended_carplay/`](extended_carplay/README.md) | **Apple CarPlay fills the whole 10" screen** instead of leaving two climate sidebars — more room for maps and apps. The physical *Phone* button opens the CarPlay home/dashboard instead of forcing the phone app. | `44.07.33.32_NAC-r0` | [README](extended_carplay/README.md) · [Installation](extended_carplay/SSH_COMMANDS.md) · [Technical Architecture](extended_carplay/ARCHITECTURE.md) · [i-Cockpit Cluster Video](extended_carplay/ICOCKPIT_CLUSTER_VIDEO.md) |
-| [`fix_carplay_sound/`](fix_carplay_sound/README.md) | **Siri and CarPlay navigation guidance are clearly louder** at the same volume setting, while CarPlay music and the car's built-in voice volume stay unchanged. | `44.07.33.32_NAC-r0` | [README](fix_carplay_sound/README.md) · [Installation](fix_carplay_sound/SSH_COMMANDS.md) |
-| [`new_radio_icons/`](new_radio_icons/README.md) | **581 French radio station logos** display correctly on the radio screen, covering the 94 stock stations plus many additional DAB+ and FM stations. | NAC Wave 4 | [README](new_radio_icons/README.md) · [Installation Guide](new_radio_icons/GUIDE_SFTP.md) · [Preview](new_radio_icons/preview.html) |
+| [`better_camera/`](better_camera/README.md) | **Sharper, cleaner parking camera image** for VisioPark 1 and VisioPark 2: smoother lines, better contrast and colors, reduced interlacing artifacts, and the 360° view stays on at standstill. No change to the car's menus or climate bars. | `44.07.33.32_NAC-r0` | [README](better_camera/README.md) · [User Guide](better_camera/USER_GUIDE.md) · [Installation & Configuration](better_camera/README.md#installation-and-configuration) · [Technical Architecture](better_camera/ARCHITECTURE.md) |
+| [`enable-tmc/`](enable-tmc/README.md) | **Traffic information (Pay-TMC) is available again** after each start, instead of being silently disabled. It appears wherever FM Pay-TMC traffic is broadcast and enabled. | `44.07.33.32_NAC-r0` | [README](enable-tmc/README.md) · [Installation](enable-tmc/README.md#installation) · [Technical Architecture](enable-tmc/ARCHITECTURE.md) |
+| [`extended_carplay/`](extended_carplay/README.md) | **Apple CarPlay fills the whole 10" screen** instead of leaving two climate sidebars — more room for maps and apps. The physical *Phone* button opens the CarPlay home/dashboard instead of forcing the phone app. | `44.07.33.32_NAC-r0` | [README](extended_carplay/README.md) · [Installation](extended_carplay/README.md#installation) · [Technical Architecture](extended_carplay/ARCHITECTURE.md) · [i-Cockpit Cluster Video](extended_carplay/ICOCKPIT_CLUSTER_VIDEO.md) |
+| [`fix_carplay_sound/`](fix_carplay_sound/README.md) | **Siri and CarPlay navigation guidance are clearly louder** at the same volume setting, while CarPlay music and the car's built-in voice volume stay unchanged. | `44.07.33.32_NAC-r0` | [README](fix_carplay_sound/README.md) · [Installation](fix_carplay_sound/README.md#installation) |
+| [`new_radio_icons/`](new_radio_icons/README.md) | **587 French radio station logos** display correctly on the radio screen, covering the 94 stock stations plus many additional DAB+ and FM stations. | NAC Wave 4 | [README](new_radio_icons/README.md) · [Installation](new_radio_icons/README.md#installation) · [Preview](new_radio_icons/preview.html) |
 
 ---
 
@@ -54,16 +54,17 @@ Screenshot directory: [`screenshots/`](screenshots/)
 - **`extended_carplay`** (2026-12-16): the physical *Phone* button now opens the **CarPlay main page/dashboard** when CarPlay is active, instead of forcing the phone app.
 - **`enable-tmc`** (2026-12-14): first release — **traffic information is permanently re-enabled** after startup.
 - **`fix_carplay_sound`** (2026-12-14): first release — **Siri and CarPlay guidance voices are louder** without changing music or built-in voice volume.
-- **`new_radio_icons`** (2026-12-14): first release — **581 French radio station logos** for stock and additional DAB+/FM stations.
+- **`new_radio_icons`** (2026-12-14): first release — **587 French radio station logos** for stock and additional DAB+/FM stations.
 
 ---
 
 ### How to install safely
 
+0. **Get the project:** download the ZIP from GitHub ([AugmentedNacWave4](https://github.com/smeukinou/AugmentedNacWave4) → **Code → Download ZIP**) and extract it, or clone it with `git clone https://github.com/smeukinou/AugmentedNacWave4.git`.
 1. **Check compatibility:** follow the module's compatibility check before changing anything. It only reads information and tells you whether the module is suitable for your system.
 2. **Back up:** save the original state using the module's backup step.
-3. **Install:** run the module's installation procedure. If you use a simple web SSH terminal, the step-by-step installation guides contain everything you need to copy and paste.
-4. **Undo if needed:** every module includes a rollback procedure. If anything feels wrong, restore the backup and the system returns to its original behaviour.
+3. **Install:** copy the module folder to `/tmp` on the NAC with an SCP/SFTP client such as WinSCP, open a terminal, go to the module's `scripts` folder, run `chmod +x *`, then execute each step in order (`00_preflight_check.sh`, `01_backup.sh`, `02_apply_...sh`). Each module's README has the complete step-by-step procedure.
+4. **Undo if needed:** every module includes a rollback procedure (`99_rollback.sh`). If anything feels wrong, restore the backup and the system returns to its original behaviour. Since `/tmp` is cleared on reboot, copy the module folder to `/tmp` again before rolling back; backups are stored persistently in `/Data/mnt-wt/`.
 
 Modules are independent: you can install only the ones you want, in any order, and remove one without affecting the others.
 
@@ -71,13 +72,13 @@ Modules are independent: you can install only the ones you want, in any order, a
 
 ### Technical documentation
 
-For installers and advanced users, detailed technical and command references are available in French:
+For installers and advanced users, detailed technical references are available in French:
 
-- Camera: [`better_camera/ARCHITECTURE.md`](better_camera/ARCHITECTURE.md) · [`better_camera/USER_GUIDE.md`](better_camera/USER_GUIDE.md) · [`better_camera/SSH_COMMANDS.md`](better_camera/SSH_COMMANDS.md)
-- Traffic: [`enable-tmc/ARCHITECTURE.md`](enable-tmc/ARCHITECTURE.md) · [`enable-tmc/SSH_COMMANDS.md`](enable-tmc/SSH_COMMANDS.md)
-- CarPlay display: [`extended_carplay/ARCHITECTURE.md`](extended_carplay/ARCHITECTURE.md) · [`extended_carplay/SSH_COMMANDS.md`](extended_carplay/SSH_COMMANDS.md) · [`extended_carplay/ICOCKPIT_CLUSTER_VIDEO.md`](extended_carplay/ICOCKPIT_CLUSTER_VIDEO.md)
-- CarPlay sound: [`fix_carplay_sound/SSH_COMMANDS.md`](fix_carplay_sound/SSH_COMMANDS.md)
-- Radio logos: [`new_radio_icons/GUIDE_SFTP.md`](new_radio_icons/GUIDE_SFTP.md)
+- Camera: [`better_camera/README.md`](better_camera/README.md) · [`better_camera/USER_GUIDE.md`](better_camera/USER_GUIDE.md) · [`better_camera/ARCHITECTURE.md`](better_camera/ARCHITECTURE.md)
+- Traffic: [`enable-tmc/README.md`](enable-tmc/README.md) · [`enable-tmc/ARCHITECTURE.md`](enable-tmc/ARCHITECTURE.md)
+- CarPlay display: [`extended_carplay/README.md`](extended_carplay/README.md) · [`extended_carplay/ARCHITECTURE.md`](extended_carplay/ARCHITECTURE.md) · [`extended_carplay/ICOCKPIT_CLUSTER_VIDEO.md`](extended_carplay/ICOCKPIT_CLUSTER_VIDEO.md)
+- CarPlay sound: [`fix_carplay_sound/README.md`](fix_carplay_sound/README.md)
+- Radio logos: [`new_radio_icons/README.md`](new_radio_icons/README.md) · [`preview.html`](new_radio_icons/preview.html)
 
 ---
 
@@ -105,7 +106,7 @@ Le projet repose sur trois engagements :
 > - **Unité rootée requise :** votre NAC Wave 4 doit déjà être rooté avec un accès SSH/SFTP.
 > - **Compatibilité firmware :** les modules caméra, trafic, CarPlay plein écran et son CarPlay sont vérifiés uniquement pour le firmware **`44.07.33.32_NAC-r0`**. Chaque module inclut une vérification de compatibilité à lancer avant l'installation.
 > - **Toujours conserver une sauvegarde :** chaque module inclut une procédure de sauvegarde et de rollback pour pouvoir tout annuler à tout moment.
-> - **Langue :** tous les `README.md` sont bilingues, anglais puis français. Les guides détaillés d'installation et techniques restent en français.
+> - **Langue :** tous les `README.md` sont bilingues, anglais puis français. Les guides techniques d'architecture détaillés restent en français.
 
 ---
 
@@ -113,11 +114,11 @@ Le projet repose sur trois engagements :
 
 | Module | Ce que vous verrez dans la voiture | Firmware | En savoir plus |
 |---|---|---|---|
-| [`better_camera/`](better_camera/README.md) | **Image de caméra de stationnement plus nette et plus propre** pour VisioPark 1 et VisioPark 2 : lignes plus lisses, meilleur contraste et meilleures couleurs, moins d'artefacts d'entrelacement, et la vue 360° reste active à l'arrêt. Aucun changement des menus ni des bandeaux de climatisation. | `44.07.33.32_NAC-r0` | [README](better_camera/README.md) · [Guide utilisateur](better_camera/USER_GUIDE.md) · [Installation](better_camera/SSH_COMMANDS.md) · [Architecture technique](better_camera/ARCHITECTURE.md) |
-| [`enable-tmc/`](enable-tmc/README.md) | **Les informations trafic (Pay-TMC) sont de nouveau disponibles** à chaque démarrage, au lieu d'être silencieusement désactivées. Elles s'affichent là où le Pay-TMC FM est diffusé et activé. | `44.07.33.32_NAC-r0` | [README](enable-tmc/README.md) · [Installation](enable-tmc/SSH_COMMANDS.md) · [Architecture technique](enable-tmc/ARCHITECTURE.md) |
-| [`extended_carplay/`](extended_carplay/README.md) | **Apple CarPlay occupe tout l'écran 10"** au lieu de laisser deux bandeaux de climatisation — plus de place pour les cartes et les applications. Le bouton physique *Téléphone* ouvre la page principale / le tableau de bord CarPlay au lieu de forcer l'application téléphone. | `44.07.33.32_NAC-r0` | [README](extended_carplay/README.md) · [Installation](extended_carplay/SSH_COMMANDS.md) · [Architecture technique](extended_carplay/ARCHITECTURE.md) · [Vidéo combiné i-Cockpit](extended_carplay/ICOCKPIT_CLUSTER_VIDEO.md) |
-| [`fix_carplay_sound/`](fix_carplay_sound/README.md) | **Siri et le guidage CarPlay sont nettement plus forts** au même réglage de volume, tandis que la musique CarPlay et la voix interne de la voiture restent inchangées. | `44.07.33.32_NAC-r0` | [README](fix_carplay_sound/README.md) · [Installation](fix_carplay_sound/SSH_COMMANDS.md) |
-| [`new_radio_icons/`](new_radio_icons/README.md) | **581 logos de radios françaises** s'affichent correctement sur l'écran radio, couvrant les 94 stations d'origine et de nombreuses stations DAB+ et FM supplémentaires. | NAC Wave 4 | [README](new_radio_icons/README.md) · [Guide d'installation](new_radio_icons/GUIDE_SFTP.md) · [Aperçu](new_radio_icons/preview.html) |
+| [`better_camera/`](better_camera/README.md) | **Image de caméra de stationnement plus nette et plus propre** pour VisioPark 1 et VisioPark 2 : lignes plus lisses, meilleur contraste et meilleures couleurs, moins d'artefacts d'entrelacement, et la vue 360° reste active à l'arrêt. Aucun changement des menus ni des bandeaux de climatisation. | `44.07.33.32_NAC-r0` | [README](better_camera/README.md) · [Guide utilisateur](better_camera/USER_GUIDE.md) · [Installation et configuration](better_camera/README.md#installation-et-configuration) · [Architecture technique](better_camera/ARCHITECTURE.md) |
+| [`enable-tmc/`](enable-tmc/README.md) | **Les informations trafic (Pay-TMC) sont de nouveau disponibles** à chaque démarrage, au lieu d'être silencieusement désactivées. Elles s'affichent là où le Pay-TMC FM est diffusé et activé. | `44.07.33.32_NAC-r0` | [README](enable-tmc/README.md) · [Installation](enable-tmc/README.md#installation-1) · [Architecture technique](enable-tmc/ARCHITECTURE.md) |
+| [`extended_carplay/`](extended_carplay/README.md) | **Apple CarPlay occupe tout l'écran 10"** au lieu de laisser deux bandeaux de climatisation — plus de place pour les cartes et les applications. Le bouton physique *Téléphone* ouvre la page principale / le tableau de bord CarPlay au lieu de forcer l'application téléphone. | `44.07.33.32_NAC-r0` | [README](extended_carplay/README.md) · [Installation](extended_carplay/README.md#installation-1) · [Architecture technique](extended_carplay/ARCHITECTURE.md) · [Vidéo combiné i-Cockpit](extended_carplay/ICOCKPIT_CLUSTER_VIDEO.md) |
+| [`fix_carplay_sound/`](fix_carplay_sound/README.md) | **Siri et le guidage CarPlay sont nettement plus forts** au même réglage de volume, tandis que la musique CarPlay et la voix interne de la voiture restent inchangées. | `44.07.33.32_NAC-r0` | [README](fix_carplay_sound/README.md) · [Installation](fix_carplay_sound/README.md#installation-1) |
+| [`new_radio_icons/`](new_radio_icons/README.md) | **587 logos de radios françaises** s'affichent correctement sur l'écran radio, couvrant les 94 stations d'origine et de nombreuses stations DAB+ et FM supplémentaires. | NAC Wave 4 | [README](new_radio_icons/README.md) · [Installation](new_radio_icons/README.md#installation-1) · [Aperçu](new_radio_icons/preview.html) |
 
 ---
 
@@ -140,16 +141,17 @@ Dossier des captures : [`screenshots/`](screenshots/)
 - **`extended_carplay`** (16/12/2026) : le bouton physique *Téléphone* ouvre maintenant la **page principale / le tableau de bord CarPlay** lorsqu'une session CarPlay est active, au lieu de forcer l'application téléphone.
 - **`enable-tmc`** (14/12/2026) : première version — les **informations trafic sont définitivement réactivées** après le démarrage.
 - **`fix_carplay_sound`** (14/12/2026) : première version — les **voix de Siri et du guidage CarPlay sont plus fortes** sans changer la musique ni la voix interne.
-- **`new_radio_icons`** (14/12/2026) : première version — **581 logos de radios françaises** pour les stations d'origine et les stations DAB+/FM supplémentaires.
+- **`new_radio_icons`** (14/12/2026) : première version — **587 logos de radios françaises** pour les stations d'origine et les stations DAB+/FM supplémentaires.
 
 ---
 
 ### Installation sans risque
 
+0. **Récupérer le projet :** téléchargez le ZIP depuis GitHub ([AugmentedNacWave4](https://github.com/smeukinou/AugmentedNacWave4) → **Code → Download ZIP**) puis décompressez-le, ou clonez-le avec `git clone https://github.com/smeukinou/AugmentedNacWave4.git`.
 1. **Vérifier la compatibilité :** suivez la vérification de compatibilité du module avant toute modification. Elle se contente de lire les informations et vous indique si le module convient à votre système.
 2. **Sauvegarder :** enregistrez l'état d'origine à l'aide de l'étape de sauvegarde du module.
-3. **Installer :** suivez la procédure d'installation du module. Si vous utilisez un simple terminal SSH web, les guides d'installation pas-à-pas contiennent tout ce qu'il faut copier-coller.
-4. **Annuler si besoin :** chaque module inclut une procédure de rollback. En cas de comportement inattendu, restaurez la sauvegarde et le système retrouve son fonctionnement d'origine.
+3. **Installer :** copiez le dossier du module dans `/tmp` sur le NAC avec un client SCP/SFTP comme WinSCP, ouvrez un terminal, allez dans le sous-dossier `scripts` du module, exécutez `chmod +x *`, puis lancez chaque étape dans l'ordre (`00_preflight_check.sh`, `01_backup.sh`, `02_apply_...sh`). Le README de chaque module contient la procédure complète pas-à-pas.
+4. **Annuler si besoin :** chaque module inclut une procédure de rollback (`99_rollback.sh`). En cas de comportement inattendu, restaurez la sauvegarde et le système retrouve son fonctionnement d'origine. Comme `/tmp` est vidé au redémarrage, recopiez le dossier du module dans `/tmp` avant un rollback ; les sauvegardes sont conservées de façon persistante dans `/Data/mnt-wt/`.
 
 Les modules sont indépendants : vous pouvez installer uniquement ceux que vous voulez, dans n'importe quel ordre, et en retirer un sans affecter les autres.
 
@@ -157,13 +159,13 @@ Les modules sont indépendants : vous pouvez installer uniquement ceux que vous 
 
 ### Documentation technique
 
-Pour les installateurs et utilisateurs avancés, les références techniques et les commandes détaillées sont disponibles en français :
+Pour les installateurs et utilisateurs avancés, les références techniques détaillées sont disponibles en français :
 
-- Caméra : [`better_camera/ARCHITECTURE.md`](better_camera/ARCHITECTURE.md) · [`better_camera/USER_GUIDE.md`](better_camera/USER_GUIDE.md) · [`better_camera/SSH_COMMANDS.md`](better_camera/SSH_COMMANDS.md)
-- Trafic : [`enable-tmc/ARCHITECTURE.md`](enable-tmc/ARCHITECTURE.md) · [`enable-tmc/SSH_COMMANDS.md`](enable-tmc/SSH_COMMANDS.md)
-- CarPlay plein écran : [`extended_carplay/ARCHITECTURE.md`](extended_carplay/ARCHITECTURE.md) · [`extended_carplay/SSH_COMMANDS.md`](extended_carplay/SSH_COMMANDS.md) · [`extended_carplay/ICOCKPIT_CLUSTER_VIDEO.md`](extended_carplay/ICOCKPIT_CLUSTER_VIDEO.md)
-- Son CarPlay : [`fix_carplay_sound/SSH_COMMANDS.md`](fix_carplay_sound/SSH_COMMANDS.md)
-- Logos radio : [`new_radio_icons/GUIDE_SFTP.md`](new_radio_icons/GUIDE_SFTP.md)
+- Caméra : [`better_camera/README.md`](better_camera/README.md) · [`better_camera/USER_GUIDE.md`](better_camera/USER_GUIDE.md) · [`better_camera/ARCHITECTURE.md`](better_camera/ARCHITECTURE.md)
+- Trafic : [`enable-tmc/README.md`](enable-tmc/README.md) · [`enable-tmc/ARCHITECTURE.md`](enable-tmc/ARCHITECTURE.md)
+- CarPlay plein écran : [`extended_carplay/README.md`](extended_carplay/README.md) · [`extended_carplay/ARCHITECTURE.md`](extended_carplay/ARCHITECTURE.md) · [`extended_carplay/ICOCKPIT_CLUSTER_VIDEO.md`](extended_carplay/ICOCKPIT_CLUSTER_VIDEO.md)
+- Son CarPlay : [`fix_carplay_sound/README.md`](fix_carplay_sound/README.md)
+- Logos radio : [`new_radio_icons/README.md`](new_radio_icons/README.md) · [`preview.html`](new_radio_icons/preview.html)
 
 ---
 
