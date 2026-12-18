@@ -1,25 +1,75 @@
-# Enable Pay-TMC — Activation définitive du Pay-TMC sur NAC Wave4 (`44.07.33.32_NAC-r0`)
+﻿# Enable Pay-TMC — Permanently re-enable Pay-TMC on NAC Wave4
 
-Ce dossier documente le mécanisme de désactivation forcée du **Pay-TMC** dans **Continental NAC Wave4** (firmware **`44.07.33.32_NAC-r0`**, `rootfs-emmc` et `rootfs-nand` identiques) et fournit l'ensemble des commandes SSH (sans transfert de fichiers requis) ainsi que les scripts réversibles pour **réactiver définitivement le Pay-TMC**.
+> **English** · [Français](#français)
 
-## Contenu du dossier
+## English
 
-| Fichier | Rôle |
-|---|---|
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Analyse technique complète (`NavKitApp` / `CRDSTMCServiceLinux::DoOnAcquire`, `tmcserver`, format `TX01` de `mctx.dat`, désassemblage ARM, offsets et SHA-256). |
-| [SSH_COMMANDS.md](SSH_COMMANDS.md) | **Guide pas-à-pas copier-coller** pour terminal SSH web (aucun `scp`/`sftp` nécessaire) : vérification, sauvegarde, patch, test et rollback. |
-| [scripts/00_preflight_check.sh](scripts/00_preflight_check.sh) | Script lecture seule vérifiant les montages, l'état de `mctx.dat`, les SHA-256 et les octets ARM avant toute modification. |
-| [scripts/01_backup.sh](scripts/01_backup.sh) | Sauvegarde persistante de `/usr/bin/NavKitApp` (et état de `mctx.dat`) dans `/Data/mnt-wt/enable_tmc_backup/`. |
-| [scripts/02_apply_enable_tmc.sh](scripts/02_apply_enable_tmc.sh) | Applique le patch de 4 octets dans `/usr/bin/NavKitApp` et restaure `/media/datastore_rw/nav/navengine/home/mctx.dat` avec vérifications avant/après. |
-| [scripts/99_rollback.sh](scripts/99_rollback.sh) | Restauration complète de `/usr/bin/NavKitApp` depuis `/Data/mnt-wt/enable_tmc_backup/`. |
+### Executive summary
 
-## Résumé des modifications appliquées sur le NAC
+**Enable Pay-TMC** makes **Pay-TMC traffic information** available again on a **Continental NAC Wave 4** after every startup. At stock, the system deliberately disables the traffic data file on boot, so traffic information stays unavailable. This module removes that forced disabling and restores the data so the navigation system can use it normally.
 
-1. **`/usr/bin/NavKitApp`** : patch d'**1 instruction ARM (4 octets)** à l'offset fichier `0x0379c4` (`va = 0x03f9c4`) remplaçant `bl #0x620e8` (`boost::filesystem::rename("mctx.dat", "disabled_mctx.dat")`) par **`nop`** (`00 f0 20 e3`). `NavKitApp` ne désactive plus jamais `mctx.dat` au démarrage.
-2. **`/media/datastore_rw/nav/navengine/home/mctx.dat`** : restauration du lien/fichier `mctx.dat` (renommé en `disabled_mctx.dat` lors du premier démarrage du NAC) vers `/usr/share/navkit/data/home/mctx.dat` et suppression de `disabled_mctx.dat`.
+- **Stability:** the change is small and targeted. The module checks compatibility before installation, keeps a backup, and can be fully undone with a rollback.
+- **Performance:** nothing extra runs in the background. The traffic service simply loads its normal data as originally intended.
+- **No side effects:** navigation, radio, phone, cameras, and other functions are untouched. Only the automatic disabling of traffic data is removed.
 
-## Avertissements importants
+### Latest changes
 
-- **Firmware cible** : l'offset binaire (`0x0379c4`) est vérifié exclusivement pour **`44.07.33.32_NAC-r0`** (identique sur eMMC et NAND). Exécutez toujours la **Phase 0 (preflight)** avant d'écrire quoi que ce soit.
-- **Couverture FM Pay-TMC** : ce patch permet à `tmcserver` de charger la table chiffrée `mctx.dat` (`TX01`) à chaque démarrage ; la réception effective d'événements Pay-TMC dépend ensuite de la présence d'émetteurs FM Pay-TMC actifs dans le pays/région et de la priorité de `TomTom HD Traffic` (si connecté).
-- **Réversibilité** : toutes les modifications sont 100 % réversibles via la sauvegarde persistante dans `/Data/mnt-wt/enable_tmc_backup/`.
+- **2026-12-14 — First release:** adds the module with compatibility check, backup, installation, and rollback procedures, plus installation and technical documentation. Traffic information is now restored at every startup.
+
+### What changes in the car
+
+- **Traffic information is re-enabled** after each start instead of being disabled automatically.
+- **Traffic events appear where available:** actual traffic display depends on active FM Pay-TMC transmitters in your country/region and on the priority of the traffic service you use (for example when TomTom HD Traffic is connected).
+- **No change to menus or other features:** navigation guidance, radio, phone, cameras, and climate controls behave as usual.
+- **Fully reversible:** restoring the backup returns the system to its original behaviour.
+
+### Screenshot
+
+- Dedicated screenshot: none yet — see the shared [screenshots gallery](../screenshots/).
+
+### Good to know
+
+- **Target firmware:** verified for **`44.07.33.32_NAC-r0`**. Run the compatibility check before installation.
+- **Reversibility:** all changes can be undone at any time from the backup created during installation.
+
+### Documentation
+
+- [SSH_COMMANDS.md](SSH_COMMANDS.md) — step-by-step installation, testing, and rollback commands (French).
+- [ARCHITECTURE.md](ARCHITECTURE.md) — technical analysis for advanced users (French).
+
+---
+
+## Français
+
+### Résumé exécutif
+
+**Enable Pay-TMC** rend de nouveau disponible l'**information trafic Pay-TMC** sur un **Continental NAC Wave 4** après chaque démarrage. En configuration d'origine, le système désactive volontairement le fichier de données trafic au démarrage, ce qui empêche l'information trafic de fonctionner. Ce module supprime cette désactivation forcée et restaure les données pour que le système de navigation les utilise normalement.
+
+- **Stabilité :** la modification est ciblée et de faible ampleur. Le module vérifie la compatibilité avant l'installation, conserve une sauvegarde et peut être entièrement annulé par un rollback.
+- **Performance :** rien de supplémentaire ne tourne en arrière-plan. Le service trafic charge simplement ses données normales comme prévu à l'origine.
+- **Absence d'effets de bord :** la navigation, la radio, le téléphone, les caméras et les autres fonctions ne sont pas touchés. Seule la désactivation automatique des données trafic est supprimée.
+
+### Derniers changements
+
+- **14/12/2026 — Première version :** ajout du module avec vérification de compatibilité, sauvegarde, installation et rollback, ainsi que la documentation d'installation et technique. L'information trafic est désormais restaurée à chaque démarrage.
+
+### Ce qui change dans la voiture
+
+- **L'information trafic est réactivée** après chaque démarrage au lieu d'être désactivée automatiquement.
+- **Les événements trafic s'affichent là où ils sont disponibles :** l'affichage effectif dépend de la présence d'émetteurs Pay-TMC FM actifs dans votre pays/région et de la priorité du service trafic utilisé (par exemple quand TomTom HD Traffic est connecté).
+- **Aucun changement de menu ni d'autre fonction :** le guidage, la radio, le téléphone, les caméras et la climatisation fonctionnent comme d'habitude.
+- **Entièrement réversible :** restaurer la sauvegarde remet le système dans son comportement d'origine.
+
+### Capture d'écran
+
+- Capture dédiée : aucune pour l'instant — voir la [galerie de captures](../screenshots/) partagée.
+
+### Bon à savoir
+
+- **Firmware cible :** vérifié pour **`44.07.33.32_NAC-r0`**. Lancez la vérification de compatibilité avant l'installation.
+- **Réversibilité :** toutes les modifications peuvent être annulées à tout moment depuis la sauvegarde créée à l'installation.
+
+### Documentation
+
+- [SSH_COMMANDS.md](SSH_COMMANDS.md) — commandes pas-à-pas d'installation, de test et de rollback (en français).
+- [ARCHITECTURE.md](ARCHITECTURE.md) — analyse technique pour utilisateurs avancés (en français).
