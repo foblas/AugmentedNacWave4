@@ -6,10 +6,10 @@
 
 ### Executive summary
 
-**Better Camera** makes the **VisioPark 1 and VisioPark 2** reversing/parking cameras on a **Continental NAC Wave 4** look sharper, cleaner, and smoother. The improvement is visible directly on the camera screen: clearer outlines, smoother curves and guide lines, better contrast and colours, cleaner motion, and a higher-resolution view on VisioPark 1 while keeping the 360° view at standstill.
+**Better Camera** improves the image from the **VisioPark 1 and VisioPark 2** reversing/parking cameras on a **Continental NAC Wave 4**. The picture is more vibrant and more contrasted, with better black handling and saturation. This gives the image a more modern look and a stronger impression of quality, directly on the camera screen.
 
 - **Stability:** the factory system is left in place. The module checks compatibility before installation, keeps a backup, and can be removed cleanly to restore the original camera image — without restarting the whole system.
-- **Performance:** the default mode is the new fast high-quality mode. It gives smooth lines while using **much less graphics power** than the previous enhanced mode, so the camera stays fluid. Turning sharpening off also avoids unnecessary work on VisioPark 2.
+- **Performance:** the default mode is the new fast high-quality mode. It uses **much less graphics power** than the previous enhanced mode, so the camera stays fluid. Turning sharpening off also avoids unnecessary work on VisioPark 2.
 - **No side effects:** the factory menus, climate sidebars, parking sensors, and other driving functions stay untouched. You can use Better Camera alongside the CarPlay improvements without conflict.
 
 ![Better Camera examples](examples/vp2_split_preview.png)
@@ -17,7 +17,7 @@
 ### Latest changes
 
 - **2026-12-16:**
-  - New **fast high-quality camera mode** becomes the default: smoother curves and guide lines with **2× to 3× less graphics work** than the previous enhanced mode, for better fluidity.
+  - New **fast high-quality camera mode** becomes the default, with **2× to 3× less graphics work** than the previous enhanced mode, for better fluidity.
   - VisioPark 2 image processing is optimised when sharpening is off.
   - All image modes and the **deinterlacing** option are now clearly documented so you can adjust the picture to your taste.
 - **2026-12-15:** first release of the module and addition of deinterlacing control.
@@ -58,10 +58,10 @@
 
 ### Résumé exécutif
 
-**Better Camera** rend les caméras de recul/stationnement **VisioPark 1 et VisioPark 2** d'un **Continental NAC Wave 4** plus nettes, plus propres et plus fluides. L'amélioration se voit directement sur l'écran caméra : contours plus nets, courbes et lignes de guidage plus lisses, meilleur contraste et meilleures couleurs, mouvement plus propre, et une image en meilleure résolution sur VisioPark 1 tout en conservant la vue 360° à l'arrêt.
+**Better Camera** améliore l'image des caméras de recul/stationnement **VisioPark 1 et VisioPark 2** d'un **Continental NAC Wave 4**. L'image est plus vibrante et plus contrastée, avec une meilleure gestion des noirs et de la saturation. Elle est ainsi perçue comme plus moderne, avec un meilleur ressenti de qualité, directement sur l'écran caméra.
 
 - **Stabilité :** le système d'origine est conservé. Le module vérifie la compatibilité avant l'installation, garde une sauvegarde et peut être retiré proprement pour restaurer l'image caméra d'origine — sans redémarrer tout le système.
-- **Performance :** le mode par défaut est le nouveau mode rapide de haute qualité. Il offre des lignes lisses tout en consommant **bien moins de ressources graphiques** que le mode amélioré précédent, ce qui garde la caméra fluide. Désactiver la netteté évite aussi un travail inutile sur VisioPark 2.
+- **Performance :** le mode par défaut est le nouveau mode rapide de haute qualité. Il consomme **bien moins de ressources graphiques** que le mode amélioré précédent, ce qui garde la caméra fluide. Désactiver la netteté évite aussi un travail inutile sur VisioPark 2.
 - **Absence d'effets de bord :** les menus d'origine, les bandeaux de climatisation, les radars de stationnement et les autres fonctions de conduite restent intacts. Better Camera peut être utilisé avec les améliorations CarPlay sans conflit.
 
 ![Exemples Better Camera](examples/vp2_split_preview.png)
@@ -69,7 +69,7 @@
 ### Derniers changements
 
 - **16/12/2026 :**
-  - Le nouveau **mode caméra rapide de haute qualité** devient le mode par défaut : courbes et lignes de guidage plus lisses avec **2× à 3× moins de travail graphique** que le mode amélioré précédent, pour une meilleure fluidité.
+  - Le nouveau **mode caméra rapide de haute qualité** devient le mode par défaut, avec **2× à 3× moins de travail graphique** que le mode amélioré précédent, pour une meilleure fluidité.
   - Le traitement d'image VisioPark 2 est optimisé lorsque la netteté est désactivée.
   - Tous les modes d'image et l'option de **désentrelacement** sont désormais clairement documentés pour ajuster l'image à votre goût.
 - **15/12/2026 :** première version du module et ajout du contrôle du désentrelacement.
