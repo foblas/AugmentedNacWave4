@@ -92,7 +92,7 @@ REUSE_PREFIXES: list[tuple[str, str]] = [
     ("rtl 2", "FR_F215_RTL2"),
     ("rfm", "FR_F212_RFM"),
     ("europe 2", "FR_F219_VIRGIN"),
-    ("virgin radio", "FR_F219_VIRGIN"),
+    ("virgin radio", "DAB_F835"),
     ("europe 1", "FR_F213_EUROPE1"),
     ("skyrock", "FR_F214_SKYROCK"),
     ("rire et chansons", "FR_F226_RIRE"),
@@ -157,7 +157,9 @@ REUSE_PREFIXES: list[tuple[str, str]] = [
 
 
 def match_reuse_prefix(names: list[str]) -> str | None:
-    for n in names:
+    # Ne tester que le nom principal (DAB) : les alias ARCOM/FM peuvent appartenir
+    # à une autre station qui partage le même code et provoqueraient un mauvais logo.
+    for n in names[:1]:
         low = unicodedata.normalize("NFKD", html.unescape(n).replace("\xa0", " ").lower())
         low = low.encode("ascii", "ignore").decode("ascii").strip()
         for prefix, raw_key in REUSE_PREFIXES:
@@ -381,8 +383,8 @@ def main() -> None:
                     by_sid[pi] = (svc, 1, [svc])
                 elif svc and svc not in by_sid[pi][2]:
                     old_name, cnt, names = by_sid[pi]
-                    # Préférer le nom complet ARCOM s'il est plus descriptif, tout en gardant les deux pour le matching
-                    by_sid[pi] = (old_name, cnt, [svc] + names)
+                    # Garder le nom DAB principal en tête, puis l'alias ARCOM en secours
+                    by_sid[pi] = (old_name, cnt, names + [svc])
 
     # Traiter TOUS les codes Fxxx manquants (DAB+ Wohnort + FM ARCOM)
     targets = {sid: info for sid, info in sorted(by_sid.items())}

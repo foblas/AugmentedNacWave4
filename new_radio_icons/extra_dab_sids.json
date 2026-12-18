@@ -76,7 +76,7 @@
     "source": "reuse_existing"
   },
   "F2E2": {
-    "name": "EUROPE 2 DAB+ 80",
+    "name": "EUROPE 2 DAB+ 26",
     "muxes": 1,
     "raw_key": "FR_F219_VIRGIN",
     "source": "reuse_existing"
@@ -380,10 +380,10 @@
     "source": "reuse_existing"
   },
   "F4F5": {
-    "name": "So good Radio",
+    "name": "TSUGI RADIO",
     "muxes": 3,
     "raw_key": "DAB_F4F5",
-    "source": "cached"
+    "source": "official_site"
   },
   "F4F6": {
     "name": "HELLO PROVENCE",
@@ -1356,8 +1356,14 @@
   "F835": {
     "name": "VIRGIN RADIO",
     "muxes": 28,
-    "raw_key": "FR_F219_VIRGIN",
-    "source": "reuse_prefix"
+    "raw_key": "DAB_F835",
+    "source": "official_site"
+  },
+  "F83A": {
+    "name": "MTI",
+    "muxes": 2,
+    "raw_key": "DAB_F83A",
+    "source": "official_site"
   },
   "F83E": {
     "name": "M RADIO LYON",
@@ -1602,7 +1608,7 @@
     "source": "cached"
   },
   "F8A4": {
-    "name": "CAPSAO",
+    "name": "FUEGO",
     "muxes": 3,
     "raw_key": "DAB_F8A4",
     "source": "cached"
@@ -1618,6 +1624,12 @@
     "muxes": 1,
     "raw_key": "DAB_F8A7",
     "source": "cached"
+  },
+  "F8A8": {
+    "name": "RADIO MEGA",
+    "muxes": 1,
+    "raw_key": "DAB_F8A8",
+    "source": "official_site"
   },
   "F8A9": {
     "name": "SOL FM",
@@ -1732,6 +1744,12 @@
       536,
       239
     ]
+  },
+  "F8FA": {
+    "name": "Gresivaudan",
+    "muxes": 1,
+    "raw_key": "DAB_F850",
+    "source": "reuse_existing"
   },
   "F8FC": {
     "name": "I S A Hits",
@@ -2321,6 +2339,12 @@
     "raw_key": "FR_FB38_TENDANCE",
     "source": "reuse_existing"
   },
+  "FAF8": {
+    "name": "R.M.N",
+    "muxes": 2,
+    "raw_key": "DAB_FA59",
+    "source": "reuse_existing"
+  },
   "FAF9": {
     "name": "BRETAGNE 5",
     "muxes": 4,
@@ -2713,6 +2737,12 @@
       250
     ]
   },
+  "FCFB": {
+    "name": "TRAN6STOR",
+    "muxes": 1,
+    "raw_key": "DAB_FCFF",
+    "source": "reuse_existing"
+  },
   "FCFD": {
     "name": "FREQUENCEPLUS",
     "muxes": 1,
@@ -3020,8 +3050,8 @@
   "FE11": {
     "name": "Radio Saint-Barth FM",
     "muxes": 1,
-    "raw_key": "FR_F220_NRJ",
-    "source": "reuse_prefix"
+    "raw_key": "DAB_FE11",
+    "source": "official_site"
   },
   "FE30": {
     "name": "Radio 2000",
@@ -3036,8 +3066,8 @@
   "FE31": {
     "name": "Ici et Maintenant",
     "muxes": 1,
-    "raw_key": "FR_F220_NRJ",
-    "source": "reuse_prefix"
+    "raw_key": "DAB_FE31",
+    "source": "wikipedia"
   },
   "FE32": {
     "name": "Fréquence Protestante",
@@ -3058,14 +3088,14 @@
   "FE36": {
     "name": "Radio Plus FM",
     "muxes": 1,
-    "raw_key": "FR_F220_NRJ",
-    "source": "reuse_prefix"
+    "raw_key": "DAB_FE36",
+    "source": "official_site"
   },
   "FE38": {
     "name": "Métis FM",
     "muxes": 1,
-    "raw_key": "FR_F440_STAR",
-    "source": "reuse_prefix"
+    "raw_key": "DAB_FE38",
+    "source": "official_site"
   },
   "FE39": {
     "name": "Radio Star",
@@ -3094,8 +3124,8 @@
   "FE46": {
     "name": "ALIGRE",
     "muxes": 1,
-    "raw_key": "FR_F212_RFM",
-    "source": "reuse_prefix"
+    "raw_key": "DAB_FE46",
+    "source": "official_site"
   },
   "FE50": {
     "name": "GENERATIONS",
@@ -3264,8 +3294,8 @@
   "FE81": {
     "name": "Radio Vexin Val-de-Seine",
     "muxes": 1,
-    "raw_key": "FR_F220_NRJ",
-    "source": "reuse_prefix"
+    "raw_key": "DAB_FE81",
+    "source": "official_site"
   },
   "FE82": {
     "name": "RADIO LOVELY",
@@ -3280,8 +3310,8 @@
   "FE83": {
     "name": "Vallée FM Radio Marne-la-Vallée",
     "muxes": 1,
-    "raw_key": "DAB_FEFA",
-    "source": "reuse_prefix"
+    "raw_key": "DAB_FE83",
+    "source": "radio_directory"
   },
   "FE84": {
     "name": "Handi FM",
@@ -3458,8 +3488,8 @@
   "FEA8": {
     "name": "Radio Zantak",
     "muxes": 1,
-    "raw_key": "FR_F224_CHERIEFM",
-    "source": "reuse_prefix"
+    "raw_key": "DAB_FEA8",
+    "source": "radiobrowser"
   },
   "FEB1": {
     "name": "Radio Espérance",
@@ -3844,5 +3874,11 @@
       300,
       300
     ]
+  },
+  "FFFF": {
+    "name": "FLASHFM LIMOUSIN",
+    "muxes": 1,
+    "raw_key": "DAB_FF85",
+    "source": "reuse_existing"
   }
 }

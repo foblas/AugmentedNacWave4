@@ -1,6 +1,6 @@
 # Guide de déploiement SFTP — Logos Radio France (`FRA`) pour NAC Wave 4
 
-Ce dossier contient les **581 paires de logos** (`.png` `256×256` RGBA + `.tga` `256×256` 24-bit) pour les **94 stations françaises d'origine** (`PI_Code_List.csv`) ainsi que **487 codes SId DAB+ et PI FM supplémentaires** issus de *Wohnort DAB France* (tous multiplexes M1/M2, étendus et locaux) et de la liste officielle de l'*Arcom* (`Liste-des-codes-RDS-autorises-2026-02.xlsx`), dont **Lovely** (DAB+ `FEE9` + FM `FE82`), **Voltage** (`FE45`), **Antinéa Radio** (`FED0`), **France Maghreb 2**, **Radio Pitchoun**, **Radio Bonheur**, **FG Chic**, **Maxximum**, **Radio Monaco**, **Radio J**, etc.
+Ce dossier contient les **587 paires de logos** (`.png` `256×256` RGBA + `.tga` `256×256` 24-bit) pour les **94 stations françaises d'origine** (`PI_Code_List.csv`) ainsi que **493 codes SId DAB+ et PI FM supplémentaires** issus de *Wohnort DAB France* (tous multiplexes M1/M2, étendus et locaux) et de la liste officielle de l'*Arcom* (`Liste-des-codes-RDS-autorises-2026-02.xlsx`), dont **Lovely** (DAB+ `FEE9` + FM `FE82`), **Voltage** (`FE45`), **Antinéa Radio** (`FED0`), **France Maghreb 2**, **Radio Pitchoun**, **Radio Bonheur**, **FG Chic**, **Maxximum**, **Radio Monaco**, **Radio J**, etc.
 
 ---
 
@@ -8,7 +8,7 @@ Ce dossier contient les **581 paires de logos** (`.png` `256×256` RGBA + `.tga`
 
 | Rôle | Chemin |
 |---|---|
-| **Dossier local à transférer** | `new_radio_icons/stationLogos/FRA/` (1162 fichiers : `*.png` et `*.tga`) |
+| **Dossier local à transférer** | `new_radio_icons/stationLogos/FRA/` (1174 fichiers : `*.png` et `*.tga`) |
 | **Zone de dépôt SFTP sur le NAC** | `/tmp/new_radio_icons/FRA/` |
 | **Destination finale sur le NAC** | `/mnt/mmc_ovip/media/datastore/radio/stationLogos/FRA/` |
 | **Chemin logique lu par l'HMI** | `/media/datastore/radio/stationLogos/FRA/` (pointe vers `/mnt/mmc_ovip/...`) |
@@ -37,7 +37,7 @@ Depuis votre PC (WinSCP, FileZilla, ou ligne de commande `sftp`) :
 
 - **Source locale** : `C:\dev\nac\new_radio_icons\stationLogos\FRA\`
 - **Destination SFTP sur le NAC** : `/tmp/new_radio_icons/FRA/`
-- **Mode de transfert** : Binaire (`Binary`) — 1162 fichiers attendus (581 `.png` + 581 `.tga`).
+- **Mode de transfert** : Binaire (`Binary`) — 1174 fichiers attendus (587 `.png` + 587 `.tga`).
 
 Exemple en ligne de commande `sftp` depuis PowerShell :
 
@@ -55,9 +55,9 @@ bye
 Exécutez ces commandes dans votre session SSH sur le NAC :
 
 ```sh
-# 1. Vérifier que les 478 fichiers sont bien arrivés
+# 1. Vérifier que les 1174 fichiers sont bien arrivés
 ls -1 /tmp/new_radio_icons/FRA | wc -l
-# Attendu : 1162
+# Attendu : 1174
 
 # 2. Sauvegarde persistante des logos d'origine (une seule fois)
 if [ ! -d /Data/mnt-wt/radio_logos_backup/FRA ]; then
